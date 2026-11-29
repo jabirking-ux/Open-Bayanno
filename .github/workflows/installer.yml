@@ -1,4 +1,4 @@
-name: Build installer
+name: build the setup exe
 
 on:
   push:
@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build setup executable
+      - name: cargo build --release
         working-directory: src/BijoyInstaller
         run: cargo build --release
 

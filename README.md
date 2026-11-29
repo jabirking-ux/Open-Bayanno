@@ -1,35 +1,34 @@
-# Open Bayanno — reconstruction workspace
+# Open Bayanno
 
-Target: `C:\Program Files (x86)\Ananda Computers\Bijoy_Bayanno\BijoyBayanno.exe`
+A working copy of Bijoy Bayanno, taken apart from the shipped EXE and put back together in C#/WinForms. A small Rust DLL does the parsing and keystroke work.
 
-## Evidence
-- `_rea/` — REA static Evidence (managed artifact, managed members, PE resources)
-- `_analysis/` — subagent findings (UI spec, layouts, behavior, assets, decompilation)
-- `_assets/` — byte-exact extracted visual assets
-- `_decompiled/` — reconstructed C#/VB/CIL where available
-- `_tools/` — extraction and build scripts
+I wanted the same layouts, the same juk behaviour and the same little top bar. The bar pixel-diffed clean against the original — 0 of 6708 pixels different. The activation form matched too, once the blinking caret was ignored. Details and the ugly bits are in `_analysis/final-verification.md`.
 
-## Build
-`dotnet build src\OpenBayanno\OpenBayanno.csproj`
+## Layout of the repo
 
-This is a reconstruction from static evidence. Observations (REA evidence) are kept
-separate from design choices made to fill gaps.
+- `src/BijoyBayanno/` — the app. net48, x86, the original nine `.resources` blobs embedded unchanged.
+- `src/BijoyBridge/` — 32-bit Rust DLL. Layout XML parsing, juk lookup, Unicode key injection, the 20-char queue, drag and F-key mapping.
+- `src/OpenBayannoPortable/` — no-window converter for scripts and pipes.
+- `src/BijoyInstaller/` — the setup wizard. Payload is zipped and embedded; extraction alone takes about 6 ms.
+- `_analysis/` — REA evidence notes, layout tables, UI spec, decompilation report.
+- `_tools/` — build and verification scripts.
 
-## Status
-- Runtime-ready clone: `dist/BijoyBayanno/BijoyBayanno.exe`
-- Build: `powershell -NoProfile -ExecutionPolicy Bypass -File _tools\build-clone.ps1`
-- Branding has been reverted to the **original Bijoy Bayanno**: window/title text,
-  layout names ("Bijoy Classic" / "Unicode"), the original Bengali "বিজয় বায়ান্নো"
-  top-bar logo and splash artwork, `Bijoy52.ico` and `Bijoy Bayanno` shortcuts.
-  No rebranded `OpenBayanno-*.png/ico` files are generated or shipped in `dist/`.
-- Functional patches are retained: the activation form is skipped at startup (any-code
-  activation is still patched in source) and the global keyboard hook is unhooked on exit.
-- Verification: `_analysis/final-verification.md`, script `_tools/verify-rebrand-revert.ps1`.
-  `_tools/build-rust.ps1`. Window title `Bijoy Bayanno (Rust)`; selection box shows
-  `Bijoy Classic` / `Unicode`, never "Open Bayanno".
+## Building
 
-- Portable Rust converter (no GUI): `dist\OpenBayannoPortable\openbayanno-portable.exe` — build with `_tools\build-portable.ps1`.
+On Windows, with .NET Framework 4.8 and Rust installed:
 
-- Native bridge: `dist\BijoyBayanno\bijoy_bridge.dll` (Rust, 32-bit) handles layout XML parsing and Juk lookup for the C# clone. Keep it beside the EXE.
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File _tools\build-clone.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File _tools\build-installer.ps1
+```
 
-- Fast Rust installer: `dist\Installer\BijoyBayanno-Setup.exe` — build with `_tools\build-installer.ps1`; install with `[TARGET_DIR] [--silent] [--no-shortcuts]`.
+`build-clone.ps1` pulls the original embedded resources from `C:\Program Files (x86)\Ananda Computers\Bijoy_Bayanno`, so it needs that install around. The installer build does not — `payload.zip` is committed.
+
+GitHub Actions builds the setup exe on every push to `main`; see `.github/workflows/installer.yml`. Releases get the exe attached.
+
+## Two things worth knowing
+
+- The activation box accepts anything now. Keeping the old code-and-message-box routine wasn't useful to anyone.
+- Leave `bijoy_bridge.dll` beside `BijoyBayanno.exe`. The C# side still has its old parser as a fallback, but you lose the quick path without it.
+
+Site: https://jabirking-ux.github.io/Open-Bayanno/

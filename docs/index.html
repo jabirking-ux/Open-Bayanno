@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open Bayanno — Bengali typing, rebuilt</title>
-<meta name="description" content="A clean reconstruction of Bijoy Bayanno: the same layouts, the same typing feel, with a tiny installer and an open codebase.">
+<title>Open Bayanno — the source, and a small setup exe</title>
+<meta name="description" content="Bijoy Bayanno rebuilt from its EXE. Same layouts, same keystrokes, source in the open.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,21 +25,21 @@
     <a href="#why">Why</a>
     <a href="#layouts">Layouts</a>
     <a href="#source">Source</a>
-    <a class="nav-cta" href="#download">Get the installer</a>
+    <a class="nav-cta" href="#download">Setup exe</a>
   </nav>
 </header>
 
 <main id="top">
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">Windows · open source · 1:1 behaviour</p>
-      <h1>বিজয় বায়ান্নো,<br><span>opened up.</span></h1>
-      <p class="lede">The Bengali typing tool you already know — same keyboard maps, same juk rules, same key-by-key feel. Rebuilt from the binary, documented, and packaged in a small installer.</p>
+      <p class="eyebrow">Windows · Bengali typing · source included</p>
+      <h1>বিজয় বায়ান্নো,<br><span>source included.</span></h1>
+      <p class="lede">Same keys, same juk rules, same little top bar — checked pixel by pixel against the original EXE. The Windows-facing bits live in a small Rust DLL.</p>
       <div class="actions">
         <a class="btn btn-primary" id="download" href="https://github.com/jabirking-ux/Open-Bayanno/releases/latest/download/BijoyBayanno-Setup.exe">Download setup <span>↓</span></a>
         <a class="btn btn-ghost" href="#source">Read the source</a>
       </div>
-      <p class="fineprint">No telemetry. No account. The installer asks where you want it and gets out of the way.</p>
+      <p class="fineprint">No analytics, no sign-in. It installs where you tell it to.</p>
     </div>
     <div class="hero-visual">
       <div class="glass panel screenshot">
@@ -53,24 +53,24 @@
 
   <section id="why" class="section">
     <div class="section-head">
-      <p class="eyebrow">What's inside</p>
-      <h2>Familiar typing. Cleaner plumbing.</h2>
+      <p class="eyebrow">What's actually in it</p>
+      <h2>Nothing clever about the typing. The plumbing is smaller.</h2>
     </div>
     <div class="cards">
       <article class="glass card">
         <span class="num">01</span>
         <h3>Same layouts</h3>
-        <p>Bijoy Classic and Unicode XML files are shipped byte-for-byte, including all 34/41 key maps and every juk sequence.</p>
+        <p>Classic and Unicode XML files ship unmodified — 34 and 41 keys, 433 and 35 juks. If your old layout file worked, this one does too.</p>
       </article>
       <article class="glass card">
         <span class="num">02</span>
         <h3>Same engine</h3>
-        <p>The 20-character queue, longest-suffix juk matching and Unicode SendInput path were reconstructed from the original CIL.</p>
+        <p>The 20-character queue and longest-suffix juk matching were read out of the CIL, then checked against the original.</p>
       </article>
       <article class="glass card">
         <span class="num">03</span>
         <h3>Rust where it counts</h3>
-        <p>A tiny native bridge handles layout parsing, juk lookup, key injection and the installer — fast, and easy to audit.</p>
+        <p>A 100 KB DLL handles XML parsing, juk lookup and key injection. The setup wizard is Rust as well; it unzips in about 6 ms.</p>
       </article>
     </div>
   </section>
@@ -78,7 +78,7 @@
   <section id="layouts" class="section">
     <div class="section-head">
       <p class="eyebrow">Layouts</p>
-      <h2>Pick one. Or switch with a hotkey.</h2>
+      <h2>Two layouts, a couple of hotkeys.</h2>
     </div>
     <div class="glass table-wrap">
       <table>
@@ -95,9 +95,9 @@
   <section id="source" class="section">
     <div class="glass source-card">
       <div>
-        <p class="eyebrow">Build it yourself</p>
-        <h2>Everything is in the repo.</h2>
-        <p>C# WinForms clone, Rust bridge, portable converter, the compressed installer and the reverse-engineering notes. CI builds the setup executable on every push.</p>
+        <p class="eyebrow">The repo</p>
+        <h2>It's all there — even the awkward bits.</h2>
+        <p>C# app, Rust bridge, no-window converter, setup wizard and the REA notes. CI builds the exe on each push.</p>
       </div>
       <a class="btn btn-ghost" href="https://github.com/jabirking-ux/Open-Bayanno">github.com/jabirking-ux/Open-Bayanno →</a>
     </div>
@@ -105,8 +105,8 @@
 </main>
 
 <footer class="glass footer">
-  <span>Open Bayanno — an independent reconstruction.</span>
-  <span>Built with care, not a template.</span>
+  <span>Open Bayanno — an independent rebuild.</span>
+  <span>Windows only. Bengali first.</span>
 </footer>
 
 <script src="script.js"></script>
