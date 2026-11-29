@@ -1,0 +1,3 @@
+Add-Type -AssemblyName System.Drawing
+$dirs = @('C:\Users\User\Documents\Open Bayanno\_assets\originals','C:\Users\User\Documents\Open Bayanno\_assets\embedded\exact','C:\Users\User\Documents\Open Bayanno\_assets\embedded\recovered','C:\Users\User\Documents\Open Bayanno\_assets\ico-images')
+foreach ($d in $dirs) { Get-ChildItem -LiteralPath $d -File -Recurse -Include *.png,*.jpg,*.bmp,*.ico | ForEach-Object { try { $img=[System.Drawing.Image]::FromFile($_.FullName); Write-Output ($_.FullName.Substring(('C:\Users\User\Documents\Open Bayanno\_assets').Length+1)+[char]9+$img.Width+'x'+$img.Height+[char]9+$img.PixelFormat+[char]9+$img.RawFormat.ToString()); $img.Dispose() } catch { Write-Output ($_.Name+[char]9+'ERR'+[char]9+$_.Exception.Message) } } }

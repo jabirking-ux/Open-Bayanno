@@ -1,0 +1,44 @@
+=== FILE: frmDictionary.resources len=180 ===
+COUNT=0
+=== FILE: frmDlg.resources len=180 ===
+COUNT=0
+=== FILE: frmLayoutCreator.resources len=18508 ===
+1	System.Drawing.Icon, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	18198	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	$this.Icon
+COUNT=1
+=== FILE: frmMain.resources len=300431 ===
+1	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	1502	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	btnMinimize.Image
+2	System.Drawing.Icon, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	297342	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	$this.Icon
+3	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	1077	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	btnDrag.Image
+COUNT=3
+=== FILE: frmOptions.resources len=3116 ===
+1	System.Drawing.Icon, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	2806	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	$this.Icon
+COUNT=1
+=== FILE: frmRegistration.resources len=130664 ===
+1	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	62136	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	LogoPictureBox.Image
+2	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	6232	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	PictureBox1.Image
+3	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	61848	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	PictureBox1.InitialImage
+COUNT=3
+=== FILE: frmSplash.resources len=64127 ===
+1	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	63787	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	$this.BackgroundImage
+COUNT=1
+=== FILE: myButton.resources len=180 ===
+COUNT=0
+=== FILE: Resources.resources len=320549 ===
+1	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	5679	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	SysTray
+2	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	967	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	Main16
+3	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	1116	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	Close3
+4	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	832	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	Close2
+5	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	8189	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	TopBar
+6	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	1601	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	Minimize
+7	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	826	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	Capture
+8	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	498	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	kb
+9	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	3718	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	tools
+10	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	472	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	Bar
+11	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	1034	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	Win
+12	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	894	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	Close
+13	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	3036	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	DragBar
+14	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	805	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	show
+15	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	1444	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	Main
+16	System.Drawing.Icon, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	288190	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	BanN
+17	System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a	448	00-01-00-00-00-FF-FF-FF-FF-01-00-00-00-00-00-00	XKey
+COUNT=17

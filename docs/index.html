@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Bayanno — Bengali typing, rebuilt</title>
+<meta name="description" content="A clean reconstruction of Bijoy Bayanno: the same layouts, the same typing feel, with a tiny installer and an open codebase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+<div class="orb orb-three"></div>
+<div class="noise"></div>
+
+<header class="topbar glass">
+  <a class="brand" href="#top">
+    <span class="brand-mark">ও</span>
+    <span class="brand-name">Open Bayanno</span>
+  </a>
+  <nav>
+    <a href="#why">Why</a>
+    <a href="#layouts">Layouts</a>
+    <a href="#source">Source</a>
+    <a class="nav-cta" href="#download">Get the installer</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Windows · open source · 1:1 behaviour</p>
+      <h1>বিজয় বায়ান্নো,<br><span>opened up.</span></h1>
+      <p class="lede">The Bengali typing tool you already know — same keyboard maps, same juk rules, same key-by-key feel. Rebuilt from the binary, documented, and packaged in a small installer.</p>
+      <div class="actions">
+        <a class="btn btn-primary" id="download" href="https://github.com/jabirking-ux/Open-Bayanno/releases/latest/download/BijoyBayanno-Setup.exe">Download setup <span>↓</span></a>
+        <a class="btn btn-ghost" href="#source">Read the source</a>
+      </div>
+      <p class="fineprint">No telemetry. No account. The installer asks where you want it and gets out of the way.</p>
+    </div>
+    <div class="hero-visual">
+      <div class="glass panel screenshot">
+        <img src="assets/installer.png" alt="Open Bayanno installer wizard">
+      </div>
+      <div class="glass chip floating">
+        <span class="dot"></span> 6 ms install · 364 KB payload
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="section">
+    <div class="section-head">
+      <p class="eyebrow">What's inside</p>
+      <h2>Familiar typing. Cleaner plumbing.</h2>
+    </div>
+    <div class="cards">
+      <article class="glass card">
+        <span class="num">01</span>
+        <h3>Same layouts</h3>
+        <p>Bijoy Classic and Unicode XML files are shipped byte-for-byte, including all 34/41 key maps and every juk sequence.</p>
+      </article>
+      <article class="glass card">
+        <span class="num">02</span>
+        <h3>Same engine</h3>
+        <p>The 20-character queue, longest-suffix juk matching and Unicode SendInput path were reconstructed from the original CIL.</p>
+      </article>
+      <article class="glass card">
+        <span class="num">03</span>
+        <h3>Rust where it counts</h3>
+        <p>A tiny native bridge handles layout parsing, juk lookup, key injection and the installer — fast, and easy to audit.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="layouts" class="section">
+    <div class="section-head">
+      <p class="eyebrow">Layouts</p>
+      <h2>Pick one. Or switch with a hotkey.</h2>
+    </div>
+    <div class="glass table-wrap">
+      <table>
+        <thead><tr><th>Layout</th><th>Keys</th><th>Juks</th><th>Shortcut</th></tr></thead>
+        <tbody>
+          <tr><td>Classic</td><td>34</td><td>433</td><td>Alt + Ctrl + B</td></tr>
+          <tr><td>Unicode</td><td>41</td><td>35</td><td>Alt + Ctrl + V</td></tr>
+          <tr><td>English</td><td>—</td><td>—</td><td>pass-through</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="source" class="section">
+    <div class="glass source-card">
+      <div>
+        <p class="eyebrow">Build it yourself</p>
+        <h2>Everything is in the repo.</h2>
+        <p>C# WinForms clone, Rust bridge, portable converter, the compressed installer and the reverse-engineering notes. CI builds the setup executable on every push.</p>
+      </div>
+      <a class="btn btn-ghost" href="https://github.com/jabirking-ux/Open-Bayanno">github.com/jabirking-ux/Open-Bayanno →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="glass footer">
+  <span>Open Bayanno — an independent reconstruction.</span>
+  <span>Built with care, not a template.</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

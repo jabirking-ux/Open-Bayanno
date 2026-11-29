@@ -1,0 +1,189 @@
+[
+  {
+    "file": "frmMain\\01-btnMinimize.Image.bin",
+    "offset": 161,
+    "len": 1340,
+    "sha256": "1ae451f96d5df0d8dac0ff87f43cd9690f76a5a16cf6ff390d12cf1c7e587ab2",
+    "width": 20,
+    "height": 20,
+    "bitDepth": 8,
+    "colorType": 6,
+    "savedAs": "_assets\\embedded\\exact\\frmMain\\01-btnMinimize.Image.png"
+  },
+  {
+    "file": "frmMain\\03-btnDrag.Image.bin",
+    "offset": 161,
+    "len": 915,
+    "sha256": "8efaf26c73e0ab0047133291406efb45e8c9fab8bfcb4959a9c3084dbfda28c2",
+    "width": 77,
+    "height": 21,
+    "bitDepth": 8,
+    "colorType": 6,
+    "savedAs": "_assets\\embedded\\exact\\frmMain\\03-btnDrag.Image.png"
+  },
+  {
+    "file": "frmRegistration\\02-PictureBox1.Image.bin",
+    "offset": 161,
+    "len": 6070,
+    "sha256": "de49563616c050255af27981e57ab90a6a3a7da298bb126b879e6280985134a3",
+    "width": 396,
+    "height": 87,
+    "bitDepth": 8,
+    "colorType": 6,
+    "savedAs": "_assets\\embedded\\exact\\frmRegistration\\02-PictureBox1.Image.png"
+  },
+  {
+    "file": "Resources\\01-SysTray.bin",
+    "offset": 161,
+    "len": 5517,
+    "sha256": "3e9c1bcf7e19515b68cc1b420be7caae0b6b9d1b8d2c6940086053f793b101ed",
+    "width": 168,
+    "height": 31,
+    "bitDepth": 8,
+    "colorType": 6,
+    "savedAs": "_assets\\embedded\\exact\\Resources\\01-SysTray.png"
+  },
+  {
+    "file": "Resources\\02-Main16.bin",
+    "offset": 161,
+    "len": 805,
+    "sha256": "61ab76b434404c2c980b6b6d55e0d80300340712d691ef042569c5c66c743f66",
+    "width": 16,
+    "height": 16,
+    "bitDepth": 8,
+    "colorType": 6,
+    "savedAs": "_assets\\embedded\\exact\\Resources\\02-Main16.png"
+  },
+  {
+    "file": "Resources\\03-Close3.bin",
+    "offset": 161,
+    "len": 954,
+    "sha256": "e04efeab7390ac1e859b7da4636b0202fd7967e88dc5260f201e84da90452cee",
+    "width": 16,
+    "height": 16,
+    "bitDepth": 8,
+    "colorType": 6,
+    "savedAs": "_assets\\embedded\\exact\\Resources\\03-Close3.png"
+  },
+  {
+    "file": "Resources\\04-Close2.bin",
+    "offset": 161,
+    "len": 670,
+    "sha256": "16b9277afb96c5ed44c3369eb51ef9424fd3137b18042b39c90595dbec76c4ad",
+    "width": 16,
+    "height": 16,
+    "bitDepth": 8,
+    "colorType": 6,
+    "savedAs": "_assets\\embedded\\exact\\Resources\\04-Close2.png"
+  },
+  {
+    "file": "Resources\\05-TopBar.bin",
+    "offset": 161,
+    "len": 8027,
+    "sha256": "7788999acb090b0794fa91c1084d084c76ca3c84fe96f769f0a7892b6d061cda",
+    "width": 254,
+    "height": 28,
+    "bitDepth": 8,
+    "colorType": 6,
+    "savedAs": "_assets\\embedded\\exact\\Resources\\05-TopBar.png"
+  },
+  {
+    "file": "Resources\\06-Minimize.bin",
+    "offset": 161,
+    "len": 1439,
+    "sha256": "217e2d50f4dd73a43d4409c1627caa2a78d1bcc33ea8f1311733aab9f5082fc4",
+    "width": 20,
+    "height": 20,
+    "bitDepth": 8,
+    "colorType": 6,
+    "savedAs": "_assets\\embedded\\exact\\Resources\\06-Minimize.png"
+  },
+  {
+    "file": "Resources\\08-kb.bin",
+    "offset": 161,
+    "len": 336,
+    "sha256": "28f1d14fe355bf0e101cbfb77014d48edd0147586b232c85b6cbd85bd296477a",
+    "width": 16,
+    "height": 16,
+    "bitDepth": 8,
+    "colorType": 6,
+    "savedAs": "_assets\\embedded\\exact\\Resources\\08-kb.png"
+  },
+  {
+    "file": "Resources\\09-tools.bin",
+    "offset": 161,
+    "len": 3556,
+    "sha256": "b1573692ab4ca668088f2ed76668b00d74ed8ce3beb3b7b3fe1a5cc539dc3dbb",
+    "width": 16,
+    "height": 16,
+    "bitDepth": 8,
+    "colorType": 6,
+    "savedAs": "_assets\\embedded\\exact\\Resources\\09-tools.png"
+  },
+  {
+    "file": "Resources\\11-Win.bin",
+    "offset": 161,
+    "len": 872,
+    "sha256": "baf5cdb1cb12f8f1b37387c122c4a454cc85db13211187bff201cb7e3cf2a5b6",
+    "width": 16,
+    "height": 16,
+    "bitDepth": 8,
+    "colorType": 6,
+    "savedAs": "_assets\\embedded\\exact\\Resources\\11-Win.png"
+  },
+  {
+    "file": "Resources\\12-Close.bin",
+    "offset": 161,
+    "len": 732,
+    "sha256": "7a767e5b699d34e7e85cfabef09d71d67974210c1b5a44e8b4889338860e96f1",
+    "width": 16,
+    "height": 16,
+    "bitDepth": 8,
+    "colorType": 6,
+    "savedAs": "_assets\\embedded\\exact\\Resources\\12-Close.png"
+  },
+  {
+    "file": "Resources\\13-DragBar.bin",
+    "offset": 161,
+    "len": 2874,
+    "sha256": "a1d26c423433f33c50aa9e0564107187cd419e88ecd446a17760560e8e6ee8a7",
+    "width": 10,
+    "height": 26,
+    "bitDepth": 8,
+    "colorType": 2,
+    "savedAs": "_assets\\embedded\\exact\\Resources\\13-DragBar.png"
+  },
+  {
+    "file": "Resources\\14-show.bin",
+    "offset": 161,
+    "len": 643,
+    "sha256": "1fa6211c27168cc6ecd7a89cd84b9b864c9bf151f27389f3e226fb79b57ef4df",
+    "width": 16,
+    "height": 16,
+    "bitDepth": 8,
+    "colorType": 6,
+    "savedAs": "_assets\\embedded\\exact\\Resources\\14-show.png"
+  },
+  {
+    "file": "Resources\\15-Main.bin",
+    "offset": 161,
+    "len": 1282,
+    "sha256": "4297238a399d6d69de0478355983af1ab39fcc198e8caa77ce76b308836b8268",
+    "width": 24,
+    "height": 24,
+    "bitDepth": 8,
+    "colorType": 6,
+    "savedAs": "_assets\\embedded\\exact\\Resources\\15-Main.png"
+  },
+  {
+    "file": "Resources\\17-XKey.bin",
+    "offset": 161,
+    "len": 286,
+    "sha256": "15d3c71bf19b03765048e327f8a013b32bf92b7db61ed4190367347f02901220",
+    "width": 16,
+    "height": 16,
+    "bitDepth": 8,
+    "colorType": 6,
+    "savedAs": "_assets\\embedded\\exact\\Resources\\17-XKey.png"
+  }
+]

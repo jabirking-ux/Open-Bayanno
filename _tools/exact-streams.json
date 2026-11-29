@@ -1,0 +1,144 @@
+[
+  {
+    "file": "frmLayoutCreator\\01-_this.Icon.bin",
+    "len": 18198,
+    "ico": {
+      "offset": 255,
+      "count": 6,
+      "total": 17687,
+      "sha256": "2a61d20469a7abd54a5ff46f56970aae51e5a4e9d173f949945495fa4d5319f8",
+      "file": "_assets\\embedded\\exact\\frmLayoutCreator\\01-_this.Icon.ico"
+    }
+  },
+  {
+    "file": "frmMain\\01-btnMinimize.Image.bin",
+    "len": 1502
+  },
+  {
+    "file": "frmMain\\02-_this.Icon.bin",
+    "len": 297342,
+    "ico": {
+      "offset": 255,
+      "count": 9,
+      "total": 296831,
+      "sha256": "49e86a4eab1e089719115ca3dd1bafdd282a9e2251be04cc1525553199cd055d",
+      "file": "_assets\\embedded\\exact\\frmMain\\02-_this.Icon.ico"
+    }
+  },
+  {
+    "file": "frmMain\\03-btnDrag.Image.bin",
+    "len": 1077
+  },
+  {
+    "file": "frmOptions\\01-_this.Icon.bin",
+    "len": 2806,
+    "ico": {
+      "offset": 255,
+      "count": 2,
+      "total": 2295,
+      "sha256": "027d0abf66908230e254f36f3c4a31e9fc5d18fbaf9310b2519b08d40f5abab4",
+      "file": "_assets\\embedded\\exact\\frmOptions\\01-_this.Icon.ico"
+    }
+  },
+  {
+    "file": "frmRegistration\\01-LogoPictureBox.Image.bin",
+    "len": 62136
+  },
+  {
+    "file": "frmRegistration\\02-PictureBox1.Image.bin",
+    "len": 6232
+  },
+  {
+    "file": "frmRegistration\\03-PictureBox1.InitialImage.bin",
+    "len": 61848
+  },
+  {
+    "file": "frmSplash\\01-_this.BackgroundImage.bin",
+    "len": 63787,
+    "jpeg": {
+      "offset": 161,
+      "len": 8008,
+      "sha256": "d6e2aeb4673b474e1fe036daaed5e8ba9edc70f66e5e66a11b2c7702cec46f83"
+    }
+  },
+  {
+    "file": "Resources\\01-SysTray.bin",
+    "len": 5679
+  },
+  {
+    "file": "Resources\\02-Main16.bin",
+    "len": 967
+  },
+  {
+    "file": "Resources\\03-Close3.bin",
+    "len": 1116
+  },
+  {
+    "file": "Resources\\04-Close2.bin",
+    "len": 832
+  },
+  {
+    "file": "Resources\\05-TopBar.bin",
+    "len": 8189
+  },
+  {
+    "file": "Resources\\06-Minimize.bin",
+    "len": 1601
+  },
+  {
+    "file": "Resources\\07-Capture.bin",
+    "len": 826,
+    "jpeg": {
+      "offset": 161,
+      "len": 664,
+      "sha256": "f362e26b11c8bd5aff1c8f64edcd7bfee99d89ed8ba6bcef1da5339c3678cb88"
+    }
+  },
+  {
+    "file": "Resources\\08-kb.bin",
+    "len": 498
+  },
+  {
+    "file": "Resources\\09-tools.bin",
+    "len": 3718
+  },
+  {
+    "file": "Resources\\10-Bar.bin",
+    "len": 472
+  },
+  {
+    "file": "Resources\\11-Win.bin",
+    "len": 1034
+  },
+  {
+    "file": "Resources\\12-Close.bin",
+    "len": 894
+  },
+  {
+    "file": "Resources\\13-DragBar.bin",
+    "len": 3036
+  },
+  {
+    "file": "Resources\\14-show.bin",
+    "len": 805
+  },
+  {
+    "file": "Resources\\15-Main.bin",
+    "len": 1444
+  },
+  {
+    "file": "Resources\\16-BanN.bin",
+    "len": 288190,
+    "ico": {
+      "offset": 255,
+      "count": 5,
+      "total": 287679,
+      "sha256": "419de8533d00c32f86e754aaed78585838fb072e2c9368f50b621e331b069236",
+      "file": "_assets\\embedded\\exact\\Resources\\16-BanN.ico"
+    }
+  },
+  {
+    "file": "Resources\\17-XKey.bin",
+    "len": 448
+  }
+]

@@ -1,0 +1,87 @@
+=== FILE BijoyBayanno.frmDictionary.resources.resources ===
+=== FILE BijoyBayanno.frmDlg.resources.resources ===
+=== FILE BijoyBayanno.frmLayoutCreator.resources.resources ===
+--- ENTRY key="$this.Icon" type=System.Drawing.Icon
+image/icon System.Drawing.Icon (Icon) prop Size={Width=48, Height=48}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.frmLayoutCreator.resources__this.Icon.ico len=17942 sha256=e63782aa854b53f104e77806ad280107025a274a0327f9cc9781c8dcb5968e81
+=== FILE BijoyBayanno.frmMain.resources.resources ===
+--- ENTRY key="btnMinimize.Image" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=20, Height=20}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.frmMain.resources_btnMinimize.Image.png len=1340 sha256=42d58496fa710aef54e3c74a9f91e3dd349b30b8b1378c1062014bddaf52729a
+--- ENTRY key="$this.Icon" type=System.Drawing.Icon
+image/icon System.Drawing.Icon (Icon) prop Size={Width=32, Height=32}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.frmMain.resources__this.Icon.ico len=297086 sha256=9b14cc4a455d2b3521d8037f3d8d1dfb46fa7e07e0f95e3bfe4d368b084e3471
+--- ENTRY key="btnDrag.Image" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=77, Height=21}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.frmMain.resources_btnDrag.Image.png len=870 sha256=61b00cc0ea8ea88e64228cdb09a4d7b1d62b0c36805d99a1e093453d720bc041
+=== FILE BijoyBayanno.frmOptions.resources.resources ===
+--- ENTRY key="$this.Icon" type=System.Drawing.Icon
+image/icon System.Drawing.Icon (Icon) prop Size={Width=16, Height=16}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.frmOptions.resources__this.Icon.ico len=2550 sha256=4577bedfa435704bb537dfc70bb5afbe8658dca04aa02026fd4a2aa8d868c1bf
+=== FILE BijoyBayanno.frmRegistration.resources.resources ===
+--- ENTRY key="LogoPictureBox.Image" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=286, Height=72}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.frmRegistration.resources_LogoPictureBox.Image.bmp len=61974 sha256=6d2f6c07aeccad0b332744248626e010aeb37204f0154653c3702b881534253f
+--- ENTRY key="PictureBox1.Image" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=396, Height=87}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.frmRegistration.resources_PictureBox1.Image.png len=5767 sha256=b313e9f7bee8d4f86ca87a85454e08f9c4171cfb77f3ac164a2a8d8f27e0fffd
+--- ENTRY key="PictureBox1.InitialImage" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=285, Height=72}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.frmRegistration.resources_PictureBox1.InitialImage.bmp len=61686 sha256=ffc796e9e0671bad3839fbec417668c91ffd7e2c9edb9fd4ce54aa08ababf6e7
+=== FILE BijoyBayanno.frmSplash.resources.resources ===
+--- ENTRY key="$this.BackgroundImage" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=240, Height=277}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.frmSplash.resources__this.BackgroundImage.jpg len=63609 sha256=26999d6b0017c0a1cb80bb28544c91be9db739c46606d9fd0291bca0f948a474
+=== FILE BijoyBayanno.myButton.resources.resources ===
+=== FILE BijoyBayanno.Resources.resources.resources ===
+--- ENTRY key="SysTray" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=168, Height=31}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.Resources.resources_SysTray.png len=5499 sha256=50a367286f3acaad56e565a3251be6eea8205a5f3dcbb303669d8794978006f3
+--- ENTRY key="Main16" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=16, Height=16}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.Resources.resources_Main16.png len=808 sha256=fd2a0354b835c92b8824c086c4989cdee2de72193b4af2da2aaf037fd0ed995c
+--- ENTRY key="Close3" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=16, Height=16}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.Resources.resources_Close3.png len=959 sha256=a20b1d1aa387d03983f1c175fe2747214ea6427f97d6123be500f6ad19f03087
+--- ENTRY key="Close2" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=16, Height=16}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.Resources.resources_Close2.png len=644 sha256=7e6c537e534e7c0117752ecd0d9f9db216d0e1e78cdf8b6691401cc0f8e0c8c8
+--- ENTRY key="TopBar" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=254, Height=28}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.Resources.resources_TopBar.png len=8057 sha256=9579489851b281524fdf3860a24eedd6012d4b1fd93864ba25b349a4c268a806
+--- ENTRY key="Minimize" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=20, Height=20}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.Resources.resources_Minimize.png len=1435 sha256=9678ca402c01be92672ef836fd6fdb5f0549115e027e6a07ed26ea3bb1576cd4
+--- ENTRY key="Capture" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=1, Height=30}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.Resources.resources_Capture.jpg len=664 sha256=f362e26b11c8bd5aff1c8f64edcd7bfee99d89ed8ba6bcef1da5339c3678cb88
+--- ENTRY key="kb" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=16, Height=16}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.Resources.resources_kb.png len=325 sha256=348495b345a6b84c2522080a93a7c0468ec07e88518495c8bc15efd3ea85e116
+--- ENTRY key="tools" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=16, Height=16}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.Resources.resources_tools.png len=3550 sha256=c245417b639dfd2d7b88d0f8541595a1eded4b7119805a8edfad51107adb1091
+--- ENTRY key="Bar" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=1, Height=64}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.Resources.resources_Bar.bmp len=310 sha256=d3cf460ee53fc18e24b21081ac62bdcef63f84b53785f97d81371303cd60c7a2
+--- ENTRY key="Win" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=16, Height=16}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.Resources.resources_Win.png len=848 sha256=a22c4e9949cd93dde4126f298bd1df187aedfb1b99c04f6343a0736fd81d5ef5
+--- ENTRY key="Close" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=16, Height=16}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.Resources.resources_Close.png len=724 sha256=eb262c7f6a44d8586489fdf4c79f8857cbdcd95cf4a560ebe79c74841966bcb8
+--- ENTRY key="DragBar" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=10, Height=26}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.Resources.resources_DragBar.png len=2873 sha256=b462213608a96d7ead00466d7a5f1d2cdc7179d7c194e8b3420cd91723e63acd
+--- ENTRY key="show" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=16, Height=16}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.Resources.resources_show.png len=629 sha256=35313a07fc3ad117427c6d67a9b56e32e5738aab8836341f8769f4f19e4c1aba
+--- ENTRY key="Main" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=24, Height=24}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.Resources.resources_Main.png len=1301 sha256=35a08f40abf568b0f3219098ef19222a133f61a2041807632fbdac2e545173ef
+--- ENTRY key="BanN" type=System.Drawing.Icon
+image/icon System.Drawing.Icon (Icon) prop Size={Width=32, Height=32}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.Resources.resources_BanN.ico len=287934 sha256=320d0f4dac55a388e64055370d1bec10b0783f69e5eca36b0c5694a655682f4b
+--- ENTRY key="XKey" type=System.Drawing.Bitmap
+image/icon System.Drawing.Bitmap System.Drawing.Bitmap prop Size={Width=16, Height=16}
+IMAGE-> C:\Users\User\Documents\Open Bayanno\_assets\raw\decoded\BijoyBayanno.Resources.resources_XKey.png len=272 sha256=3c9e92ddd5758f06fe7c0500dc80ed822f15b97587316960cc113ae9fd125328

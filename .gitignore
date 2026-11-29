@@ -1,0 +1,22 @@
+# build output
+dist/
+**/target/
+**/bin/
+**/obj/
+
+# local analysis / generated runtime evidence
+_runtime/
+_decompiled/
+_rea/
+_assets/raw/decoded/
+_assets/raw/il/
+_assets/raw/ui/
+_assets/embedded/
+_assets/originals/
+_assets/pe-icons/
+_assets/ico-images/
+
+# temp
+*.tmp
+*.log
+*.exe

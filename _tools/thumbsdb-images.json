@@ -1,0 +1,44 @@
+[
+  {
+    "index": 1,
+    "offset": 2060,
+    "len": 979,
+    "sha256": "59ea9f5281a834f4952f90567eef8b3afc4db3b2d99863fb148a75ee454567c6",
+    "savedAs": "C:\\Users\\User\\Documents\\Open Bayanno\\_assets\\originals\\thumbsdb-images\\thumb-1.jpg"
+  },
+  {
+    "index": 2,
+    "offset": 3148,
+    "len": 977,
+    "sha256": "a9720758d7f54e4274e735cd3352baba17f596560743afd5d2c72d3700ffd356",
+    "savedAs": "C:\\Users\\User\\Documents\\Open Bayanno\\_assets\\originals\\thumbsdb-images\\thumb-2.jpg"
+  },
+  {
+    "index": 3,
+    "offset": 4172,
+    "len": 1508,
+    "sha256": "aae2bf84de5ca9f465b9350623ef8cd6271c0e2472433c4caeb1d1b784356e0c",
+    "savedAs": "C:\\Users\\User\\Documents\\Open Bayanno\\_assets\\originals\\thumbsdb-images\\thumb-3.jpg"
+  },
+  {
+    "index": 4,
+    "offset": 5708,
+    "len": 1009,
+    "sha256": "09d06ea91072f38c567e92711db6d8ac92fc035ef8ac2658fe904480a539fe0a",
+    "savedAs": "C:\\Users\\User\\Documents\\Open Bayanno\\_assets\\originals\\thumbsdb-images\\thumb-4.jpg"
+  },
+  {
+    "index": 5,
+    "offset": 6860,
+    "len": 1042,
+    "sha256": "c1d0cb5a9065326e8e0b075f30efdaffc5074c76476f9da30403ca7b02f7ad2f",
+    "savedAs": "C:\\Users\\User\\Documents\\Open Bayanno\\_assets\\originals\\thumbsdb-images\\thumb-5.jpg"
+  },
+  {
+    "index": 6,
+    "offset": 7948,
+    "len": 1013,
+    "sha256": "6e854309cb0ff5cf36aa922fe8e600d175d4cab53e8ace24e708f22ff319a794",
+    "savedAs": "C:\\Users\\User\\Documents\\Open Bayanno\\_assets\\originals\\thumbsdb-images\\thumb-6.jpg"
+  }
+]

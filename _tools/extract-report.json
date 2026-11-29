@@ -1,0 +1,181 @@
+{
+  "origReport": [
+    {
+      "rel": "Bijoy(Bayanno).bmp",
+      "len": 101240,
+      "before": "ae3815ce9d8a73fa14b976cb9fc3e53af1b6a4b4ca272c95548a62fa569ad2b8",
+      "after": "ae3815ce9d8a73fa14b976cb9fc3e53af1b6a4b4ca272c95548a62fa569ad2b8",
+      "ok": true
+    },
+    {
+      "rel": "Ekushe.bmp",
+      "len": 101240,
+      "before": "4d4c990549a49e1d30b2f7b149f72b5678d008d8338854f315a9f33d0e5879e4",
+      "after": "4d4c990549a49e1d30b2f7b149f72b5678d008d8338854f315a9f33d0e5879e4",
+      "ok": true
+    },
+    {
+      "rel": "Bijoy52.ico",
+      "len": 136606,
+      "before": "e8a732f8533f0ff936b692e34caa452db4388739a74974b295bdea9969ca24e5",
+      "after": "e8a732f8533f0ff936b692e34caa452db4388739a74974b295bdea9969ca24e5",
+      "ok": true
+    },
+    {
+      "rel": "Icons\\Classic.ico",
+      "len": 3606,
+      "before": "c5a230a47c536fed4546ed2e528cdf4eb0a08381830bfa1719ddefd8f6593aa8",
+      "after": "c5a230a47c536fed4546ed2e528cdf4eb0a08381830bfa1719ddefd8f6593aa8",
+      "ok": true
+    },
+    {
+      "rel": "Icons\\Unicode.ico",
+      "len": 3606,
+      "before": "7e3b1f7c48633ec7bcbf79d110564688cfdd3cbfb4f7f7812381deb0c8107658",
+      "after": "7e3b1f7c48633ec7bcbf79d110564688cfdd3cbfb4f7f7812381deb0c8107658",
+      "ok": true
+    },
+    {
+      "rel": "Icons\\Thumbs.db",
+      "len": 9216,
+      "before": "c47d413b47d9891de853aa3bfe6660ea2fbe40fb1db1ffc75663344aed7437b9",
+      "after": "c47d413b47d9891de853aa3bfe6660ea2fbe40fb1db1ffc75663344aed7437b9",
+      "ok": true
+    }
+  ],
+  "iconReport": [
+    {
+      "id": 2,
+      "name": "pe-icon-2-128x128-32bpp.bin",
+      "offset": 997168,
+      "bytes": 67624,
+      "h": "1861829bc407733bbc48c13a220cb26beaebf18320bc998af267c6fd9be34c2f",
+      "expect": "1861829bc407733bbc48c13a220cb26beaebf18320bc998af267c6fd9be34c2f",
+      "ok": true,
+      "dim": "128x128 32bpp"
+    },
+    {
+      "id": 3,
+      "name": "pe-icon-3-96x96-32bpp.bin",
+      "offset": 1064792,
+      "bytes": 38056,
+      "h": "51ceb05cf153c9b30ac297274e86ab536fdc05c3af7ad0552358d2dbcefbf98a",
+      "expect": "51ceb05cf153c9b30ac297274e86ab536fdc05c3af7ad0552358d2dbcefbf98a",
+      "ok": true,
+      "dim": "96x96 32bpp"
+    },
+    {
+      "id": 4,
+      "name": "pe-icon-4-64x64-32bpp.bin",
+      "offset": 1102848,
+      "bytes": 16936,
+      "h": "627f9ea877615497598b51c258c809c45e0388ee6135e2d719114f45ddc7fad1",
+      "expect": "627f9ea877615497598b51c258c809c45e0388ee6135e2d719114f45ddc7fad1",
+      "ok": true,
+      "dim": "64x64 32bpp"
+    },
+    {
+      "id": 5,
+      "name": "pe-icon-5-48x48-32bpp.bin",
+      "offset": 1119784,
+      "bytes": 9640,
+      "h": "7286e24d9fc3520eb6e68c415116f3732f409e5b55973a72d59b300f53e7a0a5",
+      "expect": "7286e24d9fc3520eb6e68c415116f3732f409e5b55973a72d59b300f53e7a0a5",
+      "ok": true,
+      "dim": "48x48 32bpp"
+    },
+    {
+      "id": 6,
+      "name": "pe-icon-6-32x32-32bpp.bin",
+      "offset": 1129424,
+      "bytes": 4264,
+      "h": "8ac9cce85fec116a23d0e2ee0a1a20f5c9bd83c87809e0fa157aae90c92964af",
+      "expect": "8ac9cce85fec116a23d0e2ee0a1a20f5c9bd83c87809e0fa157aae90c92964af",
+      "ok": true,
+      "dim": "32x32 32bpp"
+    }
+  ],
+  "resReport": [
+    {
+      "name": "frmOptions.resources.resources",
+      "prefix": 3116,
+      "off": 1108,
+      "len": 3116,
+      "h": "8266bc266b4d9087e321a159ea4ac34ea4c92476191c4a6bdddf086d20c31191",
+      "expect": "8266bc266b4d9087e321a159ea4ac34ea4c92476191c4a6bdddf086d20c31191",
+      "ok": true
+    },
+    {
+      "name": "Resources.resources.resources",
+      "prefix": 320549,
+      "off": 4228,
+      "len": 320549,
+      "h": "1c7b3a0fc7ef61011f34d03dcd1d69f6c654d2e33c5c9526461dfcb72c22a3a3",
+      "expect": "1c7b3a0fc7ef61011f34d03dcd1d69f6c654d2e33c5c9526461dfcb72c22a3a3",
+      "ok": true
+    },
+    {
+      "name": "frmLayoutCreator.resources.resources",
+      "prefix": 18508,
+      "off": 324781,
+      "len": 18508,
+      "h": "ded02d32b02863b9ead15c43e026772927f047ada42a37c9546f4b4b754dbe93",
+      "expect": "ded02d32b02863b9ead15c43e026772927f047ada42a37c9546f4b4b754dbe93",
+      "ok": true
+    },
+    {
+      "name": "myButton.resources.resources",
+      "prefix": 180,
+      "off": 343293,
+      "len": 180,
+      "h": "e13ed2c59366d0eea74863fd71a81f0cb977cce1edfde304fc538690a4f6ac89",
+      "expect": "e13ed2c59366d0eea74863fd71a81f0cb977cce1edfde304fc538690a4f6ac89",
+      "ok": true
+    },
+    {
+      "name": "frmRegistration.resources.resources",
+      "prefix": 130664,
+      "off": 343477,
+      "len": 130664,
+      "h": "c089d200ba40bb1a4323a415e6b609f280c034aada22757f6cb20f0182c8bac4",
+      "expect": "c089d200ba40bb1a4323a415e6b609f280c034aada22757f6cb20f0182c8bac4",
+      "ok": true
+    },
+    {
+      "name": "frmDlg.resources.resources",
+      "prefix": 180,
+      "off": 474145,
+      "len": 180,
+      "h": "e13ed2c59366d0eea74863fd71a81f0cb977cce1edfde304fc538690a4f6ac89",
+      "expect": "e13ed2c59366d0eea74863fd71a81f0cb977cce1edfde304fc538690a4f6ac89",
+      "ok": true
+    },
+    {
+      "name": "frmDictionary.resources.resources",
+      "prefix": 180,
+      "off": 474329,
+      "len": 180,
+      "h": "e13ed2c59366d0eea74863fd71a81f0cb977cce1edfde304fc538690a4f6ac89",
+      "expect": "e13ed2c59366d0eea74863fd71a81f0cb977cce1edfde304fc538690a4f6ac89",
+      "ok": true
+    },
+    {
+      "name": "frmMain.resources.resources",
+      "prefix": 300431,
+      "off": 474513,
+      "len": 300431,
+      "h": "4fdd2c517a613d45487ffa6acb6869986115d240964362c73ca36247b839f330",
+      "expect": "4fdd2c517a613d45487ffa6acb6869986115d240964362c73ca36247b839f330",
+      "ok": true
+    },
+    {
+      "name": "frmSplash.resources.resources",
+      "prefix": 64127,
+      "off": 774948,
+      "len": 64127,
+      "h": "08b90a2486df2943894961bf097da5582ae5e1d9a3929b37dc38edf9d56e1d15",
+      "expect": "08b90a2486df2943894961bf097da5582ae5e1d9a3929b37dc38edf9d56e1d15",
+      "ok": true
+    }
+  ]
+}

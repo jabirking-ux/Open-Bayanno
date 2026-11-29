@@ -1,0 +1,2 @@
+$dirs = @('C:\Users\User\Documents\Open Bayanno\_assets\originals','C:\Users\User\Documents\Open Bayanno\_assets\pe-icons','C:\Users\User\Documents\Open Bayanno\_assets\embedded','C:\Users\User\Documents\Open Bayanno\_assets\ico-images')
+foreach ($d in $dirs) { Get-ChildItem -LiteralPath $d -File -Recurse | ForEach-Object { $h=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLower(); $rel=$_.FullName.Substring(('C:\Users\User\Documents\Open Bayanno\_assets').Length+1); Write-Output ($rel+[char]9+$_.Length+[char]9+$h) } }

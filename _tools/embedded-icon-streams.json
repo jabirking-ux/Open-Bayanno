@@ -1,0 +1,178 @@
+[
+  {
+    "file": "frmLayoutCreator\\01-_this.Icon.bin",
+    "prefixOffset": 250,
+    "streamOffset": 255,
+    "len": 17942,
+    "sha256": "e63782aa854b53f104e77806ad280107025a274a0327f9cc9781c8dcb5968e81",
+    "count": 6,
+    "images": [
+      {
+        "wh": "48x48",
+        "bpp": 0,
+        "size": 1640,
+        "off": 102
+      },
+      {
+        "wh": "16x16",
+        "bpp": 0,
+        "size": 296,
+        "off": 1742
+      },
+      {
+        "wh": "48x48",
+        "bpp": 0,
+        "size": 3752,
+        "off": 2038
+      },
+      {
+        "wh": "16x16",
+        "bpp": 0,
+        "size": 1384,
+        "off": 5790
+      },
+      {
+        "wh": "48x48",
+        "bpp": 0,
+        "size": 9640,
+        "off": 7174
+      },
+      {
+        "wh": "16x16",
+        "bpp": 0,
+        "size": 1128,
+        "off": 16814
+      }
+    ],
+    "savedAs": "_assets\\embedded\\exact\\frmLayoutCreator\\01-_this.Icon.ico"
+  },
+  {
+    "file": "frmMain\\02-_this.Icon.bin",
+    "prefixOffset": 250,
+    "streamOffset": 255,
+    "len": 297086,
+    "sha256": "9b14cc4a455d2b3521d8037f3d8d1dfb46fa7e07e0f95e3bfe4d368b084e3471",
+    "count": 9,
+    "images": [
+      {
+        "wh": "16x16",
+        "bpp": 8,
+        "size": 1384,
+        "off": 150
+      },
+      {
+        "wh": "24x24",
+        "bpp": 8,
+        "size": 1736,
+        "off": 1534
+      },
+      {
+        "wh": "32x32",
+        "bpp": 8,
+        "size": 2216,
+        "off": 3270
+      },
+      {
+        "wh": "48x48",
+        "bpp": 8,
+        "size": 3752,
+        "off": 5486
+      },
+      {
+        "wh": "16x16",
+        "bpp": 32,
+        "size": 1128,
+        "off": 9238
+      },
+      {
+        "wh": "24x24",
+        "bpp": 32,
+        "size": 2440,
+        "off": 10366
+      },
+      {
+        "wh": "32x32",
+        "bpp": 32,
+        "size": 4264,
+        "off": 12806
+      },
+      {
+        "wh": "48x48",
+        "bpp": 32,
+        "size": 9640,
+        "off": 17070
+      },
+      {
+        "wh": "256x256",
+        "bpp": 32,
+        "size": 270376,
+        "off": 26710
+      }
+    ],
+    "savedAs": "_assets\\embedded\\exact\\frmMain\\02-_this.Icon.ico"
+  },
+  {
+    "file": "frmOptions\\01-_this.Icon.bin",
+    "prefixOffset": 250,
+    "streamOffset": 255,
+    "len": 2550,
+    "sha256": "4577bedfa435704bb537dfc70bb5afbe8658dca04aa02026fd4a2aa8d868c1bf",
+    "count": 2,
+    "images": [
+      {
+        "wh": "16x16",
+        "bpp": 8,
+        "size": 1384,
+        "off": 38
+      },
+      {
+        "wh": "16x16",
+        "bpp": 32,
+        "size": 1128,
+        "off": 1422
+      }
+    ],
+    "savedAs": "_assets\\embedded\\exact\\frmOptions\\01-_this.Icon.ico"
+  },
+  {
+    "file": "Resources\\16-BanN.bin",
+    "prefixOffset": 250,
+    "streamOffset": 255,
+    "len": 287934,
+    "sha256": "320d0f4dac55a388e64055370d1bec10b0783f69e5eca36b0c5694a655682f4b",
+    "count": 5,
+    "images": [
+      {
+        "wh": "16x16",
+        "bpp": 32,
+        "size": 1128,
+        "off": 86
+      },
+      {
+        "wh": "24x24",
+        "bpp": 32,
+        "size": 2440,
+        "off": 1214
+      },
+      {
+        "wh": "32x32",
+        "bpp": 32,
+        "size": 4264,
+        "off": 3654
+      },
+      {
+        "wh": "48x48",
+        "bpp": 32,
+        "size": 9640,
+        "off": 7918
+      },
+      {
+        "wh": "256x256",
+        "bpp": 32,
+        "size": 270376,
+        "off": 17558
+      }
+    ],
+    "savedAs": "_assets\\embedded\\exact\\Resources\\16-BanN.ico"
+  }
+]

@@ -1,0 +1,98 @@
+{
+  "source": "C:\\Program Files (x86)\\Ananda Computers\\Bijoy_Bayanno\\BijoyBayanno.exe",
+  "source_sha256": "30fa4653077c24537ba499bd8cdbce07a6482d4441f1b74af54186bd26f58060",
+  "cli_resources_rva": 8272,
+  "cli_resources_file_offset": 1104,
+  "resources": [
+    {
+      "name": "BijoyBayanno.frmOptions.resources",
+      "pe_file_offset_of_length_prefix": 1104,
+      "file_offset_of_data": 1108,
+      "declared_offset": 0,
+      "length": 3116,
+      "sha256": "8266bc266b4d9087e321a159ea4ac34ea4c92476191c4a6bdddf086d20c31191",
+      "output": "C:\\Users\\User\\Documents\\Open Bayanno\\_assets\\raw\\managed-resources\\BijoyBayanno.frmOptions.resources.resources",
+      "header_magic": "01000000"
+    },
+    {
+      "name": "BijoyBayanno.Resources.resources",
+      "pe_file_offset_of_length_prefix": 4224,
+      "file_offset_of_data": 4228,
+      "declared_offset": 3120,
+      "length": 320549,
+      "sha256": "1c7b3a0fc7ef61011f34d03dcd1d69f6c654d2e33c5c9526461dfcb72c22a3a3",
+      "output": "C:\\Users\\User\\Documents\\Open Bayanno\\_assets\\raw\\managed-resources\\BijoyBayanno.Resources.resources.resources",
+      "header_magic": "01000000"
+    },
+    {
+      "name": "BijoyBayanno.frmLayoutCreator.resources",
+      "pe_file_offset_of_length_prefix": 324777,
+      "file_offset_of_data": 324781,
+      "declared_offset": 323673,
+      "length": 18508,
+      "sha256": "ded02d32b02863b9ead15c43e026772927f047ada42a37c9546f4b4b754dbe93",
+      "output": "C:\\Users\\User\\Documents\\Open Bayanno\\_assets\\raw\\managed-resources\\BijoyBayanno.frmLayoutCreator.resources.resources",
+      "header_magic": "01000000"
+    },
+    {
+      "name": "BijoyBayanno.myButton.resources",
+      "pe_file_offset_of_length_prefix": 343289,
+      "file_offset_of_data": 343293,
+      "declared_offset": 342185,
+      "length": 180,
+      "sha256": "e13ed2c59366d0eea74863fd71a81f0cb977cce1edfde304fc538690a4f6ac89",
+      "output": "C:\\Users\\User\\Documents\\Open Bayanno\\_assets\\raw\\managed-resources\\BijoyBayanno.myButton.resources.resources",
+      "header_magic": "01000000"
+    },
+    {
+      "name": "BijoyBayanno.frmRegistration.resources",
+      "pe_file_offset_of_length_prefix": 343473,
+      "file_offset_of_data": 343477,
+      "declared_offset": 342369,
+      "length": 130664,
+      "sha256": "c089d200ba40bb1a4323a415e6b609f280c034aada22757f6cb20f0182c8bac4",
+      "output": "C:\\Users\\User\\Documents\\Open Bayanno\\_assets\\raw\\managed-resources\\BijoyBayanno.frmRegistration.resources.resources",
+      "header_magic": "01000000"
+    },
+    {
+      "name": "BijoyBayanno.frmDlg.resources",
+      "pe_file_offset_of_length_prefix": 474141,
+      "file_offset_of_data": 474145,
+      "declared_offset": 473037,
+      "length": 180,
+      "sha256": "e13ed2c59366d0eea74863fd71a81f0cb977cce1edfde304fc538690a4f6ac89",
+      "output": "C:\\Users\\User\\Documents\\Open Bayanno\\_assets\\raw\\managed-resources\\BijoyBayanno.frmDlg.resources.resources",
+      "header_magic": "01000000"
+    },
+    {
+      "name": "BijoyBayanno.frmDictionary.resources",
+      "pe_file_offset_of_length_prefix": 474325,
+      "file_offset_of_data": 474329,
+      "declared_offset": 473221,
+      "length": 180,
+      "sha256": "e13ed2c59366d0eea74863fd71a81f0cb977cce1edfde304fc538690a4f6ac89",
+      "output": "C:\\Users\\User\\Documents\\Open Bayanno\\_assets\\raw\\managed-resources\\BijoyBayanno.frmDictionary.resources.resources",
+      "header_magic": "01000000"
+    },
+    {
+      "name": "BijoyBayanno.frmMain.resources",
+      "pe_file_offset_of_length_prefix": 474509,
+      "file_offset_of_data": 474513,
+      "declared_offset": 473405,
+      "length": 300431,
+      "sha256": "4fdd2c517a613d45487ffa6acb6869986115d240964362c73ca36247b839f330",
+      "output": "C:\\Users\\User\\Documents\\Open Bayanno\\_assets\\raw\\managed-resources\\BijoyBayanno.frmMain.resources.resources",
+      "header_magic": "01000000"
+    },
+    {
+      "name": "BijoyBayanno.frmSplash.resources",
+      "pe_file_offset_of_length_prefix": 774944,
+      "file_offset_of_data": 774948,
+      "declared_offset": 773840,
+      "length": 64127,
+      "sha256": "08b90a2486df2943894961bf097da5582ae5e1d9a3929b37dc38edf9d56e1d15",
+      "output": "C:\\Users\\User\\Documents\\Open Bayanno\\_assets\\raw\\managed-resources\\BijoyBayanno.frmSplash.resources.resources",
+      "header_magic": "01000000"
+    }
+  ]
+}

@@ -1,0 +1,1295 @@
+# Member inventory - BijoyBayanno.exe (static, execution-free)
+
+Source: managed-members.json (ev_50fede1c...), managed-artifact.json (ev_2f1f2988...), EV-CONST (Constant table parsed from file bytes), EV-PINV (ev_81b96a77...). Artifact SHA-256 30fa4653077c24537ba499bd8cdbce07a6482d4441f1b74af54186bd26f58060, MVID 7184203e-31e2-49dd-9c2e-814b3d46cb49. Raw type codes (class:N / valuetype:N) are the REA signature resolver output; a legend for frequent codes appears at the end.
+
+All 37 TypeDefs below are from the target assembly; framework types referenced by them are excluded. Methods with no file-backed body are P/Invoke or runtime-provided delegates and are marked.
+
+## <Module>  [token 0x02000001, 0 methods, 0 fields]
+
+## BijoyBayanno.My.MyApplication  [token 0x02000002, 5 methods, 1 fields]
+
+Fields:
+- __ENCList : class:9<class:13> [static,private]
+
+Methods:
+- .cctor() -> void [token 0x06000001, rva 855096]
+- __ENCAddToList(object) -> void [token 0x06000002, rva 855112]
+- Main(string[]) -> void [token 0x06000003, rva 855384]
+- .ctor() -> void [token 0x06000004, rva 855444]
+- OnCreateMainForm() -> void [token 0x06000005, rva 855496]
+
+## BijoyBayanno.My.MyComputer  [token 0x02000003, 1 methods, 0 fields]
+
+Methods:
+- .ctor() -> void [token 0x06000006, rva 855520]
+
+## BijoyBayanno.My.MyProject  [token 0x02000004, 6 methods, 5 fields]
+
+Fields:
+- m_ComputerObjectProvider : class:28<class:12> [static,initonly,private]
+- m_AppObjectProvider : class:28<class:8> [static,initonly,private]
+- m_UserObjectProvider : class:28<class:25> [static,initonly,private]
+- m_MyFormsObjectProvider : class:28<class:20> [static,private]
+- m_MyWebServicesObjectProvider : class:28<class:24> [static,initonly,private]
+
+Methods:
+- .cctor() -> void [token 0x06000007, rva 855532]
+- get_Computer() -> class:12 [token 0x06000008, rva 855588]
+- get_Application() -> class:8 [token 0x06000009, rva 855616]
+- get_User() -> class:25 [token 0x0600000a, rva 855644]
+- get_Forms() -> class:20 [token 0x0600000b, rva 855672]
+- get_WebServices() -> class:24 [token 0x0600000c, rva 855700]
+
+## MyForms  [token 0x02000005, 21 methods, 8 fields]
+
+Fields:
+- m_frmDictionary : class:76 [public]
+- m_frmDlg : class:80 [public]
+- m_frmLayoutCreator : class:84 [public]
+- m_frmMain : class:88 [public]
+- m_frmOptions : class:92 [public]
+- m_frmRegistration : class:96 [public]
+- m_frmSplash : class:100 [public]
+- m_FormBeingCreated : class:33 [static,private]
+
+Methods:
+- get_frmDictionary() -> class:76 [token 0x0600000d, rva 855728]
+- get_frmDlg() -> class:80 [token 0x0600000e, rva 855768]
+- get_frmLayoutCreator() -> class:84 [token 0x0600000f, rva 855808]
+- get_frmMain() -> class:88 [token 0x06000010, rva 855848]
+- get_frmOptions() -> class:92 [token 0x06000011, rva 855888]
+- get_frmRegistration() -> class:96 [token 0x06000012, rva 855928]
+- get_frmSplash() -> class:100 [token 0x06000013, rva 855968]
+- set_frmDictionary(class:76) -> void [token 0x06000014, rva 856008]
+- set_frmDlg(class:80) -> void [token 0x06000015, rva 856076]
+- set_frmLayoutCreator(class:84) -> void [token 0x06000016, rva 856144]
+- set_frmMain(class:88) -> void [token 0x06000017, rva 856212]
+- set_frmOptions(class:92) -> void [token 0x06000018, rva 856280]
+- set_frmRegistration(class:96) -> void [token 0x06000019, rva 856348]
+- set_frmSplash(class:100) -> void [token 0x0600001a, rva 856416]
+- Create__Instance__(mvar:0) -> mvar:0 [token 0x0600001b, rva 856484]
+- Dispose__Instance__(mvar:0&) -> void [token 0x0600001c, rva 856800]
+- .ctor() -> void [token 0x0600001d, rva 856844]
+- Equals(object) -> bool [token 0x0600001e, rva 856856]
+- GetHashCode() -> i4 [token 0x0600001f, rva 856888]
+- GetType() -> class:37 [token 0x06000020, rva 856912]
+- ToString() -> string [token 0x06000021, rva 856940]
+
+## MyWebServices  [token 0x02000006, 7 methods, 0 fields]
+
+Methods:
+- Equals(object) -> bool [token 0x06000022, rva 856964]
+- GetHashCode() -> i4 [token 0x06000023, rva 856996]
+- GetType() -> class:37 [token 0x06000024, rva 857020]
+- ToString() -> string [token 0x06000025, rva 857048]
+- Create__Instance__(mvar:0) -> mvar:0 [token 0x06000026, rva 857072]
+- Dispose__Instance__(mvar:0&) -> void [token 0x06000027, rva 857116]
+- .ctor() -> void [token 0x06000028, rva 857148]
+
+## ThreadSafeObjectProvider`1  [token 0x02000007, 2 methods, 1 fields]
+
+Fields:
+- m_ThreadStaticValue : var:0 [static,private]
+
+Methods:
+- get_GetInstance() -> var:0 [token 0x06000029, rva 857160]
+- .ctor() -> void [token 0x0600002a, rva 857212]
+
+## BijoyBayanno.clsHandleInfo  [token 0x02000008, 5 methods, 2 fields]
+
+Fields:
+- lnghWnd : i4 [private]
+- layStatus : class:36 [private]
+
+Methods:
+- get_Handle() -> i4 [token 0x0600002b, rva 846244]
+- set_Handle(i4) -> void [token 0x0600002c, rva 846268]
+- get_Status() -> class:36 [token 0x0600002d, rva 846280]
+- set_Status(class:36) -> void [token 0x0600002e, rva 846304]
+- .ctor() -> void [token 0x0600002f, rva 846316]
+
+## BijoyBayanno.clsLayouts  [token 0x02000009, 3 methods, 7 fields]
+
+Fields:
+- Name : string [public]
+- IconName : string [public]
+- ID : i4 [public]
+- Key : class:41<i4,class:45> [public]
+- Juk : class:41<string,string> [public]
+- Shortcut : valuetype:40 [public]
+- Path : string [public]
+
+Methods:
+- .ctor() -> void [token 0x06000030, rva 846336]
+- Init(string) -> void [token 0x06000031, rva 846368]
+- Update() -> void [token 0x06000032, rva 847328]
+
+## LayoutShortcut  [token 0x0200000a, 0 methods, 4 fields]
+
+Fields:
+- Alt : bool [public]
+- Ctrl : bool [public]
+- Shift : bool [public]
+- KeyCode : i4 [public]
+
+## BijoyBayanno.NativeMethods  [token 0x0200000b, 2 methods, 0 fields]
+
+Methods:
+- .ctor() -> void [token 0x06000033, rva 848316]
+- SendInput(i4, valuetype:48&, i4) -> i4 [token 0x06000034, rva 0] - P/Invoke: SendInput (user32.dll)
+
+## INPUT  [token 0x0200000c, 0 methods, 4 fields]
+
+Fields:
+- dwType : valuetype:64 [public]
+- mi : valuetype:52 [public]
+- ki : valuetype:56 [public]
+- hi : valuetype:60 [public]
+
+## MOUSEINPUT  [token 0x0200000d, 0 methods, 6 fields]
+
+Fields:
+- dx : i4 [public]
+- dy : i4 [public]
+- mouseData : i4 [public]
+- dwFlags : valuetype:68 [public]
+- time : i4 [public]
+- dwExtraInfo : native-int [public]
+
+## KEYBDINPUT  [token 0x0200000e, 0 methods, 5 fields]
+
+Fields:
+- wVk : i2 [public]
+- wScan : i2 [public]
+- dwFlags : valuetype:72 [public]
+- time : i4 [public]
+- dwExtraInfo : native-int [public]
+
+## HARDWAREINPUT  [token 0x0200000f, 0 methods, 3 fields]
+
+Fields:
+- uMsg : i4 [public]
+- wParamL : i2 [public]
+- wParamH : i2 [public]
+
+## InputType  [token 0x02000010, 0 methods, 4 fields]
+
+Fields:
+- value__ : i4 [public]
+- Mouse : valuetype:64 [static,literal,public] = 0 (i4)
+- Keyboard : valuetype:64 [static,literal,public] = 1 (i4)
+- Hardware : valuetype:64 [static,literal,public] = 2 (i4)
+
+## MOUSEEVENTF  [token 0x02000011, 0 methods, 13 fields]
+
+Fields:
+- value__ : i4 [public]
+- MOVE : valuetype:68 [static,literal,public] = 1 (i4)
+- LEFTDOWN : valuetype:68 [static,literal,public] = 2 (i4)
+- LEFTUP : valuetype:68 [static,literal,public] = 4 (i4)
+- RIGHTDOWN : valuetype:68 [static,literal,public] = 8 (i4)
+- RIGHTUP : valuetype:68 [static,literal,public] = 16 (i4)
+- MIDDLEDOWN : valuetype:68 [static,literal,public] = 32 (i4)
+- MIDDLEUP : valuetype:68 [static,literal,public] = 64 (i4)
+- XDOWN : valuetype:68 [static,literal,public] = 128 (i4)
+- XUP : valuetype:68 [static,literal,public] = 256 (i4)
+- VIRTUALDESK : valuetype:68 [static,literal,public] = 1024 (i4)
+- WHEEL : valuetype:68 [static,literal,public] = 2048 (i4)
+- ABSOLUTE : valuetype:68 [static,literal,public] = 32768 (i4)
+
+## KEYEVENTF  [token 0x02000012, 0 methods, 5 fields]
+
+Fields:
+- value__ : i4 [public]
+- EXTENDEDKEY : valuetype:72 [static,literal,public] = 1 (i4)
+- KEYUP : valuetype:72 [static,literal,public] = 2 (i4)
+- UNICODE : valuetype:72 [static,literal,public] = 4 (i4)
+- SCANCODE : valuetype:72 [static,literal,public] = 8 (i4)
+
+## BijoyBayanno.frmDictionary  [token 0x02000013, 9 methods, 4 fields]
+
+Fields:
+- __ENCList : class:9<class:13> [static,private]
+- components : class:57 [private]
+- _lblEnglish : class:61 [private]
+- _Label1 : class:61 [private]
+
+Methods:
+- .cctor() -> void [token 0x06000035, rva 857224]
+- .ctor() -> void [token 0x06000036, rva 857240]
+- __ENCAddToList(object) -> void [token 0x06000037, rva 857264]
+- Dispose(bool) -> void [token 0x06000038, rva 857536]
+- InitializeComponent() -> void [token 0x06000039, rva 857592]
+- get_lblEnglish() -> class:61 [token 0x0600003a, rva 858128]
+- set_lblEnglish(class:61) -> void [token 0x0600003b, rva 858152]
+- get_Label1() -> class:61 [token 0x0600003c, rva 858164]
+- set_Label1(class:61) -> void [token 0x0600003d, rva 858188]
+
+## BijoyBayanno.frmDlg  [token 0x02000014, 35 methods, 18 fields]
+
+Fields:
+- __ENCList : class:9<class:13> [static,private]
+- components : class:57 [private]
+- _TextBox1 : class:65 [private]
+- _OK_Button : class:69 [private]
+- _Cancel_Button : class:69 [private]
+- _TextBox2 : class:65 [private]
+- _Label1 : class:61 [private]
+- _Label2 : class:61 [private]
+- _Label3 : class:61 [private]
+- _btnExpand : class:69 [private]
+- _ToolTip : class:73 [private]
+- _Label4 : class:61 [private]
+- _Label5 : class:61 [private]
+- _TextBox3 : class:65 [private]
+- oStr : string [public]
+- Options : string [public]
+- flagChar : bool [private]
+- flagHex : bool [private]
+
+Methods:
+- .cctor() -> void [token 0x0600003e, rva 858200]
+- .ctor() -> void [token 0x0600003f, rva 858216]
+- __ENCAddToList(object) -> void [token 0x06000040, rva 858260]
+- Dispose(bool) -> void [token 0x06000041, rva 858532]
+- InitializeComponent() -> void [token 0x06000042, rva 858588]
+- get_TextBox1() -> class:65 [token 0x06000043, rva 860368]
+- set_TextBox1(class:65) -> void [token 0x06000044, rva 860392]
+- get_OK_Button() -> class:69 [token 0x06000045, rva 860488]
+- set_OK_Button(class:69) -> void [token 0x06000046, rva 860512]
+- get_Cancel_Button() -> class:69 [token 0x06000047, rva 860608]
+- set_Cancel_Button(class:69) -> void [token 0x06000048, rva 860632]
+- get_TextBox2() -> class:65 [token 0x06000049, rva 860728]
+- set_TextBox2(class:65) -> void [token 0x0600004a, rva 860752]
+- get_Label1() -> class:61 [token 0x0600004b, rva 860764]
+- set_Label1(class:61) -> void [token 0x0600004c, rva 860788]
+- get_Label2() -> class:61 [token 0x0600004d, rva 860800]
+- set_Label2(class:61) -> void [token 0x0600004e, rva 860824]
+- get_Label3() -> class:61 [token 0x0600004f, rva 860836]
+- set_Label3(class:61) -> void [token 0x06000050, rva 860860]
+- get_btnExpand() -> class:69 [token 0x06000051, rva 860872]
+- set_btnExpand(class:69) -> void [token 0x06000052, rva 860896]
+- get_ToolTip() -> class:73 [token 0x06000053, rva 860992]
+- set_ToolTip(class:73) -> void [token 0x06000054, rva 861016]
+- get_Label4() -> class:61 [token 0x06000055, rva 861028]
+- set_Label4(class:61) -> void [token 0x06000056, rva 861052]
+- get_Label5() -> class:61 [token 0x06000057, rva 861064]
+- set_Label5(class:61) -> void [token 0x06000058, rva 861088]
+- get_TextBox3() -> class:65 [token 0x06000059, rva 861100]
+- set_TextBox3(class:65) -> void [token 0x0600005a, rva 861124]
+- OK_Button_Click(object, class:77) -> void [token 0x0600005b, rva 861220]
+- Cancel_Button_Click(object, class:77) -> void [token 0x0600005c, rva 861276]
+- btnExpand_Click(object, class:77) -> void [token 0x0600005d, rva 861296]
+- frmDlg_Load(object, class:77) -> void [token 0x0600005e, rva 861448]
+- TextBox1_TextChanged(object, class:77) -> void [token 0x0600005f, rva 861592]
+- TextBox3_TextChanged(object, class:77) -> void [token 0x06000060, rva 861832]
+
+## BijoyBayanno.frmLayoutCreator  [token 0x02000015, 308 methods, 138 fields]
+
+Fields:
+- __ENCList : class:9<class:13> [static,private]
+- components : class:57 [private]
+- _GroupBox2 : class:81 [private]
+- _txtName : class:65 [private]
+- _Label1 : class:61 [private]
+- _txtIco : class:65 [private]
+- _Label3 : class:61 [private]
+- _Label2 : class:61 [private]
+- _Label4 : class:61 [private]
+- _Label5 : class:61 [private]
+- _Label6 : class:61 [private]
+- _comLayouts : class:85 [private]
+- _Label7 : class:61 [private]
+- _btnEdit : class:69 [private]
+- _btnNew : class:69 [private]
+- _dlgFont : class:89 [private]
+- _btnFont : class:69 [private]
+- _comKey : class:85 [private]
+- _chkShift : class:93 [private]
+- _chkCtrl : class:93 [private]
+- _chkAlt : class:93 [private]
+- _btnSave : class:69 [private]
+- _TabControl1 : class:97 [private]
+- _TabPage1 : class:101 [private]
+- _GroupBox1 : class:81 [private]
+- _chkRShift : class:93 [private]
+- _chkLShift : class:93 [private]
+- _Button30 : class:69 [private]
+- _Button29 : class:69 [private]
+- _Button28 : class:69 [private]
+- _Button27 : class:69 [private]
+- _Button26 : class:69 [private]
+- _Button23 : class:69 [private]
+- _Button24 : class:69 [private]
+- _Button25 : class:69 [private]
+- _Button20 : class:69 [private]
+- _Button21 : class:69 [private]
+- _Button22 : class:69 [private]
+- _Button17 : class:69 [private]
+- _Button18 : class:69 [private]
+- _Button19 : class:69 [private]
+- _Button16 : class:69 [private]
+- _Button15 : class:69 [private]
+- _Button14 : class:69 [private]
+- _Button11 : class:69 [private]
+- _Button13 : class:69 [private]
+- _Button12 : class:69 [private]
+- _Button10 : class:69 [private]
+- _Button9 : class:69 [private]
+- _Button8 : class:69 [private]
+- _Button7 : class:69 [private]
+- _MyButton48 : class:140 [private]
+- _btnRShift : class:69 [private]
+- _MyButton47 : class:140 [private]
+- _Button5 : class:69 [private]
+- _MyButton46 : class:140 [private]
+- _MyButton45 : class:140 [private]
+- _MyButton44 : class:140 [private]
+- _MyButton43 : class:140 [private]
+- _MyButton42 : class:140 [private]
+- _Button4 : class:69 [private]
+- _MyButton41 : class:140 [private]
+- _MyButton40 : class:140 [private]
+- _btnLShift : class:69 [private]
+- _Button2 : class:69 [private]
+- _MyButton39 : class:140 [private]
+- _Button1 : class:69 [private]
+- _MyButton29 : class:140 [private]
+- _MyButton30 : class:140 [private]
+- _MyButton31 : class:140 [private]
+- _MyButton32 : class:140 [private]
+- _MyButton33 : class:140 [private]
+- _MyButton34 : class:140 [private]
+- _MyButton35 : class:140 [private]
+- _MyButton36 : class:140 [private]
+- _MyButton37 : class:140 [private]
+- _MyButton38 : class:140 [private]
+- _MyButton28 : class:140 [private]
+- _MyButton19 : class:140 [private]
+- _MyButton20 : class:140 [private]
+- _MyButton21 : class:140 [private]
+- _MyButton22 : class:140 [private]
+- _MyButton23 : class:140 [private]
+- _MyButton24 : class:140 [private]
+- _MyButton25 : class:140 [private]
+- _MyButton26 : class:140 [private]
+- _MyButton27 : class:140 [private]
+- _MyButton10 : class:140 [private]
+- _MyButton11 : class:140 [private]
+- _MyButton12 : class:140 [private]
+- _MyButton13 : class:140 [private]
+- _MyButton14 : class:140 [private]
+- _MyButton15 : class:140 [private]
+- _MyButton16 : class:140 [private]
+- _MyButton17 : class:140 [private]
+- _MyButton18 : class:140 [private]
+- _MyButton9 : class:140 [private]
+- _MyButton8 : class:140 [private]
+- _MyButton7 : class:140 [private]
+- _MyButton6 : class:140 [private]
+- _MyButton5 : class:140 [private]
+- _MyButton4 : class:140 [private]
+- _MyButton3 : class:140 [private]
+- _MyButton2 : class:140 [private]
+- _MyButton1 : class:140 [private]
+- _TabPage2 : class:101 [private]
+- _chkKey : class:93 [private]
+- _Column1 : class:105 [private]
+- _Column2 : class:105 [private]
+- _Label9 : class:61 [private]
+- _txtCom : class:65 [private]
+- _Label8 : class:61 [private]
+- _txtSeq : class:65 [private]
+- _btnDown : class:69 [private]
+- _btnUp : class:69 [private]
+- _btnUpdate : class:69 [private]
+- _btnAdd : class:69 [private]
+- _GroupBox3 : class:81 [private]
+- _picIco24 : class:109 [private]
+- _picIco16 : class:109 [private]
+- _lblNotFound : class:61 [private]
+- _btnDel : class:69 [private]
+- _dgJuks : class:113 [private]
+- _Label11 : class:61 [private]
+- _Label10 : class:61 [private]
+- _txtComHex : class:65 [private]
+- _txtSeqHex : class:65 [private]
+- _Label12 : class:61 [private]
+- _btnCancel : class:69 [private]
+- _chkListG : class:93 [private]
+- _ToolTips : class:73 [private]
+- _btnInsert : class:69 [private]
+- _Label13 : class:61 [private]
+- _txtCounter : class:65 [private]
+- blankLayout : class:41<i4,string[]> [private]
+- flagChar : bool [private]
+- flagHex : bool [private]
+- WorkLay : class:36 [private]
+
+Methods:
+- .cctor() -> void [token 0x06000061, rva 862032]
+- .ctor() -> void [token 0x06000062, rva 862048]
+- __ENCAddToList(object) -> void [token 0x06000063, rva 862156]
+- Dispose(bool) -> void [token 0x06000064, rva 862428]
+- InitializeComponent() -> void [token 0x06000065, rva 862484]
+- get_GroupBox2() -> class:81 [token 0x06000066, rva 887060]
+- set_GroupBox2(class:81) -> void [token 0x06000067, rva 887084]
+- get_txtName() -> class:65 [token 0x06000068, rva 887096]
+- set_txtName(class:65) -> void [token 0x06000069, rva 887120]
+- get_Label1() -> class:61 [token 0x0600006a, rva 887216]
+- set_Label1(class:61) -> void [token 0x0600006b, rva 887240]
+- get_txtIco() -> class:65 [token 0x0600006c, rva 887252]
+- set_txtIco(class:65) -> void [token 0x0600006d, rva 887276]
+- get_Label3() -> class:61 [token 0x0600006e, rva 887372]
+- set_Label3(class:61) -> void [token 0x0600006f, rva 887396]
+- get_Label2() -> class:61 [token 0x06000070, rva 887408]
+- set_Label2(class:61) -> void [token 0x06000071, rva 887432]
+- get_Label4() -> class:61 [token 0x06000072, rva 887444]
+- set_Label4(class:61) -> void [token 0x06000073, rva 887468]
+- get_Label5() -> class:61 [token 0x06000074, rva 887480]
+- set_Label5(class:61) -> void [token 0x06000075, rva 887504]
+- get_Label6() -> class:61 [token 0x06000076, rva 887516]
+- set_Label6(class:61) -> void [token 0x06000077, rva 887540]
+- get_comLayouts() -> class:85 [token 0x06000078, rva 887552]
+- set_comLayouts(class:85) -> void [token 0x06000079, rva 887576]
+- get_Label7() -> class:61 [token 0x0600007a, rva 887712]
+- set_Label7(class:61) -> void [token 0x0600007b, rva 887736]
+- get_btnEdit() -> class:69 [token 0x0600007c, rva 887748]
+- set_btnEdit(class:69) -> void [token 0x0600007d, rva 887772]
+- get_btnNew() -> class:69 [token 0x0600007e, rva 887868]
+- set_btnNew(class:69) -> void [token 0x0600007f, rva 887892]
+- get_dlgFont() -> class:89 [token 0x06000080, rva 887988]
+- set_dlgFont(class:89) -> void [token 0x06000081, rva 888012]
+- get_btnFont() -> class:69 [token 0x06000082, rva 888108]
+- set_btnFont(class:69) -> void [token 0x06000083, rva 888132]
+- get_comKey() -> class:85 [token 0x06000084, rva 888228]
+- set_comKey(class:85) -> void [token 0x06000085, rva 888252]
+- get_chkShift() -> class:93 [token 0x06000086, rva 888264]
+- set_chkShift(class:93) -> void [token 0x06000087, rva 888288]
+- get_chkCtrl() -> class:93 [token 0x06000088, rva 888300]
+- set_chkCtrl(class:93) -> void [token 0x06000089, rva 888324]
+- get_chkAlt() -> class:93 [token 0x0600008a, rva 888420]
+- set_chkAlt(class:93) -> void [token 0x0600008b, rva 888444]
+- get_btnSave() -> class:69 [token 0x0600008c, rva 888540]
+- set_btnSave(class:69) -> void [token 0x0600008d, rva 888564]
+- get_TabControl1() -> class:97 [token 0x0600008e, rva 888660]
+- set_TabControl1(class:97) -> void [token 0x0600008f, rva 888684]
+- get_TabPage1() -> class:101 [token 0x06000090, rva 888696]
+- set_TabPage1(class:101) -> void [token 0x06000091, rva 888720]
+- get_GroupBox1() -> class:81 [token 0x06000092, rva 888732]
+- set_GroupBox1(class:81) -> void [token 0x06000093, rva 888756]
+- get_chkRShift() -> class:93 [token 0x06000094, rva 888768]
+- set_chkRShift(class:93) -> void [token 0x06000095, rva 888792]
+- get_chkLShift() -> class:93 [token 0x06000096, rva 888888]
+- set_chkLShift(class:93) -> void [token 0x06000097, rva 888912]
+- get_Button30() -> class:69 [token 0x06000098, rva 889008]
+- set_Button30(class:69) -> void [token 0x06000099, rva 889032]
+- get_Button29() -> class:69 [token 0x0600009a, rva 889044]
+- set_Button29(class:69) -> void [token 0x0600009b, rva 889068]
+- get_Button28() -> class:69 [token 0x0600009c, rva 889080]
+- set_Button28(class:69) -> void [token 0x0600009d, rva 889104]
+- get_Button27() -> class:69 [token 0x0600009e, rva 889116]
+- set_Button27(class:69) -> void [token 0x0600009f, rva 889140]
+- get_Button26() -> class:69 [token 0x060000a0, rva 889152]
+- set_Button26(class:69) -> void [token 0x060000a1, rva 889176]
+- get_Button23() -> class:69 [token 0x060000a2, rva 889188]
+- set_Button23(class:69) -> void [token 0x060000a3, rva 889212]
+- get_Button24() -> class:69 [token 0x060000a4, rva 889224]
+- set_Button24(class:69) -> void [token 0x060000a5, rva 889248]
+- get_Button25() -> class:69 [token 0x060000a6, rva 889260]
+- set_Button25(class:69) -> void [token 0x060000a7, rva 889284]
+- get_Button20() -> class:69 [token 0x060000a8, rva 889296]
+- set_Button20(class:69) -> void [token 0x060000a9, rva 889320]
+- get_Button21() -> class:69 [token 0x060000aa, rva 889332]
+- set_Button21(class:69) -> void [token 0x060000ab, rva 889356]
+- get_Button22() -> class:69 [token 0x060000ac, rva 889368]
+- set_Button22(class:69) -> void [token 0x060000ad, rva 889392]
+- get_Button17() -> class:69 [token 0x060000ae, rva 889404]
+- set_Button17(class:69) -> void [token 0x060000af, rva 889428]
+- get_Button18() -> class:69 [token 0x060000b0, rva 889440]
+- set_Button18(class:69) -> void [token 0x060000b1, rva 889464]
+- get_Button19() -> class:69 [token 0x060000b2, rva 889476]
+- set_Button19(class:69) -> void [token 0x060000b3, rva 889500]
+- get_Button16() -> class:69 [token 0x060000b4, rva 889512]
+- set_Button16(class:69) -> void [token 0x060000b5, rva 889536]
+- get_Button15() -> class:69 [token 0x060000b6, rva 889548]
+- set_Button15(class:69) -> void [token 0x060000b7, rva 889572]
+- get_Button14() -> class:69 [token 0x060000b8, rva 889584]
+- set_Button14(class:69) -> void [token 0x060000b9, rva 889608]
+- get_Button11() -> class:69 [token 0x060000ba, rva 889620]
+- set_Button11(class:69) -> void [token 0x060000bb, rva 889644]
+- get_Button13() -> class:69 [token 0x060000bc, rva 889656]
+- set_Button13(class:69) -> void [token 0x060000bd, rva 889680]
+- get_Button12() -> class:69 [token 0x060000be, rva 889692]
+- set_Button12(class:69) -> void [token 0x060000bf, rva 889716]
+- get_Button10() -> class:69 [token 0x060000c0, rva 889728]
+- set_Button10(class:69) -> void [token 0x060000c1, rva 889752]
+- get_Button9() -> class:69 [token 0x060000c2, rva 889764]
+- set_Button9(class:69) -> void [token 0x060000c3, rva 889788]
+- get_Button8() -> class:69 [token 0x060000c4, rva 889800]
+- set_Button8(class:69) -> void [token 0x060000c5, rva 889824]
+- get_Button7() -> class:69 [token 0x060000c6, rva 889836]
+- set_Button7(class:69) -> void [token 0x060000c7, rva 889860]
+- get_MyButton48() -> class:140 [token 0x060000c8, rva 889872]
+- set_MyButton48(class:140) -> void [token 0x060000c9, rva 889896]
+- get_btnRShift() -> class:69 [token 0x060000ca, rva 889908]
+- set_btnRShift(class:69) -> void [token 0x060000cb, rva 889932]
+- get_MyButton47() -> class:140 [token 0x060000cc, rva 890028]
+- set_MyButton47(class:140) -> void [token 0x060000cd, rva 890052]
+- get_Button5() -> class:69 [token 0x060000ce, rva 890064]
+- set_Button5(class:69) -> void [token 0x060000cf, rva 890088]
+- get_MyButton46() -> class:140 [token 0x060000d0, rva 890100]
+- set_MyButton46(class:140) -> void [token 0x060000d1, rva 890124]
+- get_MyButton45() -> class:140 [token 0x060000d2, rva 890136]
+- set_MyButton45(class:140) -> void [token 0x060000d3, rva 890160]
+- get_MyButton44() -> class:140 [token 0x060000d4, rva 890172]
+- set_MyButton44(class:140) -> void [token 0x060000d5, rva 890196]
+- get_MyButton43() -> class:140 [token 0x060000d6, rva 890208]
+- set_MyButton43(class:140) -> void [token 0x060000d7, rva 890232]
+- get_MyButton42() -> class:140 [token 0x060000d8, rva 890244]
+- set_MyButton42(class:140) -> void [token 0x060000d9, rva 890268]
+- get_Button4() -> class:69 [token 0x060000da, rva 890280]
+- set_Button4(class:69) -> void [token 0x060000db, rva 890304]
+- get_MyButton41() -> class:140 [token 0x060000dc, rva 890316]
+- set_MyButton41(class:140) -> void [token 0x060000dd, rva 890340]
+- get_MyButton40() -> class:140 [token 0x060000de, rva 890352]
+- set_MyButton40(class:140) -> void [token 0x060000df, rva 890376]
+- get_btnLShift() -> class:69 [token 0x060000e0, rva 890388]
+- set_btnLShift(class:69) -> void [token 0x060000e1, rva 890412]
+- get_Button2() -> class:69 [token 0x060000e2, rva 890508]
+- set_Button2(class:69) -> void [token 0x060000e3, rva 890532]
+- get_MyButton39() -> class:140 [token 0x060000e4, rva 890544]
+- set_MyButton39(class:140) -> void [token 0x060000e5, rva 890568]
+- get_Button1() -> class:69 [token 0x060000e6, rva 890580]
+- set_Button1(class:69) -> void [token 0x060000e7, rva 890604]
+- get_MyButton29() -> class:140 [token 0x060000e8, rva 890616]
+- set_MyButton29(class:140) -> void [token 0x060000e9, rva 890640]
+- get_MyButton30() -> class:140 [token 0x060000ea, rva 890652]
+- set_MyButton30(class:140) -> void [token 0x060000eb, rva 890676]
+- get_MyButton31() -> class:140 [token 0x060000ec, rva 890688]
+- set_MyButton31(class:140) -> void [token 0x060000ed, rva 890712]
+- get_MyButton32() -> class:140 [token 0x060000ee, rva 890724]
+- set_MyButton32(class:140) -> void [token 0x060000ef, rva 890748]
+- get_MyButton33() -> class:140 [token 0x060000f0, rva 890760]
+- set_MyButton33(class:140) -> void [token 0x060000f1, rva 890784]
+- get_MyButton34() -> class:140 [token 0x060000f2, rva 890796]
+- set_MyButton34(class:140) -> void [token 0x060000f3, rva 890820]
+- get_MyButton35() -> class:140 [token 0x060000f4, rva 890832]
+- set_MyButton35(class:140) -> void [token 0x060000f5, rva 890856]
+- get_MyButton36() -> class:140 [token 0x060000f6, rva 890868]
+- set_MyButton36(class:140) -> void [token 0x060000f7, rva 890892]
+- get_MyButton37() -> class:140 [token 0x060000f8, rva 890904]
+- set_MyButton37(class:140) -> void [token 0x060000f9, rva 890928]
+- get_MyButton38() -> class:140 [token 0x060000fa, rva 890940]
+- set_MyButton38(class:140) -> void [token 0x060000fb, rva 890964]
+- get_MyButton28() -> class:140 [token 0x060000fc, rva 890976]
+- set_MyButton28(class:140) -> void [token 0x060000fd, rva 891000]
+- get_MyButton19() -> class:140 [token 0x060000fe, rva 891012]
+- set_MyButton19(class:140) -> void [token 0x060000ff, rva 891036]
+- get_MyButton20() -> class:140 [token 0x06000100, rva 891048]
+- set_MyButton20(class:140) -> void [token 0x06000101, rva 891072]
+- get_MyButton21() -> class:140 [token 0x06000102, rva 891084]
+- set_MyButton21(class:140) -> void [token 0x06000103, rva 891108]
+- get_MyButton22() -> class:140 [token 0x06000104, rva 891120]
+- set_MyButton22(class:140) -> void [token 0x06000105, rva 891144]
+- get_MyButton23() -> class:140 [token 0x06000106, rva 891156]
+- set_MyButton23(class:140) -> void [token 0x06000107, rva 891180]
+- get_MyButton24() -> class:140 [token 0x06000108, rva 891192]
+- set_MyButton24(class:140) -> void [token 0x06000109, rva 891216]
+- get_MyButton25() -> class:140 [token 0x0600010a, rva 891228]
+- set_MyButton25(class:140) -> void [token 0x0600010b, rva 891252]
+- get_MyButton26() -> class:140 [token 0x0600010c, rva 891264]
+- set_MyButton26(class:140) -> void [token 0x0600010d, rva 891288]
+- get_MyButton27() -> class:140 [token 0x0600010e, rva 891300]
+- set_MyButton27(class:140) -> void [token 0x0600010f, rva 891324]
+- get_MyButton10() -> class:140 [token 0x06000110, rva 891336]
+- set_MyButton10(class:140) -> void [token 0x06000111, rva 891360]
+- get_MyButton11() -> class:140 [token 0x06000112, rva 891372]
+- set_MyButton11(class:140) -> void [token 0x06000113, rva 891396]
+- get_MyButton12() -> class:140 [token 0x06000114, rva 891408]
+- set_MyButton12(class:140) -> void [token 0x06000115, rva 891432]
+- get_MyButton13() -> class:140 [token 0x06000116, rva 891444]
+- set_MyButton13(class:140) -> void [token 0x06000117, rva 891468]
+- get_MyButton14() -> class:140 [token 0x06000118, rva 891480]
+- set_MyButton14(class:140) -> void [token 0x06000119, rva 891504]
+- get_MyButton15() -> class:140 [token 0x0600011a, rva 891516]
+- set_MyButton15(class:140) -> void [token 0x0600011b, rva 891540]
+- get_MyButton16() -> class:140 [token 0x0600011c, rva 891552]
+- set_MyButton16(class:140) -> void [token 0x0600011d, rva 891576]
+- get_MyButton17() -> class:140 [token 0x0600011e, rva 891588]
+- set_MyButton17(class:140) -> void [token 0x0600011f, rva 891612]
+- get_MyButton18() -> class:140 [token 0x06000120, rva 891624]
+- set_MyButton18(class:140) -> void [token 0x06000121, rva 891648]
+- get_MyButton9() -> class:140 [token 0x06000122, rva 891660]
+- set_MyButton9(class:140) -> void [token 0x06000123, rva 891684]
+- get_MyButton8() -> class:140 [token 0x06000124, rva 891696]
+- set_MyButton8(class:140) -> void [token 0x06000125, rva 891720]
+- get_MyButton7() -> class:140 [token 0x06000126, rva 891732]
+- set_MyButton7(class:140) -> void [token 0x06000127, rva 891756]
+- get_MyButton6() -> class:140 [token 0x06000128, rva 891768]
+- set_MyButton6(class:140) -> void [token 0x06000129, rva 891792]
+- get_MyButton5() -> class:140 [token 0x0600012a, rva 891804]
+- set_MyButton5(class:140) -> void [token 0x0600012b, rva 891828]
+- get_MyButton4() -> class:140 [token 0x0600012c, rva 891840]
+- set_MyButton4(class:140) -> void [token 0x0600012d, rva 891864]
+- get_MyButton3() -> class:140 [token 0x0600012e, rva 891876]
+- set_MyButton3(class:140) -> void [token 0x0600012f, rva 891900]
+- get_MyButton2() -> class:140 [token 0x06000130, rva 891912]
+- set_MyButton2(class:140) -> void [token 0x06000131, rva 891936]
+- get_MyButton1() -> class:140 [token 0x06000132, rva 891948]
+- set_MyButton1(class:140) -> void [token 0x06000133, rva 891972]
+- get_TabPage2() -> class:101 [token 0x06000134, rva 891984]
+- set_TabPage2(class:101) -> void [token 0x06000135, rva 892008]
+- get_chkKey() -> class:93 [token 0x06000136, rva 892020]
+- set_chkKey(class:93) -> void [token 0x06000137, rva 892044]
+- get_Column1() -> class:105 [token 0x06000138, rva 892140]
+- set_Column1(class:105) -> void [token 0x06000139, rva 892164]
+- get_Column2() -> class:105 [token 0x0600013a, rva 892176]
+- set_Column2(class:105) -> void [token 0x0600013b, rva 892200]
+- get_Label9() -> class:61 [token 0x0600013c, rva 892212]
+- set_Label9(class:61) -> void [token 0x0600013d, rva 892236]
+- get_txtCom() -> class:65 [token 0x0600013e, rva 892248]
+- set_txtCom(class:65) -> void [token 0x0600013f, rva 892272]
+- get_Label8() -> class:61 [token 0x06000140, rva 892368]
+- set_Label8(class:61) -> void [token 0x06000141, rva 892392]
+- get_txtSeq() -> class:65 [token 0x06000142, rva 892404]
+- set_txtSeq(class:65) -> void [token 0x06000143, rva 892428]
+- get_btnDown() -> class:69 [token 0x06000144, rva 892564]
+- set_btnDown(class:69) -> void [token 0x06000145, rva 892588]
+- get_btnUp() -> class:69 [token 0x06000146, rva 892684]
+- set_btnUp(class:69) -> void [token 0x06000147, rva 892708]
+- get_btnUpdate() -> class:69 [token 0x06000148, rva 892804]
+- set_btnUpdate(class:69) -> void [token 0x06000149, rva 892828]
+- get_btnAdd() -> class:69 [token 0x0600014a, rva 892924]
+- set_btnAdd(class:69) -> void [token 0x0600014b, rva 892948]
+- get_GroupBox3() -> class:81 [token 0x0600014c, rva 893044]
+- set_GroupBox3(class:81) -> void [token 0x0600014d, rva 893068]
+- get_picIco24() -> class:109 [token 0x0600014e, rva 893080]
+- set_picIco24(class:109) -> void [token 0x0600014f, rva 893104]
+- get_picIco16() -> class:109 [token 0x06000150, rva 893116]
+- set_picIco16(class:109) -> void [token 0x06000151, rva 893140]
+- get_lblNotFound() -> class:61 [token 0x06000152, rva 893152]
+- set_lblNotFound(class:61) -> void [token 0x06000153, rva 893176]
+- get_btnDel() -> class:69 [token 0x06000154, rva 893188]
+- set_btnDel(class:69) -> void [token 0x06000155, rva 893212]
+- get_dgJuks() -> class:113 [token 0x06000156, rva 893308]
+- set_dgJuks(class:113) -> void [token 0x06000157, rva 893332]
+- get_Label11() -> class:61 [token 0x06000158, rva 893428]
+- set_Label11(class:61) -> void [token 0x06000159, rva 893452]
+- get_Label10() -> class:61 [token 0x0600015a, rva 893464]
+- set_Label10(class:61) -> void [token 0x0600015b, rva 893488]
+- get_txtComHex() -> class:65 [token 0x0600015c, rva 893500]
+- set_txtComHex(class:65) -> void [token 0x0600015d, rva 893524]
+- get_txtSeqHex() -> class:65 [token 0x0600015e, rva 893620]
+- set_txtSeqHex(class:65) -> void [token 0x0600015f, rva 893644]
+- get_Label12() -> class:61 [token 0x06000160, rva 893780]
+- set_Label12(class:61) -> void [token 0x06000161, rva 893804]
+- get_btnCancel() -> class:69 [token 0x06000162, rva 893816]
+- set_btnCancel(class:69) -> void [token 0x06000163, rva 893840]
+- get_chkListG() -> class:93 [token 0x06000164, rva 893936]
+- set_chkListG(class:93) -> void [token 0x06000165, rva 893960]
+- get_ToolTips() -> class:73 [token 0x06000166, rva 893972]
+- set_ToolTips(class:73) -> void [token 0x06000167, rva 893996]
+- get_btnInsert() -> class:69 [token 0x06000168, rva 894008]
+- set_btnInsert(class:69) -> void [token 0x06000169, rva 894032]
+- get_Label13() -> class:61 [token 0x0600016a, rva 894128]
+- set_Label13(class:61) -> void [token 0x0600016b, rva 894152]
+- get_txtCounter() -> class:65 [token 0x0600016c, rva 894164]
+- set_txtCounter(class:65) -> void [token 0x0600016d, rva 894188]
+- frmLayoutCreator_Activated(object, class:77) -> void [token 0x0600016e, rva 894324]
+- frmLayoutCreator_KeyDown(object, class:117) -> void [token 0x0600016f, rva 894328]
+- frmLayoutCreator_Load(object, class:77) -> void [token 0x06000170, rva 894496]
+- comLayouts_MouseClick(object, class:121) -> void [token 0x06000171, rva 895008]
+- comLayouts_TextChanged(object, class:77) -> void [token 0x06000172, rva 895052]
+- btnEdit_Click(object, class:77) -> void [token 0x06000173, rva 895096]
+- btnFont_Click(object, class:77) -> void [token 0x06000174, rva 896368]
+- dlgFont_Apply(object, class:77) -> void [token 0x06000175, rva 896844]
+- chkAlt_CheckedChanged(object, class:77) -> void [token 0x06000176, rva 896860]
+- chkCtrl_CheckedChanged(object, class:77) -> void [token 0x06000177, rva 897152]
+- btnNew_Click(object, class:77) -> void [token 0x06000178, rva 897444]
+- btnSave_Click(object, class:77) -> void [token 0x06000179, rva 897684]
+- btnLShift_Click(object, class:77) -> void [token 0x0600017a, rva 897744]
+- btnRShift_Click(object, class:77) -> void [token 0x0600017b, rva 897796]
+- chkLShift_CheckedChanged(object, class:77) -> void [token 0x0600017c, rva 897812]
+- chkKey_CheckedChanged(object, class:77) -> void [token 0x0600017d, rva 898432]
+- chkRShift_Click(object, class:77) -> void [token 0x0600017e, rva 898616]
+- dgJuks_SelectionChanged(object, class:77) -> void [token 0x0600017f, rva 898668]
+- txtIco_TextChanged(object, class:77) -> void [token 0x06000180, rva 898940]
+- txtSeq_KeyUp(object, class:117) -> void [token 0x06000181, rva 899212]
+- ResetLayout() -> bool [token 0x06000182, rva 899604]
+- btnUp_Click(object, class:77) -> void [token 0x06000183, rva 899868]
+- btnDown_Click(object, class:77) -> void [token 0x06000184, rva 900448]
+- btnUpdate_Click(object, class:77) -> void [token 0x06000185, rva 901028]
+- btnAdd_Click(object, class:77) -> void [token 0x06000186, rva 901224]
+- btnDel_Click(object, class:77) -> void [token 0x06000187, rva 901544]
+- txtSeqHex_KeyUp(object, class:117) -> void [token 0x06000188, rva 901588]
+- txtSeqHex_TextChanged(object, class:77) -> void [token 0x06000189, rva 901980]
+- txtComHex_TextChanged(object, class:77) -> void [token 0x0600018a, rva 902180]
+- txtSeq_TextChanged(object, class:77) -> void [token 0x0600018b, rva 902380]
+- txtCom_TextChanged(object, class:77) -> void [token 0x0600018c, rva 902644]
+- txtName_TextChanged(object, class:77) -> void [token 0x0600018d, rva 902908]
+- btnCancel_Click(object, class:77) -> void [token 0x0600018e, rva 902976]
+- SaveLayout(string) -> bool [token 0x0600018f, rva 903156]
+- SaveAndLoad() -> bool [token 0x06000190, rva 904732]
+- btnCSave_Click(object, class:77) -> void [token 0x06000191, rva 905604]
+- btnInsert_Click(object, class:77) -> void [token 0x06000192, rva 905616]
+- txtCounter_MouseClick(object, class:121) -> void [token 0x06000193, rva 905960]
+- txtCounter_TextChanged(object, class:77) -> void [token 0x06000194, rva 905976]
+
+## BijoyBayanno.frmMain  [token 0x02000016, 63 methods, 19 fields]
+
+Fields:
+- __ENCList : class:9<class:13> [static,private]
+- components : class:57 [private]
+- _NotifyIcon : class:125 [private]
+- _NotifyMenu : class:129 [private]
+- _ExitToolStripMenuItem : class:133 [private]
+- _ToolStripSeparator1 : class:137 [private]
+- _ShowToolStripMenuItem : class:133 [private]
+- _FadeTimer : class:141 [private]
+- _btnClose : class:109 [private]
+- _btnMinimize : class:109 [private]
+- _picIco : class:109 [private]
+- _comLayouts : class:85 [private]
+- _btnOptions : class:109 [private]
+- _btnLEditor : class:109 [private]
+- _ToolTip : class:73 [private]
+- _btnDrag : class:109 [private]
+- _CheckHandle : class:141 [private]
+- FadeStatus : bool [private]
+- lastHandle : i4 [private]
+
+Methods:
+- .cctor() -> void [token 0x06000195, rva 906116]
+- .ctor() -> void [token 0x06000196, rva 906132]
+- __ENCAddToList(object) -> void [token 0x06000197, rva 906248]
+- Dispose(bool) -> void [token 0x06000198, rva 906520]
+- InitializeComponent() -> void [token 0x06000199, rva 906576]
+- get_NotifyIcon() -> class:125 [token 0x0600019a, rva 908872]
+- set_NotifyIcon(class:125) -> void [token 0x0600019b, rva 908896]
+- get_NotifyMenu() -> class:129 [token 0x0600019c, rva 909032]
+- set_NotifyMenu(class:129) -> void [token 0x0600019d, rva 909056]
+- get_ExitToolStripMenuItem() -> class:133 [token 0x0600019e, rva 909152]
+- set_ExitToolStripMenuItem(class:133) -> void [token 0x0600019f, rva 909176]
+- get_ToolStripSeparator1() -> class:137 [token 0x060001a0, rva 909272]
+- set_ToolStripSeparator1(class:137) -> void [token 0x060001a1, rva 909296]
+- get_ShowToolStripMenuItem() -> class:133 [token 0x060001a2, rva 909308]
+- set_ShowToolStripMenuItem(class:133) -> void [token 0x060001a3, rva 909332]
+- get_FadeTimer() -> class:141 [token 0x060001a4, rva 909428]
+- set_FadeTimer(class:141) -> void [token 0x060001a5, rva 909452]
+- get_btnClose() -> class:109 [token 0x060001a6, rva 909548]
+- set_btnClose(class:109) -> void [token 0x060001a7, rva 909572]
+- get_btnMinimize() -> class:109 [token 0x060001a8, rva 909748]
+- set_btnMinimize(class:109) -> void [token 0x060001a9, rva 909772]
+- get_picIco() -> class:109 [token 0x060001aa, rva 909948]
+- set_picIco(class:109) -> void [token 0x060001ab, rva 909972]
+- get_comLayouts() -> class:85 [token 0x060001ac, rva 910068]
+- set_comLayouts(class:85) -> void [token 0x060001ad, rva 910092]
+- get_btnOptions() -> class:109 [token 0x060001ae, rva 910188]
+- set_btnOptions(class:109) -> void [token 0x060001af, rva 910212]
+- get_btnLEditor() -> class:109 [token 0x060001b0, rva 910388]
+- set_btnLEditor(class:109) -> void [token 0x060001b1, rva 910412]
+- get_ToolTip() -> class:73 [token 0x060001b2, rva 910588]
+- set_ToolTip(class:73) -> void [token 0x060001b3, rva 910612]
+- get_btnDrag() -> class:109 [token 0x060001b4, rva 910624]
+- set_btnDrag(class:109) -> void [token 0x060001b5, rva 910648]
+- get_CheckHandle() -> class:141 [token 0x060001b6, rva 910744]
+- set_CheckHandle(class:141) -> void [token 0x060001b7, rva 910768]
+- ExitToolStripMenuItem_Click(object, class:77) -> void [token 0x060001b8, rva 910864]
+- NotifyIcon_MouseClick(object, class:121) -> void [token 0x060001b9, rva 910908]
+- frmMain_FormClosing(object, class:145) -> void [token 0x060001ba, rva 911052]
+- frmMain_Load(object, class:77) -> void [token 0x060001bb, rva 911320]
+- ShowToolStripMenuItem_Click(object, class:77) -> void [token 0x060001bc, rva 911864]
+- FadeTimer_Tick(object, class:77) -> void [token 0x060001bd, rva 911912]
+- btnClose_Click(object, class:77) -> void [token 0x060001be, rva 912356]
+- btnMinimize_Click(object, class:77) -> void [token 0x060001bf, rva 912428]
+- btnMinimize_MouseHover(object, class:77) -> void [token 0x060001c0, rva 912460]
+- btnMinimize_MouseLeave(object, class:77) -> void [token 0x060001c1, rva 912492]
+- btnOptions_MouseHover(object, class:77) -> void [token 0x060001c2, rva 912524]
+- btnOptions_MouseLeave(object, class:77) -> void [token 0x060001c3, rva 912556]
+- btnClose_MouseHover(object, class:77) -> void [token 0x060001c4, rva 912588]
+- btnClose_MouseLeave(object, class:77) -> void [token 0x060001c5, rva 912620]
+- comLayouts_SelectedIndexChanged(object, class:77) -> void [token 0x060001c6, rva 912652]
+- NotifyMenu_ItemClicked(object, class:149) -> void [token 0x060001c7, rva 913212]
+- frmMain_MouseDown(object, class:121) -> void [token 0x060001c8, rva 913292]
+- OptionToolStripMenuItem_Click(object, class:77) -> void [token 0x060001c9, rva 913304]
+- btnOptions_Click(object, class:77) -> void [token 0x060001ca, rva 913472]
+- picIco_Click(object, class:77) -> void [token 0x060001cb, rva 913620]
+- LayoutEditorToolStripMenuItem_Click(object, class:77) -> void [token 0x060001cc, rva 913792]
+- btnLEditor_Click(object, class:77) -> void [token 0x060001cd, rva 913960]
+- btnLEditor_MouseHover(object, class:77) -> void [token 0x060001ce, rva 914128]
+- btnLEditor_MouseLeave(object, class:77) -> void [token 0x060001cf, rva 914160]
+- frmMain_MouseHover(object, class:77) -> void [token 0x060001d0, rva 914192]
+- btnDrag_MouseDown(object, class:121) -> void [token 0x060001d1, rva 914212]
+- CheckHandle_Tick(object, class:77) -> void [token 0x060001d2, rva 914224]
+- NotifyIcon_MouseDoubleClick(object, class:121) -> void [token 0x060001d3, rva 914348]
+
+## BijoyBayanno.frmOptions  [token 0x02000017, 65 methods, 29 fields]
+
+Fields:
+- __ENCList : class:9<class:13> [static,private]
+- components : class:57 [private]
+- _TableLayoutPanel1 : class:153 [private]
+- _OK_Button : class:69 [private]
+- _Cancel_Button : class:69 [private]
+- _TabControl1 : class:97 [private]
+- _TabPage1 : class:101 [private]
+- _TabPage2 : class:101 [private]
+- _btnLayout : class:69 [private]
+- _chkStart : class:93 [private]
+- _GroupBox1 : class:81 [private]
+- _rWindow : class:157 [private]
+- _rGlobal : class:157 [private]
+- _GroupBox2 : class:81 [private]
+- _rAM3 : class:157 [private]
+- _rAM2 : class:157 [private]
+- _rAM1 : class:157 [private]
+- _PictureBox1 : class:109 [private]
+- _PictureBox2 : class:109 [private]
+- _GroupBox3 : class:81 [private]
+- _comKey : class:85 [private]
+- _chkShift : class:93 [private]
+- _chkCtrl : class:93 [private]
+- _chkAlt : class:93 [private]
+- _Label5 : class:61 [private]
+- _Label2 : class:61 [private]
+- _comLayouts : class:85 [private]
+- _Label1 : class:61 [private]
+- WorkLay : class:36 [private]
+
+Methods:
+- .cctor() -> void [token 0x060001d4, rva 914352]
+- .ctor() -> void [token 0x060001d5, rva 914368]
+- __ENCAddToList(object) -> void [token 0x060001d6, rva 914412]
+- Dispose(bool) -> void [token 0x060001d7, rva 914684]
+- InitializeComponent() -> void [token 0x060001d8, rva 914740]
+- get_TableLayoutPanel1() -> class:153 [token 0x060001d9, rva 919556]
+- set_TableLayoutPanel1(class:153) -> void [token 0x060001da, rva 919580]
+- get_OK_Button() -> class:69 [token 0x060001db, rva 919592]
+- set_OK_Button(class:69) -> void [token 0x060001dc, rva 919616]
+- get_Cancel_Button() -> class:69 [token 0x060001dd, rva 919712]
+- set_Cancel_Button(class:69) -> void [token 0x060001de, rva 919736]
+- get_TabControl1() -> class:97 [token 0x060001df, rva 919832]
+- set_TabControl1(class:97) -> void [token 0x060001e0, rva 919856]
+- get_TabPage1() -> class:101 [token 0x060001e1, rva 919868]
+- set_TabPage1(class:101) -> void [token 0x060001e2, rva 919892]
+- get_TabPage2() -> class:101 [token 0x060001e3, rva 919904]
+- set_TabPage2(class:101) -> void [token 0x060001e4, rva 919928]
+- get_btnLayout() -> class:69 [token 0x060001e5, rva 919940]
+- set_btnLayout(class:69) -> void [token 0x060001e6, rva 919964]
+- get_chkStart() -> class:93 [token 0x060001e7, rva 920060]
+- set_chkStart(class:93) -> void [token 0x060001e8, rva 920084]
+- get_GroupBox1() -> class:81 [token 0x060001e9, rva 920096]
+- set_GroupBox1(class:81) -> void [token 0x060001ea, rva 920120]
+- get_rWindow() -> class:157 [token 0x060001eb, rva 920132]
+- set_rWindow(class:157) -> void [token 0x060001ec, rva 920156]
+- get_rGlobal() -> class:157 [token 0x060001ed, rva 920168]
+- set_rGlobal(class:157) -> void [token 0x060001ee, rva 920192]
+- get_GroupBox2() -> class:81 [token 0x060001ef, rva 920204]
+- set_GroupBox2(class:81) -> void [token 0x060001f0, rva 920228]
+- get_rAM3() -> class:157 [token 0x060001f1, rva 920240]
+- set_rAM3(class:157) -> void [token 0x060001f2, rva 920264]
+- get_rAM2() -> class:157 [token 0x060001f3, rva 920276]
+- set_rAM2(class:157) -> void [token 0x060001f4, rva 920300]
+- get_rAM1() -> class:157 [token 0x060001f5, rva 920312]
+- set_rAM1(class:157) -> void [token 0x060001f6, rva 920336]
+- get_PictureBox1() -> class:109 [token 0x060001f7, rva 920348]
+- set_PictureBox1(class:109) -> void [token 0x060001f8, rva 920372]
+- get_PictureBox2() -> class:109 [token 0x060001f9, rva 920384]
+- set_PictureBox2(class:109) -> void [token 0x060001fa, rva 920408]
+- get_GroupBox3() -> class:81 [token 0x060001fb, rva 920420]
+- set_GroupBox3(class:81) -> void [token 0x060001fc, rva 920444]
+- get_comKey() -> class:85 [token 0x060001fd, rva 920456]
+- set_comKey(class:85) -> void [token 0x060001fe, rva 920480]
+- get_chkShift() -> class:93 [token 0x060001ff, rva 920492]
+- set_chkShift(class:93) -> void [token 0x06000200, rva 920516]
+- get_chkCtrl() -> class:93 [token 0x06000201, rva 920528]
+- set_chkCtrl(class:93) -> void [token 0x06000202, rva 920552]
+- get_chkAlt() -> class:93 [token 0x06000203, rva 920648]
+- set_chkAlt(class:93) -> void [token 0x06000204, rva 920672]
+- get_Label5() -> class:61 [token 0x06000205, rva 920768]
+- set_Label5(class:61) -> void [token 0x06000206, rva 920792]
+- get_Label2() -> class:61 [token 0x06000207, rva 920804]
+- set_Label2(class:61) -> void [token 0x06000208, rva 920828]
+- get_comLayouts() -> class:85 [token 0x06000209, rva 920840]
+- set_comLayouts(class:85) -> void [token 0x0600020a, rva 920864]
+- get_Label1() -> class:61 [token 0x0600020b, rva 921000]
+- set_Label1(class:61) -> void [token 0x0600020c, rva 921024]
+- OK_Button_Click(object, class:77) -> void [token 0x0600020d, rva 921036]
+- Cancel_Button_Click(object, class:77) -> void [token 0x0600020e, rva 922164]
+- frmSettings_Load(object, class:77) -> void [token 0x0600020f, rva 922184]
+- btnLayout_Click(object, class:77) -> void [token 0x06000210, rva 922552]
+- chkAlt_CheckedChanged(object, class:77) -> void [token 0x06000211, rva 922580]
+- chkCtrl_CheckedChanged(object, class:77) -> void [token 0x06000212, rva 922872]
+- comLayouts_MouseClick(object, class:121) -> void [token 0x06000213, rva 923164]
+- comLayouts_SelectedIndexChanged(object, class:77) -> void [token 0x06000214, rva 923168]
+
+## BijoyBayanno.frmRegistration  [token 0x02000018, 37 methods, 18 fields]
+
+Fields:
+- __ENCList : class:9<class:13> [static,private]
+- _LogoPictureBox : class:109 [private]
+- _UsernameLabel : class:61 [private]
+- _PasswordLabel : class:61 [private]
+- _IDTextBox : class:65 [private]
+- _PasswordTextBox : class:65 [private]
+- _OK : class:69 [private]
+- _Cancel : class:69 [private]
+- components : class:57 [private]
+- _Label1 : class:61 [private]
+- _PictureBox1 : class:109 [private]
+- _PasswordTextBox4 : class:65 [private]
+- _PasswordTextBox3 : class:65 [private]
+- _PasswordTextBox2 : class:65 [private]
+- _PasswordTextBox1 : class:65 [private]
+- MechineID : string [private]
+- passColl : string [private]
+- rHide : bool [private]
+
+Methods:
+- .cctor() -> void [token 0x06000215, rva 923532]
+- .ctor() -> void [token 0x06000216, rva 923548]
+- __ENCAddToList(object) -> void [token 0x06000217, rva 923632]
+- Dispose(bool) -> void [token 0x06000218, rva 923904]
+- get_LogoPictureBox() -> class:109 [token 0x06000219, rva 923964]
+- set_LogoPictureBox(class:109) -> void [token 0x0600021a, rva 923988]
+- get_UsernameLabel() -> class:61 [token 0x0600021b, rva 924000]
+- set_UsernameLabel(class:61) -> void [token 0x0600021c, rva 924024]
+- get_PasswordLabel() -> class:61 [token 0x0600021d, rva 924036]
+- set_PasswordLabel(class:61) -> void [token 0x0600021e, rva 924060]
+- get_IDTextBox() -> class:65 [token 0x0600021f, rva 924156]
+- set_IDTextBox(class:65) -> void [token 0x06000220, rva 924180]
+- get_PasswordTextBox() -> class:65 [token 0x06000221, rva 924192]
+- set_PasswordTextBox(class:65) -> void [token 0x06000222, rva 924216]
+- get_OK() -> class:69 [token 0x06000223, rva 924228]
+- set_OK(class:69) -> void [token 0x06000224, rva 924252]
+- get_Cancel() -> class:69 [token 0x06000225, rva 924348]
+- set_Cancel(class:69) -> void [token 0x06000226, rva 924372]
+- InitializeComponent() -> void [token 0x06000227, rva 924468]
+- get_Label1() -> class:61 [token 0x06000228, rva 926904]
+- set_Label1(class:61) -> void [token 0x06000229, rva 926928]
+- get_PictureBox1() -> class:109 [token 0x0600022a, rva 926940]
+- set_PictureBox1(class:109) -> void [token 0x0600022b, rva 926964]
+- get_PasswordTextBox4() -> class:65 [token 0x0600022c, rva 926976]
+- set_PasswordTextBox4(class:65) -> void [token 0x0600022d, rva 927000]
+- get_PasswordTextBox3() -> class:65 [token 0x0600022e, rva 927012]
+- set_PasswordTextBox3(class:65) -> void [token 0x0600022f, rva 927036]
+- get_PasswordTextBox2() -> class:65 [token 0x06000230, rva 927048]
+- set_PasswordTextBox2(class:65) -> void [token 0x06000231, rva 927072]
+- get_PasswordTextBox1() -> class:65 [token 0x06000232, rva 927084]
+- set_PasswordTextBox1(class:65) -> void [token 0x06000233, rva 927108]
+- OK_Click(object, class:77) -> void [token 0x06000234, rva 927120]
+- Cancel_Click(object, class:77) -> void [token 0x06000235, rva 927396]
+- frmRegistration_Activated(object, class:77) -> void [token 0x06000236, rva 927408]
+- frmRegistration_Load(object, class:77) -> void [token 0x06000237, rva 927440]
+- Compress(string, i4) -> string [token 0x06000238, rva 927596]
+- PasswordLabel_Click(object, class:77) -> void [token 0x06000239, rva 927908]
+
+## BijoyBayanno.frmSplash  [token 0x02000019, 9 methods, 4 fields]
+
+Fields:
+- __ENCList : class:9<class:13> [static,private]
+- components : class:57 [private]
+- _FadeTimer : class:141 [private]
+- i : i4 [private]
+
+Methods:
+- .cctor() -> void [token 0x0600023a, rva 927912]
+- .ctor() -> void [token 0x0600023b, rva 927928]
+- __ENCAddToList(object) -> void [token 0x0600023c, rva 927980]
+- Dispose(bool) -> void [token 0x0600023d, rva 928252]
+- InitializeComponent() -> void [token 0x0600023e, rva 928308]
+- get_FadeTimer() -> class:141 [token 0x0600023f, rva 928612]
+- set_FadeTimer(class:141) -> void [token 0x06000240, rva 928636]
+- FadeTimer_Tick(object, class:77) -> void [token 0x06000241, rva 928732]
+- frmSplash_Load(object, class:77) -> void [token 0x06000242, rva 929468]
+
+## BijoyBayanno.mHandleInfo  [token 0x0200001a, 5 methods, 1 fields]
+
+Fields:
+- layInfo : class:45 [static,public]
+
+Methods:
+- .cctor() -> void [token 0x06000243, rva 848328]
+- IsWindow(i4) -> i4 [token 0x06000244, rva 0] - P/Invoke: IsWindow (user32.dll)
+- AddInfo(i8, class:36) -> bool [token 0x06000245, rva 848344]
+- FindInfo(i8) -> class:36 [token 0x06000246, rva 848672]
+- RemoveInfo(i8) -> bool [token 0x06000247, rva 848800]
+
+## BijoyBayanno.modFindLayouts  [token 0x0200001b, 1 methods, 0 fields]
+
+Methods:
+- Find() -> bool [token 0x06000248, rva 848932]
+
+## BijoyBayanno.modKeyboard  [token 0x0200001c, 19 methods, 31 fields]
+
+Fields:
+- Layout : class:36[] [static,public]
+- LayoutNumber : i4 [static,public]
+- Que : string [static,public]
+- curLayout : i4 [static,public]
+- defLayout : i4 [static,public]
+- AM : i4 [static,public]
+- delayKey : bool [static,private]
+- delayTimer : i4 [static,private]
+- delayOut : string [static,private]
+- lastDelayOut : string [static,private]
+- flagLeft : bool [static,private]
+- KEYEVENTF_EXTENDEDKEY : i4 [static,literal,public] = 1 (i4)
+- KEYEVENTF_KEYUP : i4 [static,literal,public] = 2 (i4)
+- KEYEVENTF_UNICODE : i4 [static,literal,public] = 4 (i4)
+- KEYEVENTF_SCANCODE : i4 [static,literal,public] = 8 (i4)
+- WM_SETTEXT : i4 [static,literal,public] = 12 (i4)
+- Pass : bool [static,public]
+- HC_ACTION : i4 [static,literal,private] = 0 (i4)
+- LLKHF_EXTENDED : i4 [static,literal,private] = 1 (i4)
+- LLKHF_INJECTED : i4 [static,literal,private] = 16 (i4)
+- LLKHF_ALTDOWN : i4 [static,literal,private] = 32 (i4)
+- LLKHF_UP : i4 [static,literal,private] = 128 (i4)
+- WM_KEYUP : i4 [static,literal,private] = 257 (i4)
+- WM_KEYDOWN : i4 [static,literal,private] = 256 (i4)
+- VK_TAB : i4 [static,literal,public] = 9 (i4)
+- VK_CONTROL : i4 [static,literal,public] = 17 (i4)
+- VK_ESCAPE : i4 [static,literal,public] = 27 (i4)
+- VK_DELETE : i4 [static,literal,public] = 46 (i4)
+- WH_KEYBOARD_LL : i4 [static,literal,private] = 13 (i4)
+- KeyboardHandle : i4 [static,public]
+- callback : class:120 [static,private]
+
+Methods:
+- .cctor() -> void [token 0x06000249, rva 849452]
+- UnhookWindowsHookEx(i4) -> i4 [token 0x0600024a, rva 0] - P/Invoke: UnhookWindowsHookEx (user32)
+- SetWindowsHookEx(i4, class:120, i4, i4) -> i4 [token 0x0600024b, rva 0] - P/Invoke: SetWindowsHookEx -> SetWindowsHookExA (user32)
+- GetAsyncKeyState(i4) -> i4 [token 0x0600024c, rva 0] - P/Invoke: GetAsyncKeyState (user32)
+- CallNextHookEx(i4, i4, i4, valuetype:116) -> i4 [token 0x0600024d, rva 0] - P/Invoke: CallNextHookEx (user32)
+- GetForegroundWindow() -> i4 [token 0x0600024e, rva 0] - P/Invoke: GetForegroundWindow (user32)
+- keybd_event(u1, u1, i4, i4) -> void [token 0x0600024f, rva 0] - P/Invoke: keybd_event (user32)
+- SendMessage(native-int, i4, native-uint, native-int) -> native-int [token 0x06000250, rva 0] - P/Invoke: SendMessage (user32.dll)
+- DoKeyBoard(valuetype:72, i4) -> void [token 0x06000251, rva 849468]
+- DoKeyBoardA(valuetype:72, i2) -> void [token 0x06000252, rva 849640]
+- ReQue(string) -> bool [token 0x06000253, rva 849816]
+- IsHooked(valuetype:116&) -> bool [token 0x06000254, rva 849864]
+- SendKey(string) -> void [token 0x06000255, rva 852444]
+- SendKeyByte(i2) -> void [token 0x06000256, rva 852504]
+- KeyboardCallback(i4, i4, valuetype:116&) -> i4 [token 0x06000257, rva 852536]
+- HookKeyboard() -> void [token 0x06000258, rva 852628]
+- CheckHooked() -> void [token 0x06000259, rva 852712]
+- Hooked() -> object [token 0x0600025a, rva 852788]
+- UnhookKeyboard() -> void [token 0x0600025b, rva 852820]
+
+## KBDLLHOOKSTRUCT  [token 0x0200001d, 0 methods, 5 fields]
+
+Fields:
+- vkCode : i4 [public]
+- scanCode : i4 [public]
+- flags : i4 [public]
+- time : i4 [public]
+- dwExtraInfo : i4 [public]
+
+## KeyboardHookDelegate  [token 0x0200001e, 4 methods, 0 fields]
+
+Methods:
+- .ctor(object, native-int) -> void [token 0x0600025c, rva 0] - no file-backed body
+- BeginInvoke(i4, i4, valuetype:116&, class:169, object) -> class:165 [token 0x0600025d, rva 0] - no file-backed body
+- EndInvoke(valuetype:116&, class:165) -> i4 [token 0x0600025e, rva 0] - no file-backed body
+- Invoke(i4, i4, valuetype:116&) -> i4 [token 0x0600025f, rva 0] - no file-backed body
+
+## BijoyBayanno.modMouse  [token 0x0200001f, 0 methods, 0 fields]
+
+## BijoyBayanno.My.Resources.Resources  [token 0x02000020, 20 methods, 2 fields]
+
+Fields:
+- resourceMan : class:173 [static,private]
+- resourceCulture : class:177 [static,private]
+
+Methods:
+- get_ResourceManager() -> class:173 [token 0x06000260, rva 852864]
+- get_Culture() -> class:177 [token 0x06000261, rva 852936]
+- set_Culture(class:177) -> void [token 0x06000262, rva 852960]
+- get_BanN() -> class:181 [token 0x06000263, rva 852972]
+- get_Bar() -> class:185 [token 0x06000264, rva 853024]
+- get_Capture() -> class:185 [token 0x06000265, rva 853076]
+- get_Close() -> class:185 [token 0x06000266, rva 853128]
+- get_Close2() -> class:185 [token 0x06000267, rva 853180]
+- get_Close3() -> class:185 [token 0x06000268, rva 853232]
+- get_DragBar() -> class:185 [token 0x06000269, rva 853284]
+- get_kb() -> class:185 [token 0x0600026a, rva 853336]
+- get_Main() -> class:185 [token 0x0600026b, rva 853388]
+- get_Main16() -> class:185 [token 0x0600026c, rva 853440]
+- get_Minimize() -> class:185 [token 0x0600026d, rva 853492]
+- get_show() -> class:185 [token 0x0600026e, rva 853544]
+- get_SysTray() -> class:185 [token 0x0600026f, rva 853596]
+- get_tools() -> class:185 [token 0x06000270, rva 853648]
+- get_TopBar() -> class:185 [token 0x06000271, rva 853700]
+- get_Win() -> class:185 [token 0x06000272, rva 853752]
+- get_XKey() -> class:185 [token 0x06000273, rva 853804]
+
+## BijoyBayanno.My.MySettings  [token 0x02000021, 4 methods, 3 fields]
+
+Fields:
+- defaultInstance : class:132 [static,private]
+- addedHandler : bool [static,private]
+- addedHandlerLockObject : object [static,private]
+
+Methods:
+- .cctor() -> void [token 0x06000274, rva 853856]
+- .ctor() -> void [token 0x06000275, rva 853896]
+- AutoSaveSettings(object, class:77) -> void [token 0x06000276, rva 853908]
+- get_Default() -> class:132 [token 0x06000277, rva 853952]
+
+## BijoyBayanno.My.MySettingsProperty  [token 0x02000022, 1 methods, 0 fields]
+
+Methods:
+- get_Settings() -> class:132 [token 0x06000278, rva 854092]
+
+## BijoyBayanno.myButton  [token 0x02000023, 19 methods, 8 fields]
+
+Fields:
+- __ENCList : class:9<class:13> [static,private]
+- components : class:57 [private]
+- _mButton : class:69 [private]
+- nKey : string [private]
+- nKeyOption : string [private]
+- sKey : string [private]
+- sKeyOption : string [private]
+- kState : bool [private]
+
+Methods:
+- .cctor() -> void [token 0x06000279, rva 929472]
+- .ctor() -> void [token 0x0600027a, rva 929488]
+- __ENCAddToList(object) -> void [token 0x0600027b, rva 929512]
+- Dispose(bool) -> void [token 0x0600027c, rva 929784]
+- InitializeComponent() -> void [token 0x0600027d, rva 929840]
+- get_mButton() -> class:69 [token 0x0600027e, rva 930084]
+- set_mButton(class:69) -> void [token 0x0600027f, rva 930108]
+- get_NormalKey() -> string [token 0x06000280, rva 930244]
+- set_NormalKey(string) -> void [token 0x06000281, rva 930268]
+- get_NormalKeyOption() -> string [token 0x06000282, rva 930316]
+- set_NormalKeyOption(string) -> void [token 0x06000283, rva 930340]
+- get_ShiftKey() -> string [token 0x06000284, rva 930352]
+- set_ShiftKey(string) -> void [token 0x06000285, rva 930376]
+- get_ShiftKeyOption() -> string [token 0x06000286, rva 930424]
+- set_ShiftKeyOption(string) -> void [token 0x06000287, rva 930448]
+- get_ShiftState() -> bool [token 0x06000288, rva 930460]
+- set_ShiftState(bool) -> void [token 0x06000289, rva 930484]
+- mButton_Click(object, class:77) -> void [token 0x0600028a, rva 930556]
+- mButton_KeyPress(object, class:197) -> void [token 0x0600028b, rva 931008]
+
+## BijoyBayanno.myFunctions  [token 0x02000024, 11 methods, 5 fields]
+
+Fields:
+- TrayMode : bool [static,public]
+- Password : string [static,public]
+- WM_NCLBUTTONDOWN : i4 [static,literal,private] = 161 (i4)
+- HTCAPTION : i4 [static,literal,private] = 2 (i4)
+- GWL_STYLE : i4 [static,literal,private] = -16 (i4)
+
+Methods:
+- .cctor() -> void [token 0x0600028c, rva 854116]
+- SendMessage(i4, i4, i4, i4) -> i4 [token 0x0600028d, rva 0] - P/Invoke: SendMessage -> SendMessageA (user32)
+- ReleaseCapture() -> i4 [token 0x0600028e, rva 0] - P/Invoke: ReleaseCapture (user32)
+- FindWindowEx(i4, i4, string&, string&) -> i4 [token 0x0600028f, rva 0] - P/Invoke: FindWindowEx -> FindWindowExA (user32)
+- GetWindowLong(i4, i4) -> i4 [token 0x06000290, rva 0] - P/Invoke: GetWindowLong -> GetWindowLongA (user32)
+- SetWindowLong(i4, i4, i4) -> i4 [token 0x06000291, rva 0] - P/Invoke: SetWindowLong -> SetWindowLongA (user32)
+- Drag(class:29) -> bool [token 0x06000292, rva 854120]
+- VerifyPath(string) -> string [token 0x06000293, rva 854176]
+- Encrypt(string) -> string [token 0x06000294, rva 854228]
+- SetControlStyle(class:201, valuetype:148) -> void [token 0x06000295, rva 854580]
+- DefineKey(string) -> i4 [token 0x06000296, rva 854700]
+
+## Style  [token 0x02000025, 0 methods, 3 fields]
+
+Fields:
+- value__ : i4 [public]
+- ES_UPPERCASE : valuetype:148 [static,literal,public] = 8 (i4)
+- ES_NUMBER : valuetype:148 [static,literal,public] = 8192 (i4)
+
+## Constant values (EV-CONST, 41 rows)
+
+- InputType::Mouse = 0 [i4]
+- InputType::Keyboard = 1 [i4]
+- InputType::Hardware = 2 [i4]
+- MOUSEEVENTF::MOVE = 1 [i4]
+- MOUSEEVENTF::LEFTDOWN = 2 [i4]
+- MOUSEEVENTF::LEFTUP = 4 [i4]
+- MOUSEEVENTF::RIGHTDOWN = 8 [i4]
+- MOUSEEVENTF::RIGHTUP = 16 [i4]
+- MOUSEEVENTF::MIDDLEDOWN = 32 [i4]
+- MOUSEEVENTF::MIDDLEUP = 64 [i4]
+- MOUSEEVENTF::XDOWN = 128 [i4]
+- MOUSEEVENTF::XUP = 256 [i4]
+- MOUSEEVENTF::VIRTUALDESK = 1024 [i4]
+- MOUSEEVENTF::WHEEL = 2048 [i4]
+- MOUSEEVENTF::ABSOLUTE = 32768 [i4]
+- KEYEVENTF::EXTENDEDKEY = 1 [i4]
+- KEYEVENTF::KEYUP = 2 [i4]
+- KEYEVENTF::UNICODE = 4 [i4]
+- KEYEVENTF::SCANCODE = 8 [i4]
+- BijoyBayanno.modKeyboard::KEYEVENTF_EXTENDEDKEY = 1 [i4]
+- BijoyBayanno.modKeyboard::KEYEVENTF_KEYUP = 2 [i4]
+- BijoyBayanno.modKeyboard::KEYEVENTF_UNICODE = 4 [i4]
+- BijoyBayanno.modKeyboard::KEYEVENTF_SCANCODE = 8 [i4]
+- BijoyBayanno.modKeyboard::WM_SETTEXT = 12 [i4]
+- BijoyBayanno.modKeyboard::HC_ACTION = 0 [i4]
+- BijoyBayanno.modKeyboard::LLKHF_EXTENDED = 1 [i4]
+- BijoyBayanno.modKeyboard::LLKHF_INJECTED = 16 [i4]
+- BijoyBayanno.modKeyboard::LLKHF_ALTDOWN = 32 [i4]
+- BijoyBayanno.modKeyboard::LLKHF_UP = 128 [i4]
+- BijoyBayanno.modKeyboard::WM_KEYUP = 257 [i4]
+- BijoyBayanno.modKeyboard::WM_KEYDOWN = 256 [i4]
+- BijoyBayanno.modKeyboard::VK_TAB = 9 [i4]
+- BijoyBayanno.modKeyboard::VK_CONTROL = 17 [i4]
+- BijoyBayanno.modKeyboard::VK_ESCAPE = 27 [i4]
+- BijoyBayanno.modKeyboard::VK_DELETE = 46 [i4]
+- BijoyBayanno.modKeyboard::WH_KEYBOARD_LL = 13 [i4]
+- BijoyBayanno.myFunctions::WM_NCLBUTTONDOWN = 161 [i4]
+- BijoyBayanno.myFunctions::HTCAPTION = 2 [i4]
+- BijoyBayanno.myFunctions::GWL_STYLE = -16 [i4]
+- Style::ES_UPPERCASE = 8 [i4]
+- Style::ES_NUMBER = 8192 [i4]
+
+## Frequent signature-code legend (inferred from usage in IL)
+
+- class:36 -> BijoyBayanno.clsLayouts
+- class:41 -> System.Collections.Generic.Dictionary (generic)
+- class:45 -> System.Collections.ArrayList
+- class:48 -> INPUT
+- class:61 -> System.Windows.Forms.Label
+- class:65 -> System.Windows.Forms.TextBox
+- class:69 -> System.Windows.Forms.Button
+- class:72 -> INPUT (struct)
+- class:77 -> System.EventArgs
+- class:81 -> System.Windows.Forms.GroupBox
+- class:85 -> System.Windows.Forms.ComboBox
+- class:89 -> System.Windows.Forms.FontDialog
+- class:93 -> System.Windows.Forms.CheckBox
+- class:97 -> System.Windows.Forms.TabControl
+- class:101 -> System.Windows.Forms.TabPage
+- class:105 -> System.Windows.Forms.DataGridViewColumn
+- class:109 -> System.Windows.Forms.PictureBox
+- class:113 -> System.Windows.Forms.DataGridView
+- class:116 -> KBDLLHOOKSTRUCT
+- class:117 -> System.Windows.Forms.KeyEventArgs
+- class:120 -> KeyboardHookDelegate
+- class:121 -> System.Windows.Forms.MouseEventArgs
+- class:125 -> System.Windows.Forms.NotifyIcon
+- class:129 -> System.Windows.Forms.ContextMenuStrip
+- class:132 -> BijoyBayanno.My.MySettings
+- class:133 -> System.Windows.Forms.ToolStripMenuItem
+- class:137 -> System.Windows.Forms.ToolStripSeparator
+- class:140 -> BijoyBayanno.myButton
+- class:141 -> System.Windows.Forms.Timer
+- class:145 -> System.Windows.Forms.FormClosingEventArgs
+- class:149 -> System.Windows.Forms.ToolStripItemClickedEventArgs
+- class:153 -> System.Windows.Forms.TableLayoutPanel
+- class:157 -> System.Windows.Forms.RadioButton
+- class:173 -> System.Resources.ResourceManager
+- class:177 -> System.Globalization.CultureInfo
+- class:181 -> System.Drawing.Icon
+- class:185 -> System.Drawing.Bitmap
+- class:197 -> System.Windows.Forms.KeyPressEventArgs
+- class:201 -> System.Windows.Forms.Control
+- valuetype:116 -> KBDLLHOOKSTRUCT
+- valuetype:72 -> INPUT
+- valuetype:148 -> System.Windows.Forms.ControlStyles
+- mvar:0 -> generic method variable

@@ -1,0 +1,1 @@
+Get-ChildItem -LiteralPath 'C:\Users\User\Documents\Open Bayanno\_assets\embedded\exact' -File -Recurse | Where-Object { $_.Extension -ne '.ico' -and $_.Name -notlike '*-stream.*' } | ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force; Write-Output ('removed '+$_.FullName.Substring(('C:\Users\User\Documents\Open Bayanno\_assets\embedded\exact').Length+1)) }

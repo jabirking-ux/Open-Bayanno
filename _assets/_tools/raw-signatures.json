@@ -1,0 +1,293 @@
+[
+  {
+    "file": "frmLayoutCreator\\01-_this.Icon.bin",
+    "len": 18198,
+    "found": [
+      {
+        "name": "DIB40",
+        "offset": 357,
+        "guessedLen": null
+      }
+    ]
+  },
+  {
+    "file": "frmMain\\01-btnMinimize.Image.bin",
+    "len": 1502,
+    "found": [
+      {
+        "name": "PNG",
+        "offset": 161,
+        "guessedLen": 13
+      }
+    ]
+  },
+  {
+    "file": "frmMain\\02-_this.Icon.bin",
+    "len": 297342,
+    "found": [
+      {
+        "name": "DIB40",
+        "offset": 405,
+        "guessedLen": null
+      }
+    ]
+  },
+  {
+    "file": "frmMain\\03-btnDrag.Image.bin",
+    "len": 1077,
+    "found": [
+      {
+        "name": "PNG",
+        "offset": 161,
+        "guessedLen": 13
+      }
+    ]
+  },
+  {
+    "file": "frmOptions\\01-_this.Icon.bin",
+    "len": 2806,
+    "found": [
+      {
+        "name": "DIB40",
+        "offset": 293,
+        "guessedLen": null
+      }
+    ]
+  },
+  {
+    "file": "frmRegistration\\01-LogoPictureBox.Image.bin",
+    "len": 62136,
+    "found": [
+      {
+        "name": "DIB40",
+        "offset": 175,
+        "guessedLen": null
+      }
+    ]
+  },
+  {
+    "file": "frmRegistration\\02-PictureBox1.Image.bin",
+    "len": 6232,
+    "found": [
+      {
+        "name": "PNG",
+        "offset": 161,
+        "guessedLen": 13
+      }
+    ]
+  },
+  {
+    "file": "frmRegistration\\03-PictureBox1.InitialImage.bin",
+    "len": 61848,
+    "found": [
+      {
+        "name": "DIB40",
+        "offset": 175,
+        "guessedLen": null
+      }
+    ]
+  },
+  {
+    "file": "frmSplash\\01-_this.BackgroundImage.bin",
+    "len": 63787,
+    "found": [
+      {
+        "name": "JPEG",
+        "offset": 161,
+        "guessedLen": null
+      },
+      {
+        "name": "DIB40",
+        "offset": 45503,
+        "guessedLen": null
+      }
+    ]
+  },
+  {
+    "file": "Resources\\01-SysTray.bin",
+    "len": 5679,
+    "found": [
+      {
+        "name": "PNG",
+        "offset": 161,
+        "guessedLen": 13
+      }
+    ]
+  },
+  {
+    "file": "Resources\\02-Main16.bin",
+    "len": 967,
+    "found": [
+      {
+        "name": "PNG",
+        "offset": 161,
+        "guessedLen": 13
+      }
+    ]
+  },
+  {
+    "file": "Resources\\03-Close3.bin",
+    "len": 1116,
+    "found": [
+      {
+        "name": "PNG",
+        "offset": 161,
+        "guessedLen": 13
+      }
+    ]
+  },
+  {
+    "file": "Resources\\04-Close2.bin",
+    "len": 832,
+    "found": [
+      {
+        "name": "PNG",
+        "offset": 161,
+        "guessedLen": 13
+      }
+    ]
+  },
+  {
+    "file": "Resources\\05-TopBar.bin",
+    "len": 8189,
+    "found": [
+      {
+        "name": "PNG",
+        "offset": 161,
+        "guessedLen": 13
+      }
+    ]
+  },
+  {
+    "file": "Resources\\06-Minimize.bin",
+    "len": 1601,
+    "found": [
+      {
+        "name": "PNG",
+        "offset": 161,
+        "guessedLen": 13
+      }
+    ]
+  },
+  {
+    "file": "Resources\\07-Capture.bin",
+    "len": 826,
+    "found": [
+      {
+        "name": "JPEG",
+        "offset": 161,
+        "guessedLen": null
+      }
+    ]
+  },
+  {
+    "file": "Resources\\08-kb.bin",
+    "len": 498,
+    "found": [
+      {
+        "name": "PNG",
+        "offset": 161,
+        "guessedLen": 13
+      }
+    ]
+  },
+  {
+    "file": "Resources\\09-tools.bin",
+    "len": 3718,
+    "found": [
+      {
+        "name": "PNG",
+        "offset": 161,
+        "guessedLen": 13
+      }
+    ]
+  },
+  {
+    "file": "Resources\\10-Bar.bin",
+    "len": 472,
+    "found": [
+      {
+        "name": "DIB40",
+        "offset": 175,
+        "guessedLen": null
+      }
+    ]
+  },
+  {
+    "file": "Resources\\11-Win.bin",
+    "len": 1034,
+    "found": [
+      {
+        "name": "PNG",
+        "offset": 161,
+        "guessedLen": 13
+      }
+    ]
+  },
+  {
+    "file": "Resources\\12-Close.bin",
+    "len": 894,
+    "found": [
+      {
+        "name": "PNG",
+        "offset": 161,
+        "guessedLen": 13
+      }
+    ]
+  },
+  {
+    "file": "Resources\\13-DragBar.bin",
+    "len": 3036,
+    "found": [
+      {
+        "name": "PNG",
+        "offset": 161,
+        "guessedLen": 13
+      }
+    ]
+  },
+  {
+    "file": "Resources\\14-show.bin",
+    "len": 805,
+    "found": [
+      {
+        "name": "PNG",
+        "offset": 161,
+        "guessedLen": 13
+      }
+    ]
+  },
+  {
+    "file": "Resources\\15-Main.bin",
+    "len": 1444,
+    "found": [
+      {
+        "name": "PNG",
+        "offset": 161,
+        "guessedLen": 13
+      }
+    ]
+  },
+  {
+    "file": "Resources\\16-BanN.bin",
+    "len": 288190,
+    "found": [
+      {
+        "name": "DIB40",
+        "offset": 341,
+        "guessedLen": null
+      }
+    ]
+  },
+  {
+    "file": "Resources\\17-XKey.bin",
+    "len": 448,
+    "found": [
+      {
+        "name": "PNG",
+        "offset": 161,
+        "guessedLen": 13
+      }
+    ]
+  }
+]

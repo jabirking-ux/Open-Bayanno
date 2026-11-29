@@ -1,0 +1,2 @@
+$assets = 'C:\Users\User\Documents\Open Bayanno\\_assets'
+Get-ChildItem -LiteralPath $assets -File -Recurse | ForEach-Object { $h=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLower(); $rel=$_.FullName.Substring($assets.Length+1); Write-Output ($rel+[char]9+$_.Length+[char]9+$h) }
