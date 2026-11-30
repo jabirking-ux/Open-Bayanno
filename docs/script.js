@@ -1,8 +1,14 @@
-const hero=document.querySelector('.hero-visual');
+const b=document.querySelectorAll('.blob');
 document.addEventListener('pointermove',e=>{
-  const x=(e.clientX/window.innerWidth-.5)*16;
-  const y=(e.clientY/window.innerHeight-.5)*12;
-  document.querySelectorAll('.orb').forEach((o,i)=>{o.style.transform='translate('+(x*(i+1)*.4)+'px,'+(y*(i+1)*.4)+'px)'});
-  if(hero) hero.style.transform='perspective(1100px) rotateY('+x*.25+'deg) rotateX('+(-y*.25)+'deg)';
+  const x=(e.clientX/innerWidth-.5)*26, y=(e.clientY/innerHeight-.5)*18;
+  b.forEach((o,i)=>o.style.transform='translate('+(x*(i+1)*.5)+'px,'+(y*(i+1)*.5)+'px)');
 });
-document.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=(i*60)+'ms'});
+document.querySelectorAll('.glass').forEach(el=>{
+  el.addEventListener('pointermove',e=>{
+    const r=el.getBoundingClientRect();
+    const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+    el.style.setProperty('--lx',(px*10).toFixed(1)+'px');
+    el.style.setProperty('--ly',(py*10).toFixed(1)+'px');
+  });
+  el.addEventListener('pointerleave',()=>{el.style.removeProperty('--lx');el.style.removeProperty('--ly')});
+});
