@@ -1,8 +1,11 @@
 #define DEBUG
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Text;
 using System.Threading;
 using BijoyBayanno.My;
 using Microsoft.VisualBasic;
@@ -42,19 +45,6 @@ internal sealed class modKeyboard
 	public static int defLayout;
 
 	public static int AM;
-
-	private static bool delayKey;
-
-	private static int delayTimer;
-
-	private static string delayOut;
-
-	private static string lastDelayOut = "";
-
-	// Timestamp (Environment.TickCount) of the last juk replacement.
-	private static int lastJukTick;
-
-	private static bool flagLeft;
 
 	public const int KEYEVENTF_EXTENDEDKEY = 1;
 
@@ -154,345 +144,139 @@ internal sealed class modKeyboard
 		}
 	}
 
-	private static bool ReQue(string Text)
+	// Op codes returned by rs_convert_call (see Rust bridge for the producer).
+	private const char OpText = (char)0xE000;
+	private const char OpVk = (char)0xE001;
+	private const char OpUnicodeBackspace = (char)0xE002;
+	private const char OpShortcut = (char)0xE003;
+	private const char OpHandled = (char)0xE004;
+
+	// Only the current layout is serialized for the Rust conversion engine.
+	// This is glue over existing clsLayouts data; all decisions are made in Rust.
+	private static string ConversionBlob(clsLayouts cur)
 	{
-		Que = RustBridge.ReQue(Que, Text);
-		return false;
+		StringBuilder sb = new StringBuilder();
+		sb.Append(ShortcutBlob ?? "");
+		if (cur.Key != null)
+		{
+			foreach (KeyValuePair<int, ArrayList> entry in cur.Key)
+			{
+				ArrayList slots = entry.Value;
+				sb.Append("K\t").Append(entry.Key).Append('\t');
+				for (int i = 0; i < 4; i++)
+				{
+					string slot = i < slots.Count && slots[i] != null ? Conversions.ToString(slots[i]) : "";
+					sb.Append(RustBridge.Hex(slot));
+					sb.Append(i < 3 ? '\t' : '\n');
+				}
+			}
+		}
+		sb.Append(cur.JukBlob ?? "");
+		return sb.ToString();
 	}
 
-	// Guards against a stale/out-of-range curLayout after the layout list changes.
-	private static clsLayouts CurrentLayout()
+	// Replays the Rust op stream. Only SendKey / SendInput and the WinForms
+	// combo update stay in C#; no conversion state is kept here.
+	private static bool ExecuteOps(string ops)
 	{
-		if (Layout == null || curLayout < 0 || curLayout >= Layout.Length) return null;
-		clsLayouts l = Layout[curLayout];
-		if (l == null || l.Key == null || l.Key.Count == 0) return null;
-		return l;
+		bool handled = false;
+		int i = 0;
+		while (i < ops.Length)
+		{
+			char op = ops[i++];
+			if (op == OpText)
+			{
+				int len = ops[i++];
+				SendKey(ops.Substring(i, len));
+				i += len;
+				handled = true;
+			}
+			else if (op == OpVk)
+			{
+				short vk = (short)ops[i++];
+				Pass = true;
+				DoKeyBoardA((NativeMethods.KEYEVENTF)0, vk);
+				DoKeyBoardA(NativeMethods.KEYEVENTF.KEYUP, vk);
+				Pass = false;
+			}
+			else if (op == OpUnicodeBackspace)
+			{
+				int count = ops[i++];
+				for (int k = 0; k < count; k++)
+				{
+					Pass = true;
+					DoKeyBoardA(NativeMethods.KEYEVENTF.UNICODE, 8);
+					DoKeyBoardA(NativeMethods.KEYEVENTF.KEYUP, 8);
+					Pass = false;
+				}
+			}
+			else if (op == OpHandled)
+			{
+				handled = true;
+			}
+			else if (op == OpShortcut)
+			{
+				int id = ops[i++];
+				bool toggle = ops[i++] != 0;
+				ApplyShortcut(id, toggle);
+				handled = true;
+			}
+			else
+			{
+				break;
+			}
+		}
+		return handled;
+	}
+
+	private static void ApplyShortcut(int id, bool toggle)
+	{
+		if (Layout == null || id < 0 || id >= Layout.Length) return;
+		if (toggle)
+		{
+			defLayout = MyProject.Forms.frmMain.comLayouts.SelectedIndex;
+			mHandleInfo.RemoveInfo(GetForegroundWindow());
+			MyProject.Forms.frmMain.comLayouts.SelectedIndex = 0;
+		}
+		else
+		{
+			MyProject.Forms.frmMain.comLayouts.SelectedIndex = id + 1;
+			mHandleInfo.AddInfo(GetForegroundWindow(), Layout[id]);
+		}
 	}
 
 	public static bool IsHooked(ref KBDLLHOOKSTRUCT Hookstruct)
 	{
-		checked
+		bool result = false;
+		try
 		{
-			bool result = false;
-			try
-			{
-				int rustId;
-				bool rustHit = RustBridge.ShortcutMatch(ShortcutBlob, Hookstruct.vkCode, MyProject.Computer.Keyboard.CtrlKeyDown, MyProject.Computer.Keyboard.AltKeyDown, MyProject.Computer.Keyboard.ShiftKeyDown, out rustId);
-				int num = LayoutNumber - 2;
-				if (Layout != null && num > Layout.Length - 1) num = Layout.Length - 1;
-				int num2 = 0;
-				while (true)
-				{
-					int num3 = num2;
-					int num4 = num;
-					if (num3 > num4)
-					{
-						break;
-					}
-						if (rustHit && Layout != null && num2 < Layout.Length && Layout[num2] != null && Layout[num2].ID == rustId)
-					{
-						if (MyProject.Forms.frmMain.comLayouts.SelectedIndex == Layout[num2].ID + 1)
-						{
-							defLayout = MyProject.Forms.frmMain.comLayouts.SelectedIndex;
-							mHandleInfo.RemoveInfo(GetForegroundWindow());
-							MyProject.Forms.frmMain.comLayouts.SelectedIndex = 0;
-						}
-						else
-						{
-							MyProject.Forms.frmMain.comLayouts.SelectedIndex = Layout[num2].ID + 1;
-							mHandleInfo.AddInfo(GetForegroundWindow(), Layout[num2]);
-							Que = new string('♠', 20);
-						}
-						result = true;
-						return result;
-					}
-					num2++;
-				}
-				clsLayouts cur = CurrentLayout();
-				if (cur == null) return false;
-				if (string.IsNullOrEmpty(Que)) Que = new string('♠', 20);
-				if (Que.Length > 20) Que = Strings.Right(Que, 20);
-				if (!MyProject.Computer.Keyboard.CtrlKeyDown & !MyProject.Computer.Keyboard.AltKeyDown & (curLayout != -1))
-				{
-					if (Hookstruct.vkCode == 8)
-					{
-						ReQue("♠");
-					}
-					if (Hookstruct.vkCode == 13)
-					{
-						ReQue("\r\n");
-					}
-					if (!cur.Key.ContainsKey(32) & (Hookstruct.vkCode == 32))
-					{
-						ReQue(" ");
-					}
-					bool flag = false;
-					if (MyProject.Computer.Keyboard.ShiftKeyDown)
-					{
-						if (cur.Key.ContainsKey(Hookstruct.vkCode))
-						{
-							string text = Conversions.ToString(cur.Key[Hookstruct.vkCode][3]);
-							if (Operators.CompareString(Strings.Left(text, 5), "DeInc", TextCompare: false) == 0)
-							{
-								if (!delayKey & (delayTimer == 4))
-								{
-									delayKey = true;
-									delayTimer = Conversions.ToInteger(Operators.AddObject(4, Conversion.Int(Strings.Right(text, 1))));
-									Pass = true;
-									DoKeyBoardA((NativeMethods.KEYEVENTF)0, 8);
-									DoKeyBoardA(NativeMethods.KEYEVENTF.KEYUP, 8);
-									Pass = false;
-								}
-							}
-							else if (Operators.CompareString(text, "MoveL", TextCompare: false) == 0)
-							{
-								Pass = true;
-								DoKeyBoardA((NativeMethods.KEYEVENTF)0, 37);
-								DoKeyBoardA(NativeMethods.KEYEVENTF.KEYUP, 37);
-								Pass = false;
-								flagLeft = true;
-							}
-							if (Operators.CompareString(text, "Delay", TextCompare: false) == 0)
-							{
-								if (delayTimer == 5)
-								{
-									lastDelayOut = delayOut;
-								}
-								delayKey = true;
-								delayTimer = 5;
-								delayOut = Conversions.ToString(cur.Key[Hookstruct.vkCode][1]);
-								ReQue(delayOut);
-								flag = true;
-							}
-							else
-							{
-								string text2 = Conversions.ToString(cur.Key[Hookstruct.vkCode][1]);
-								if (flagLeft)
-								{
-									try
-									{
-										Que = Strings.Left(Que, Que.Length - 2) + text2 + Strings.Right(Que, 2);
-										Que = Strings.Right(Que, 20);
-									}
-									catch (Exception ex)
-									{
-										ProjectData.SetProjectError(ex);
-										ProjectData.ClearProjectError();
-									}
-								}
-								else
-								{
-									ReQue(text2);
-								}
-								SendKey(text2);
-								if (delayTimer > 0)
-								{
-									delayTimer--;
-								}
-								flag = true;
-							}
-							if (Operators.CompareString(text, "MoveL", TextCompare: false) == 0)
-							{
-								Pass = true;
-								DoKeyBoardA((NativeMethods.KEYEVENTF)0, 39);
-								DoKeyBoardA(NativeMethods.KEYEVENTF.KEYUP, 39);
-								Pass = false;
-								flagLeft = false;
-							}
-							if (Operators.CompareString(text, "Xtra", TextCompare: false) == 0)
-							{
-								ReQue("\u200c");
-							}
-						}
-					}
-					else if (cur.Key.ContainsKey(Hookstruct.vkCode))
-					{
-						string text3 = Conversions.ToString(cur.Key[Hookstruct.vkCode][2]);
-						if (Operators.CompareString(Strings.Left(text3, 5), "DeInc", TextCompare: false) == 0)
-						{
-							if (!delayKey & (delayTimer == 4))
-							{
-								delayKey = true;
-								delayTimer = Conversions.ToInteger(Operators.AddObject(4, Conversion.Int(Strings.Right(text3, 1))));
-								Pass = true;
-								DoKeyBoardA((NativeMethods.KEYEVENTF)0, 8);
-								DoKeyBoardA(NativeMethods.KEYEVENTF.KEYUP, 8);
-								Pass = false;
-							}
-						}
-						else if (Operators.CompareString(text3, "MoveL", TextCompare: false) == 0)
-						{
-							Pass = true;
-							DoKeyBoardA((NativeMethods.KEYEVENTF)0, 37);
-							DoKeyBoardA(NativeMethods.KEYEVENTF.KEYUP, 37);
-							Pass = false;
-						}
-						if (Operators.CompareString(text3, "Delay", TextCompare: false) == 0)
-						{
-							if (delayTimer == 5)
-							{
-								lastDelayOut = delayOut;
-							}
-							delayKey = true;
-							delayTimer = 5;
-							delayOut = Conversions.ToString(cur.Key[Hookstruct.vkCode][0]);
-							if (Operators.CompareString(text3, "MoveL", TextCompare: false) == 0)
-							{
-								Que = Strings.Left(Que, Que.Length - 1) + delayOut + Strings.Right(Que, 1);
-								Que = Strings.Right(Que, 20);
-							}
-							else
-							{
-								ReQue(delayOut);
-							}
-							flag = true;
-						}
-						else
-						{
-							string text2 = Conversions.ToString(cur.Key[Hookstruct.vkCode][0]);
-							if (Operators.CompareString(text3, "MoveL", TextCompare: false) == 0)
-							{
-								Que = Strings.Left(Que, Que.Length - 1) + text2 + Strings.Right(Que, 1);
-								Que = Strings.Right(Que, 20);
-							}
-							else
-							{
-								ReQue(text2);
-							}
-							SendKey(text2);
-							if (delayTimer > 0)
-							{
-								delayTimer--;
-							}
-							flag = true;
-						}
-						if (Operators.CompareString(text3, "MoveL", TextCompare: false) == 0)
-						{
-							Pass = true;
-							DoKeyBoardA((NativeMethods.KEYEVENTF)0, 39);
-							DoKeyBoardA(NativeMethods.KEYEVENTF.KEYUP, 39);
-							Pass = false;
-						}
-						if (Operators.CompareString(text3, "Xtra", TextCompare: false) == 0)
-						{
-							ReQue("\u200c");
-						}
-					}
-					if (cur.Juk.Count > 0)
-					{
-						int num5 = 5;
-						int num9;
-						int num4;
-						do
-						{
-							string text2 = Strings.Right(Que, num5);
-							string jukValue;
-							if (RustBridge.JukGet(cur.JukBlob, text2, out jukValue))
-							{
-								if (delayTimer == 5)
-								{
-									num5--;
-								}
-								if (delayTimer == 3)
-								{
-									lastDelayOut = "";
-									delayOut = "";
-								}
-								if (text2.Contains("\u200c"))
-								{
-									num5--;
-								}
-								// PATCH: non-blocking replacement for Thread.Sleep(10).
-								// SendInput queues backspaces and replacement text in order, so the
-								// old sleep only throttled our own injected keys; output is identical.
-								int jukTick = Environment.TickCount;
-								int jukGap = jukTick - lastJukTick;
-								if (jukGap < 0) jukGap = 0; // Environment.TickCount wrap guard
-								Debug.WriteLine("Juk replace gap=" + jukGap + "ms");
-								lastJukTick = jukTick;
-								int num6 = num5;
-								int num7 = 1;
-								while (true)
-								{
-									int num8 = num7;
-									num4 = num6;
-									if (num8 > num4)
-									{
-										break;
-									}
-									Pass = true;
-									DoKeyBoardA(NativeMethods.KEYEVENTF.UNICODE, 8);
-									DoKeyBoardA(NativeMethods.KEYEVENTF.KEYUP, 8);
-									Pass = false;
-									num7++;
-								}
-								text2 = jukValue;
-								if (!text2.EndsWith(lastDelayOut))
-								{
-									if (delayKey & (lastDelayOut.Length > 0) & (delayTimer == 5))
-									{
-										delayKey = false;
-										SendKey(lastDelayOut);
-										lastDelayOut = "";
-									}
-									else if (delayKey & (delayTimer == 4))
-									{
-										delayKey = false;
-										SendKey(delayOut);
-										delayOut = "";
-									}
-								}
-								else
-								{
-									lastDelayOut = "";
-									if (delayTimer == 4)
-									{
-										SendKey(delayOut);
-										delayOut = "";
-									}
-								}
-								if ((delayTimer == 5) & delayKey)
-								{
-									delayKey = false;
-								}
-								SendKey(text2);
-								ReQue(text2);
-								delayKey = false;
-								delayTimer = 0;
-							}
-							num5 += -1;
-							num9 = num5;
-							num4 = 2;
-						}
-						while (num9 >= num4);
-					}
-					if (delayKey && delayTimer == 4)
-					{
-						ReQue(delayOut);
-						SendKey(delayOut);
-						delayKey = false;
-					}
-					if (flag)
-					{
-						result = true;
-						return result;
-					}
-				}
-				result = false;
-				return result;
-			}
-			catch (Exception ex3)
-			{
-				ProjectData.SetProjectError(ex3);
-				ProjectData.ClearProjectError();
-			}
-			return result;
+			if (Layout == null) return false;
+			clsLayouts cur = curLayout >= 0 && curLayout < Layout.Length ? Layout[curLayout] : null;
+			// Shortcut evaluation must still run when no layout is active.
+			string blob = cur != null && cur.Key != null && cur.Key.Count > 0 ? ConversionBlob(cur) : (ShortcutBlob ?? "");
+			string newQue;
+			string ops = RustBridge.ConvertCall(Hookstruct.vkCode,
+				MyProject.Computer.Keyboard.ShiftKeyDown,
+				MyProject.Computer.Keyboard.CtrlKeyDown,
+				MyProject.Computer.Keyboard.AltKeyDown,
+				blob, Que,
+				MyProject.Forms.frmMain.comLayouts.SelectedIndex, out newQue);
+			Que = newQue;
+			if (string.IsNullOrEmpty(ops)) return false;
+			result = ExecuteOps(ops);
+			ConversionLogger.Log("vk=" + Hookstruct.vkCode + " ops=" + ops);
 		}
+		catch (Exception ex3)
+		{
+			ProjectData.SetProjectError(ex3);
+			ProjectData.ClearProjectError();
+		}
+		return result;
 	}
 
 	private static void SendKey(string Text)
 	{
-		RustBridge.SendText(Text); // PATCH: character loop implemented in Rust
+		RustBridge.SendText(Text); // character loop implemented in Rust
 	}
 
 	private static void SendKeyByte(short KeyCode)
@@ -501,6 +285,31 @@ internal sealed class modKeyboard
 		RustBridge.SendUnicode(KeyCode, false);
 		RustBridge.SendUnicode(KeyCode, true);
 		Pass = false;
+	}
+
+	// Foreground watcher. The bridge installs SetWinEventHook and stores the
+	// new HWND atomically; callers poll TakeForegroundHwnd() from a short
+	// WinForms timer and then use ForegroundLayoutId() to select the layout.
+	public static void InstallForegroundWatcher()
+	{
+		RustBridge.InstallForegroundWatcher();
+	}
+
+	public static void RemoveForegroundWatcher()
+	{
+		RustBridge.RemoveForegroundWatcher();
+	}
+
+	public static IntPtr TakeForegroundHwnd()
+	{
+		return RustBridge.TakeForegroundHwnd();
+	}
+
+	public static int ForegroundLayoutId(IntPtr hwnd)
+	{
+		if (hwnd == IntPtr.Zero) return -1;
+		clsLayouts remembered = mHandleInfo.FindInfo(hwnd.ToInt64());
+		return remembered == null ? -1 : remembered.ID;
 	}
 
 	public static int KeyboardCallback(int Code, int wParam, ref KBDLLHOOKSTRUCT lParam)
@@ -535,7 +344,7 @@ internal sealed class modKeyboard
 		}
 	}
 
-	private static bool Hooked()
+	public static bool Hooked()
 	{
 		return KeyboardHandle != 0;
 	}
@@ -549,8 +358,7 @@ internal sealed class modKeyboard
 		}
 	}
 
-	// Public safety hook: the coordinator should call this from
-	// AppDomain.CurrentDomain.UnhandledException (and from form close) so a
+	// Public safety hook: call from UnhandledException / form close so a
 	// crashing process never leaves a low-level keyboard hook installed.
 	public static void SafetyUnhook()
 	{

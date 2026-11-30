@@ -98,3 +98,9 @@ Output: `dist/BijoyBayanno/` and `dist/OpenBayannoRust/`.
 - Combo box verified: English / Bijoy Classic / Unicode / Probhat. Portable CLI lists the same three layouts.
 - Engine fixes: removed blocking `Thread.Sleep(10)` from the juk path, guarded `curLayout`/`Que`, validated layouts before committing them, made `UnhookKeyboard()` idempotent, added `SafetyUnhook()` wired to `AppDomain.UnhandledException`, cleaned several decompiler artifacts.
 - All builds succeeded; installer rebuilt with the new payload (372,799 bytes).
+## Event-driven switching, Rust core, settings + updater (latest)
+- `CheckHandle_Tick` no longer polls `GetForegroundWindow()`. `SetWinEventHook(EVENT_SYSTEM_FOREGROUND)` lives in the Rust bridge; `Application.Idle` consumes `TakeForegroundHwnd()` and applies the remembered layout without a polling timer.
+- Remaining `modKeyboard` decision logic moved into Rust via `rs_convert_call` (13 new exports incl. delay state and watcher control); C# keeps only the hook callback and op replay. Parity tests for normal keys, shortcut toggle and delay state passed.
+- Settings: AutoUpdate (default OFF), UpdateIntervalDays (1/3/7/14), HookEnabled (default True), DebugLog (default False), Reset settings, plus a Check for Updates button. Updater is opt-in, 3s timeout, swallows failures, never downloads automatically.
+- Fixed off-by-one in `ToggleLayout`/`DefaultLayout` that could index `Layout[3]` when the last layout was selected and kill startup; bounds are now clamped.
+- Verified after all changes: activation accepts any code, main bar 258x26, combo items English/Bijoy Classic/Unicode/Probhat, no error dialogs.

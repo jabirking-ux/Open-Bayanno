@@ -1,0 +1,283 @@
+using System;
+using System.Diagnostics;
+using System.Globalization;
+using System.Net.Http;
+using System.Threading.Tasks;
+
+namespace BijoyBayanno;
+
+/// <summary>Parsed "latest release" data; no JSON library required.</summary>
+internal sealed class ReleaseInfo
+{
+	internal string Tag { get; set; }
+	internal string DownloadUrl { get; set; }
+	internal string ReleaseUrl { get; set; }
+	internal Version Version { get; set; }
+}
+
+/// <summary>
+/// Dependency-free GitHub release checker. It only reads the public releases API
+/// with a User-Agent header and never downloads or installs anything. All network
+/// failures are swallowed so the app behaves exactly as before when offline.
+/// </summary>
+internal static class Updater
+{
+	internal const string ReleasePage = "https://github.com/jabirking-ux/Open-Bayanno/releases/latest";
+	private const string ApiUrl = "https://api.github.com/repos/jabirking-ux/Open-Bayanno/releases/latest";
+	private const string AssetName = "BijoyBayanno-Setup.exe";
+
+	/// <summary>Short version text used in the "you are up to date" message.</summary>
+	internal static string CurrentVersion
+	{
+		get
+		{
+			Version version = Normalize(typeof(Updater).Assembly.GetName().Version);
+			return version == null ? "unknown" : version.ToString();
+		}
+	}
+
+	/// <summary>
+	/// OPT-IN gate. A startup check is due only when AutoUpdate is True and the
+	/// last successful check is older than the configured interval.
+	/// </summary>
+	internal static bool IsDue()
+	{
+		if (!AppSettings.AutoUpdate)
+		{
+			return false;
+		}
+		DateTime last = AppSettings.LastUpdateCheck;
+		if (last == DateTime.MinValue)
+		{
+			return true;
+		}
+		return DateTime.UtcNow - last >= TimeSpan.FromDays(AppSettings.UpdateIntervalDays);
+	}
+
+	/// <summary>
+	/// Fetches and parses the latest release. Never throws and never blocks for
+	/// more than about three seconds (HttpClient timeout is 3s, plus a hard guard).
+	/// </summary>
+	internal static bool TryFetch(out ReleaseInfo info)
+	{
+		info = null;
+		try
+		{
+			// Task.Run keeps any UI SynchronizationContext out of the HTTP continuation.
+			Task<string> request = Task.Run(() => GetJsonAsync());
+			if (!request.Wait(TimeSpan.FromMilliseconds(3200)))
+			{
+				return false;
+			}
+			string json = request.GetAwaiter().GetResult();
+			ReleaseInfo parsed = Parse(json);
+			if (parsed == null || parsed.Version == null)
+			{
+				return false;
+			}
+			info = parsed;
+			AppSettings.LastUpdateCheck = DateTime.UtcNow; // only a successful check resets the timer
+			return true;
+		}
+		catch (Exception)
+		{
+			// Offline, rate limited, DNS failure or malformed response: fail silently.
+			return false;
+		}
+	}
+
+	/// <summary>True only when the tag parses and is newer than this assembly.</summary>
+	internal static bool IsNewer(ReleaseInfo info)
+	{
+		if (info == null || info.Version == null)
+		{
+			return false;
+		}
+		Version current = Normalize(typeof(Updater).Assembly.GetName().Version);
+		Version found = Normalize(info.Version);
+		return current != null && found != null && found > current;
+	}
+
+	/// <summary>Opens the release/installer page in the default browser. No silent install.</summary>
+	internal static void OpenRelease(ReleaseInfo info)
+	{
+		string url = info != null && !string.IsNullOrEmpty(info.ReleaseUrl) ? info.ReleaseUrl : ReleasePage;
+		try
+		{
+			Process.Start(url);
+		}
+		catch (Exception)
+		{
+			// A missing browser must not crash the app after a successful check.
+		}
+	}
+
+	private static async Task<string> GetJsonAsync()
+	{
+		using (HttpClient client = new HttpClient())
+		{
+			client.Timeout = TimeSpan.FromSeconds(3);
+			client.DefaultRequestHeaders.Add("User-Agent", "BijoyBayanno-UpdateChecker/1.0");
+			client.DefaultRequestHeaders.Add("Accept", "application/vnd.github+json");
+			return await client.GetStringAsync(ApiUrl).ConfigureAwait(false);
+		}
+	}
+
+	private static ReleaseInfo Parse(string json)
+	{
+		if (string.IsNullOrEmpty(json))
+		{
+			return null;
+		}
+		string tag = ExtractString(json, "tag_name", 0);
+		if (string.IsNullOrEmpty(tag))
+		{
+			return null;
+		}
+		Version version;
+		if (!TryParseVersion(tag, out version))
+		{
+			return null;
+		}
+
+		string download = null;
+		int scan = 0;
+		while (true)
+		{
+			int next;
+			string url = ExtractString(json, "browser_download_url", scan, out next);
+			if (url == null)
+			{
+				break;
+			}
+			scan = next;
+			if (url.IndexOf(AssetName, StringComparison.OrdinalIgnoreCase) >= 0)
+			{
+				download = url;
+				break;
+			}
+		}
+
+		string releaseUrl = null;
+		scan = 0;
+		while (true)
+		{
+			int next;
+			string url = ExtractString(json, "html_url", scan, out next);
+			if (url == null)
+			{
+				break;
+			}
+			scan = next;
+			if (url.IndexOf("/releases/tag/", StringComparison.OrdinalIgnoreCase) >= 0)
+			{
+				releaseUrl = url;
+				break;
+			}
+		}
+
+		return new ReleaseInfo
+		{
+			Tag = tag,
+			Version = version,
+			DownloadUrl = download,
+			ReleaseUrl = string.IsNullOrEmpty(releaseUrl) ? ReleasePage : releaseUrl
+		};
+	}
+
+	/// <summary>Minimal JSON string extraction for a simple key/string response.</summary>
+	private static string ExtractString(string json, string key, int startIndex)
+	{
+		int ignored;
+		return ExtractString(json, key, startIndex, out ignored);
+	}
+
+	private static string ExtractString(string json, string key, int startIndex, out int endIndex)
+	{
+		endIndex = startIndex;
+		string needle = """ + key + """;
+		int keyIndex = json.IndexOf(needle, startIndex, StringComparison.Ordinal);
+		if (keyIndex < 0)
+		{
+			return null;
+		}
+		int colon = json.IndexOf(':', keyIndex + needle.Length);
+		if (colon < 0)
+		{
+			return null;
+		}
+		int open = json.IndexOf('"', colon + 1);
+		if (open < 0 || open > colon + 32)
+		{
+			return null;
+		}
+		int close = FindClosingQuote(json, open + 1);
+		if (close < 0)
+		{
+			return null;
+		}
+		endIndex = close + 1;
+		return Unescape(json.Substring(open + 1, close - open - 1));
+	}
+
+	private static int FindClosingQuote(string text, int from)
+	{
+		bool escaped = false;
+		for (int i = from; i < text.Length; i++)
+		{
+			char c = text[i];
+			if (escaped)
+			{
+				escaped = false;
+			}
+			else if (c == '\\')
+			{
+				escaped = true;
+			}
+			else if (c == '"')
+			{
+				return i;
+			}
+		}
+		return -1;
+	}
+
+	private static string Unescape(string text)
+	{
+		return text.Replace("\\/", "/").Replace("\\\"", "\"");
+	}
+
+	private static bool TryParseVersion(string tag, out Version version)
+	{
+		version = null;
+		if (string.IsNullOrWhiteSpace(tag))
+		{
+			return false;
+		}
+		string text = tag.Trim();
+		if (text.StartsWith("v", StringComparison.OrdinalIgnoreCase))
+		{
+			text = text.Substring(1);
+		}
+		int cut = text.IndexOfAny(new[] { '-', '+', ' ', '/' });
+		if (cut > 0)
+		{
+			text = text.Substring(0, cut);
+		}
+		string[] parts = text.Split('.');
+		if (parts.Length > 4)
+		{
+			text = string.Join(".", parts, 0, 4);
+		}
+		return Version.TryParse(text, out version);
+	}
+
+	private static Version Normalize(Version version)
+	{
+		if (version == null)
+		{
+			return null;
+		}
+		return new Version(version.Major, version.Minor, Math.Max(version.Build, 0), Math.Max(version.Revision, 0));
+	}
+}

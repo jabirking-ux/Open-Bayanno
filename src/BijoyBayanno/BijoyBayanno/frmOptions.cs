@@ -107,6 +107,15 @@ public class frmOptions : Form
 
 	private bool _themeLoading;
 
+	// OPT-IN settings controls are built in code so the existing Designer layout stays intact.
+	private CheckBox chkHookEnabled;
+	private CheckBox chkAutoUpdate;
+	private CheckBox chkDebugLog;
+	private Label lblUpdateInterval;
+	private ComboBox cboUpdateInterval;
+	private Button btnCheckUpdates;
+	private Button btnResetSettings;
+
 	internal virtual TableLayoutPanel TableLayoutPanel1
 	{
 		[DebuggerNonUserCode]
@@ -590,6 +599,7 @@ public class frmOptions : Form
 		base.Load += frmSettings_Load;
 		__ENCAddToList(this);
 		InitializeComponent();
+		BuildAdvancedSettings();
 		cboTheme.SelectedIndexChanged += cboTheme_SelectedIndexChanged;
 	}
 
@@ -693,7 +703,7 @@ public class frmOptions : Form
 		this.TableLayoutPanel1.Controls.Add(this.Cancel_Button, 2, 0);
 		this.TableLayoutPanel1.Controls.Add(this.OK_Button, 1, 0);
 		System.Windows.Forms.TableLayoutPanel tableLayoutPanel = this.TableLayoutPanel1;
-		System.Drawing.Point location = new System.Drawing.Point(9, 363);
+		System.Drawing.Point location = new System.Drawing.Point(9, 523);
 		tableLayoutPanel.Location = location;
 		this.TableLayoutPanel1.Name = "TableLayoutPanel1";
 		this.TableLayoutPanel1.RowCount = 1;
@@ -744,7 +754,7 @@ public class frmOptions : Form
 		this.TabControl1.Name = "TabControl1";
 		this.TabControl1.SelectedIndex = 0;
 		System.Windows.Forms.TabControl tabControl2 = this.TabControl1;
-		size = new System.Drawing.Size(335, 345);
+		size = new System.Drawing.Size(335, 505);
 		tabControl2.Size = size;
 		this.TabControl1.TabIndex = 1;
 		this.TabPage1.Controls.Add(this.GroupBox2);
@@ -758,7 +768,7 @@ public class frmOptions : Form
 		System.Windows.Forms.Padding padding = new System.Windows.Forms.Padding(3);
 		tabPage2.Padding = padding;
 		System.Windows.Forms.TabPage tabPage3 = this.TabPage1;
-		size = new System.Drawing.Size(327, 319);
+		size = new System.Drawing.Size(327, 479);
 		tabPage3.Size = size;
 		this.TabPage1.TabIndex = 0;
 		this.TabPage1.Text = "General";
@@ -908,7 +918,7 @@ public class frmOptions : Form
 		padding = new System.Windows.Forms.Padding(3);
 		tabPage5.Padding = padding;
 		System.Windows.Forms.TabPage tabPage6 = this.TabPage2;
-		size = new System.Drawing.Size(327, 319);
+		size = new System.Drawing.Size(327, 479);
 		tabPage6.Size = size;
 		this.TabPage2.TabIndex = 1;
 		this.TabPage2.Text = "Layouts";
@@ -1025,7 +1035,7 @@ public class frmOptions : Form
 		System.Drawing.SizeF sizeF = new System.Drawing.SizeF(6f, 13f);
 		this.AutoScaleDimensions = sizeF;
 		this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-		size = new System.Drawing.Size(352, 401);
+		size = new System.Drawing.Size(352, 561);
 		this.ClientSize = size;
 		this.Controls.Add(this.TabControl1);
 		this.Controls.Add(this.TableLayoutPanel1);
@@ -1140,6 +1150,12 @@ public class frmOptions : Form
 				ProjectData.ClearProjectError();
 			}
 		}
+		// OPT-IN settings are saved with the rest of the Options dialog.
+		AppSettings.AutoUpdate = chkAutoUpdate.Checked;
+		AppSettings.UpdateIntervalDays = SelectedInterval();
+		AppSettings.HookEnabled = chkHookEnabled.Checked;
+		AppSettings.DebugLog = chkDebugLog.Checked;
+		ConversionLogger.Refresh();
 		DialogResult = DialogResult.OK;
 		Close();
 	}
@@ -1191,6 +1207,20 @@ public class frmOptions : Form
 				comKey.Text = "";
 			}
 		}
+		// OPT-IN settings (defaults: off / 7 days / hook on / logging off).
+		chkHookEnabled.Checked = AppSettings.HookEnabled;
+		chkAutoUpdate.Checked = AppSettings.AutoUpdate;
+		chkDebugLog.Checked = AppSettings.DebugLog;
+		cboUpdateInterval.SelectedIndex = 2;
+		for (int i = 0; i < cboUpdateInterval.Items.Count; i++)
+		{
+			if (string.Equals(cboUpdateInterval.Items[i].ToString(), AppSettings.UpdateIntervalDays.ToString(), StringComparison.Ordinal))
+			{
+				cboUpdateInterval.SelectedIndex = i;
+				break;
+			}
+		}
+		cboUpdateInterval.Enabled = chkAutoUpdate.Checked;
 		_themeLoading = true;
 		cboTheme.SelectedIndex = (int)Theme.Mode;
 		_themeLoading = false;
@@ -1208,6 +1238,155 @@ public class frmOptions : Form
 		{
 			Theme.Apply(openForm);
 		}
+	}
+
+	/// <summary>
+	/// Builds the extra opt-in controls on the General tab. Created in code to
+	/// avoid rewriting the generated Designer section for this legacy form.
+	/// </summary>
+	private void BuildAdvancedSettings()
+	{
+		chkHookEnabled = new CheckBox();
+		chkHookEnabled.AutoSize = true;
+		chkHookEnabled.Location = new System.Drawing.Point(10, 325);
+		chkHookEnabled.Name = "chkHookEnabled";
+		chkHookEnabled.Size = new System.Drawing.Size(260, 17);
+		chkHookEnabled.TabIndex = 5;
+		chkHookEnabled.Text = "Enable keyboard hook";
+		chkHookEnabled.UseVisualStyleBackColor = true;
+
+		chkAutoUpdate = new CheckBox();
+		chkAutoUpdate.AutoSize = true;
+		chkAutoUpdate.Location = new System.Drawing.Point(10, 346);
+		chkAutoUpdate.Name = "chkAutoUpdate";
+		chkAutoUpdate.Size = new System.Drawing.Size(280, 17);
+		chkAutoUpdate.TabIndex = 6;
+		chkAutoUpdate.Text = "Check for updates automatically (opt-in)";
+		chkAutoUpdate.UseVisualStyleBackColor = true;
+		chkAutoUpdate.CheckedChanged += chkAutoUpdate_CheckedChanged;
+
+		lblUpdateInterval = new Label();
+		lblUpdateInterval.AutoSize = true;
+		lblUpdateInterval.Location = new System.Drawing.Point(10, 371);
+		lblUpdateInterval.Name = "lblUpdateInterval";
+		lblUpdateInterval.Size = new System.Drawing.Size(130, 13);
+		lblUpdateInterval.TabIndex = 7;
+		lblUpdateInterval.Text = "Check interval (days):";
+
+		cboUpdateInterval = new ComboBox();
+		cboUpdateInterval.DropDownStyle = ComboBoxStyle.DropDownList;
+		cboUpdateInterval.FormattingEnabled = true;
+		cboUpdateInterval.Items.AddRange(new object[] { "1", "3", "7", "14" });
+		cboUpdateInterval.Location = new System.Drawing.Point(150, 367);
+		cboUpdateInterval.Name = "cboUpdateInterval";
+		cboUpdateInterval.Size = new System.Drawing.Size(55, 21);
+		cboUpdateInterval.TabIndex = 8;
+		cboUpdateInterval.Enabled = false;
+
+		chkDebugLog = new CheckBox();
+		chkDebugLog.AutoSize = true;
+		chkDebugLog.Location = new System.Drawing.Point(10, 394);
+		chkDebugLog.Name = "chkDebugLog";
+		chkDebugLog.Size = new System.Drawing.Size(250, 17);
+		chkDebugLog.TabIndex = 9;
+		chkDebugLog.Text = "Log conversions (diagnostics)";
+		chkDebugLog.UseVisualStyleBackColor = true;
+
+		btnCheckUpdates = new Button();
+		btnCheckUpdates.Location = new System.Drawing.Point(10, 421);
+		btnCheckUpdates.Name = "btnCheckUpdates";
+		btnCheckUpdates.Size = new System.Drawing.Size(150, 23);
+		btnCheckUpdates.TabIndex = 10;
+		btnCheckUpdates.Text = "Check for Updates";
+		btnCheckUpdates.UseVisualStyleBackColor = true;
+		btnCheckUpdates.Click += btnCheckUpdates_Click;
+
+		btnResetSettings = new Button();
+		btnResetSettings.Location = new System.Drawing.Point(170, 421);
+		btnResetSettings.Name = "btnResetSettings";
+		btnResetSettings.Size = new System.Drawing.Size(150, 23);
+		btnResetSettings.TabIndex = 11;
+		btnResetSettings.Text = "Reset settings";
+		btnResetSettings.UseVisualStyleBackColor = true;
+		btnResetSettings.Click += btnResetSettings_Click;
+
+		TabPage1.Controls.Add(chkHookEnabled);
+		TabPage1.Controls.Add(chkAutoUpdate);
+		TabPage1.Controls.Add(lblUpdateInterval);
+		TabPage1.Controls.Add(cboUpdateInterval);
+		TabPage1.Controls.Add(chkDebugLog);
+		TabPage1.Controls.Add(btnCheckUpdates);
+		TabPage1.Controls.Add(btnResetSettings);
+	}
+
+	private void chkAutoUpdate_CheckedChanged(object sender, EventArgs e)
+	{
+		if (cboUpdateInterval != null)
+		{
+			cboUpdateInterval.Enabled = chkAutoUpdate.Checked;
+		}
+	}
+
+	private int SelectedInterval()
+	{
+		int value;
+		if (cboUpdateInterval != null && int.TryParse(cboUpdateInterval.Text, out value))
+		{
+			return AppSettings.NormalizeInterval(value);
+		}
+		return 7;
+	}
+
+	/// <summary>Manual check works even when the opt-in automatic check is off.</summary>
+	private void btnCheckUpdates_Click(object sender, EventArgs e)
+	{
+		Cursor previous = Cursor.Current;
+		Cursor.Current = Cursors.WaitCursor;
+		try
+		{
+			ReleaseInfo info;
+			if (!Updater.TryFetch(out info) || info == null)
+			{
+				Interaction.MsgBox("Could not check for updates. Please check your connection and try again.", MsgBoxStyle.Information, "Check for Updates");
+				return;
+			}
+			if (!Updater.IsNewer(info))
+			{
+				Interaction.MsgBox("You are up to date (version " + Updater.CurrentVersion + ").", MsgBoxStyle.Information, "Check for Updates");
+				return;
+			}
+			if (Interaction.MsgBox("A newer version is available: " + info.Tag + ". Download it now?", MsgBoxStyle.YesNo | MsgBoxStyle.Information, "Check for Updates") == MsgBoxResult.Yes)
+			{
+				Updater.OpenRelease(info);
+			}
+		}
+		finally
+		{
+			Cursor.Current = previous;
+		}
+	}
+
+	/// <summary>Resets only the new opt-in settings plus Theme; legacy options stay as-is.</summary>
+	private void btnResetSettings_Click(object sender, EventArgs e)
+	{
+		if (Interaction.MsgBox("Reset update, keyboard hook, logging and theme settings to their defaults?", MsgBoxStyle.YesNo | MsgBoxStyle.Question, "Reset settings") != MsgBoxResult.Yes)
+		{
+			return;
+		}
+		chkAutoUpdate.Checked = false;
+		cboUpdateInterval.SelectedIndex = 2;
+		chkHookEnabled.Checked = true;
+		chkDebugLog.Checked = false;
+		AppSettings.Reset();
+		_themeLoading = true;
+		cboTheme.SelectedIndex = (int)ThemeMode.Light;
+		_themeLoading = false;
+		Theme.Apply(this);
+		foreach (Form openForm in Application.OpenForms)
+		{
+			Theme.Apply(openForm);
+		}
+		Interaction.MsgBox("Settings reset to defaults.", MsgBoxStyle.Information, "Reset settings");
 	}
 
 	private void btnLayout_Click(object sender, EventArgs e)

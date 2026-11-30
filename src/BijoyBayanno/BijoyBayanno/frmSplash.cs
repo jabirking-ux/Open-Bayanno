@@ -161,7 +161,7 @@ public class frmSplash : Form
 			FadeTimer.Enabled = false;
 			try
 			{
-				modKeyboard.defLayout = Conversions.ToInteger(MyProject.Computer.Registry.GetValue("HKEY_CURRENT_USER\\SOFTWARE\\BijoyBayanno\\Options", "DefaultLayout", null));
+				modKeyboard.defLayout = Math.Max(0, Math.Min(modKeyboard.LayoutNumber - 1, Conversions.ToInteger(MyProject.Computer.Registry.GetValue(@"HKEY_CURRENT_USER\SOFTWARE\BijoyBayanno\Options", "DefaultLayout", 0))));
 				MyProject.Forms.frmMain.Left = Conversions.ToInteger(MyProject.Computer.Registry.GetValue("HKEY_CURRENT_USER\\SOFTWARE\\BijoyBayanno\\Options", "Position", 250));
 				MyProject.Forms.frmMain.CheckHandle.Enabled = Conversions.ToBoolean(MyProject.Computer.Registry.GetValue("HKEY_CURRENT_USER\\SOFTWARE\\BijoyBayanno\\Options", "LAM", false));
 				myFunctions.TrayMode = Conversions.ToBoolean(MyProject.Computer.Registry.GetValue("HKEY_CURRENT_USER\\SOFTWARE\\BijoyBayanno\\Options", "TrayMode", false));

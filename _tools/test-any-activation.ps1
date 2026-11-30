@@ -16,7 +16,7 @@ $p=Start-Process -FilePath 'C:\Users\User\Documents\Open Bayanno\dist\BijoyBayan
 Start-Sleep -Seconds 2;$procId=[uint32]$p.Id
 $reg=$null
 for($try=0;$try -lt 8;$try++){$reg=Find-Win $procId 'Registration Form';if($null -ne $reg){break};Start-Sleep -Milliseconds 500}
-if($null -eq $reg){"NO_REG";exit 2}
+if($null -eq $reg){"NO_REG";$aw=[System.Windows.Automation.AutomationElement]::RootElement.FindAll([System.Windows.Automation.TreeScope]::Children,[System.Windows.Automation.Condition]::TrueCondition);for($q=0;$q -lt $aw.Count;$q++){if($aw.Item($q).Current.ProcessId -eq $procId){"  DIAG=[$($aw.Item($q).Current.Name)]"}};exit 2}
 $all=$reg.FindAll([System.Windows.Automation.TreeScope]::Descendants,[System.Windows.Automation.Condition]::TrueCondition)
 $edits=@()
 for($i=0;$i -lt $all.Count;$i++){$e=$all.Item($i);$c=$e.Current;if($c.ClassName -like '*EDIT*'){$r=$c.BoundingRectangle;$edits+=[pscustomobject]@{E=$e;X=$r.X;Y=$r.Y}}}

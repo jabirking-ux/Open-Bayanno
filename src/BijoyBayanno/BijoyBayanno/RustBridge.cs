@@ -4,8 +4,9 @@ using System.Text;
 
 namespace BijoyBayanno;
 
-// P/Invoke bridge to the small Rust DLL used for two self-contained parts:
-// XML layout parsing and Juk dictionary lookup.
+// P/Invoke bridge to the small Rust DLL. Besides XML layout parsing and Juk
+// lookup it now owns the whole conversion state machine (queue, delay, slot
+// selection, shortcut evaluation) and the foreground watcher.
 internal static class RustBridge
 {
     private const string Dll = "bijoy_bridge.dll";
@@ -35,7 +36,63 @@ internal static class RustBridge
     private static extern int rs_shortcut_match([MarshalAs(UnmanagedType.LPStr)] string blob, int vk, int ctrl, int alt, int shift, out int id);
 
     [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+    private static extern int rs_shortcut_match_ex([MarshalAs(UnmanagedType.LPStr)] string blob, int vk, int ctrl, int alt, int shift, int selectedIndex, out int id, out int toggle);
+
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+    private static extern int rs_convert_call(int vk, int shift, int ctrl, int alt,
+        [MarshalAs(UnmanagedType.LPStr)] string blob, IntPtr que, int queLength, int selectedIndex,
+        IntPtr output, int capacity, IntPtr newQue, int queCapacity);
+
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+    private static extern int rs_delay_key_get();
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+    private static extern void rs_delay_key_set(int value);
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+    private static extern int rs_delay_timer_get();
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+    private static extern void rs_delay_timer_set(int value);
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+    private static extern int rs_delay_out_get(IntPtr output, int capacity);
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+    private static extern void rs_delay_out_set(IntPtr text, int length);
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+    private static extern int rs_last_delay_out_get(IntPtr output, int capacity);
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+    private static extern void rs_last_delay_out_set(IntPtr text, int length);
+
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+    private static extern int rs_install_foreground_watcher();
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+    private static extern int rs_remove_foreground_watcher();
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+    private static extern IntPtr rs_take_foreground_hwnd();
+
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
     private static extern void rs_drag(IntPtr hwnd);
+
+    private static IntPtr AllocUtf16(string value, out int length)
+    {
+        length = string.IsNullOrEmpty(value) ? 0 : value.Length;
+        IntPtr p = Marshal.AllocHGlobal(Math.Max(2, length * 2));
+        for (int i = 0; i < length; i++) Marshal.WriteInt16(p, i * 2, (short)value[i]);
+        return p;
+    }
+
+    private static string ReadUtf16(IntPtr buffer, int length)
+    {
+        if (length <= 0) return "";
+        char[] chars = new char[length];
+        for (int i = 0; i < length; i++) chars[i] = (char)Marshal.ReadInt16(buffer, i * 2);
+        return new string(chars);
+    }
+
+    // Reads a NUL-terminated UTF-16 buffer written by the bridge.
+    private static string ReadTerminatedUtf16(IntPtr buffer, int capacity)
+    {
+        int n = 0;
+        while (n < capacity && Marshal.ReadInt16(buffer, n * 2) != 0) n++;
+        return ReadUtf16(buffer, n);
+    }
 
     public static string Unhex(string hex)
     {
@@ -46,6 +103,13 @@ internal static class RustBridge
             sb.Append((char)Convert.ToInt32(hex.Substring(i, 4), 16));
             i += 4;
         }
+        return sb.ToString();
+    }
+
+    public static string Hex(string text)
+    {
+        StringBuilder sb = new StringBuilder();
+        foreach (char c in text ?? "") sb.Append(((int)c).ToString("X4"));
         return sb.ToString();
     }
 
@@ -81,9 +145,7 @@ internal static class RustBridge
             for (int i = 0; i < key.Length; i++) Marshal.WriteInt16(pKey, i * 2, (short)key[i]);
             int n = rs_juk_get(pBlob, pKey, key.Length, pOut, 2048);
             if (n <= 0) return false;
-            char[] chars = new char[n];
-            for (int i = 0; i < n; i++) chars[i] = (char)Marshal.ReadInt16(pOut, i * 2);
-            value = new string(chars);
+            value = ReadUtf16(pOut, n);
             return true;
         }
         finally
@@ -93,6 +155,7 @@ internal static class RustBridge
             Marshal.FreeHGlobal(pOut);
         }
     }
+
     public static void SendUnicode(short code, bool keyUp)
     {
         rs_send_unicode(code, keyUp ? 1 : 0);
@@ -100,24 +163,21 @@ internal static class RustBridge
 
     public static string ReQue(string que, string add)
     {
-        char[] q = (que ?? "").ToCharArray();
-        char[] a = (add ?? "").ToCharArray();
-        IntPtr pq = Marshal.AllocHGlobal(Math.Max(2, q.Length * 2));
-        IntPtr pa = Marshal.AllocHGlobal(Math.Max(2, a.Length * 2));
+        int qLen, aLen;
+        IntPtr pq = AllocUtf16(que ?? "", out qLen);
+        IntPtr pa = AllocUtf16(add ?? "", out aLen);
         IntPtr po = Marshal.AllocHGlobal(64);
         try
         {
-            for (int i = 0; i < q.Length; i++) Marshal.WriteInt16(pq, i * 2, (short)q[i]);
-            for (int i = 0; i < a.Length; i++) Marshal.WriteInt16(pa, i * 2, (short)a[i]);
-            int n = rs_reque(pq, q.Length, pa, a.Length, po, 32);
+            int n = rs_reque(pq, qLen, pa, aLen, po, 32);
             if (n <= 0) return que;
-            char[] result = new char[n];
-            for (int i = 0; i < n; i++) result[i] = (char)Marshal.ReadInt16(po, i * 2);
-            return new string(result);
+            return ReadUtf16(po, n);
         }
         finally
         {
-            Marshal.FreeHGlobal(pq); Marshal.FreeHGlobal(pa); Marshal.FreeHGlobal(po);
+            Marshal.FreeHGlobal(pq);
+            Marshal.FreeHGlobal(pa);
+            Marshal.FreeHGlobal(po);
         }
     }
 
@@ -139,22 +199,111 @@ internal static class RustBridge
     {
         return rs_define_key(key ?? "");
     }
+
     public static void SendText(string text)
     {
-        if (string.IsNullOrEmpty(text)) return;
-        char[] chars = text.ToCharArray();
-        IntPtr buffer = Marshal.AllocHGlobal(chars.Length * 2);
-        try
-        {
-            for (int i = 0; i < chars.Length; i++) Marshal.WriteInt16(buffer, i * 2, (short)chars[i]);
-            rs_send_text(buffer, chars.Length);
-        }
+        int length;
+        IntPtr buffer = AllocUtf16(text ?? "", out length);
+        try { if (length > 0) rs_send_text(buffer, length); }
         finally { Marshal.FreeHGlobal(buffer); }
     }
 
     public static bool ShortcutMatch(string blob, int vk, bool ctrl, bool alt, bool shift, out int id)
     {
         return rs_shortcut_match(blob ?? "", vk, ctrl ? 1 : 0, alt ? 1 : 0, shift ? 1 : 0, out id) != 0;
+    }
+
+    public static bool ShortcutMatchEx(string blob, int vk, bool ctrl, bool alt, bool shift, int selectedIndex, out int id, out bool toggle)
+    {
+        int t;
+        bool hit = rs_shortcut_match_ex(blob ?? "", vk, ctrl ? 1 : 0, alt ? 1 : 0, shift ? 1 : 0, selectedIndex, out id, out t) != 0;
+        toggle = t != 0;
+        return hit;
+    }
+
+    // Single conversion call: Rust returns an op stream plus the updated queue.
+    public static string ConvertCall(int vk, bool shift, bool ctrl, bool alt, string blob, string queue, int selectedIndex, out string newQueue)
+    {
+        int qLen;
+        IntPtr pq = AllocUtf16(queue ?? "", out qLen);
+        IntPtr po = Marshal.AllocHGlobal(8192 * 2);
+        IntPtr pqo = Marshal.AllocHGlobal(64 * 2);
+        try
+        {
+            int n = rs_convert_call(vk, shift ? 1 : 0, ctrl ? 1 : 0, alt ? 1 : 0,
+                blob ?? "", pq, qLen, selectedIndex, po, 8192, pqo, 32);
+            if (n < 0) { newQueue = queue; return ""; }
+            newQueue = ReadTerminatedUtf16(pqo, 32);
+            return ReadUtf16(po, n);
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(pq);
+            Marshal.FreeHGlobal(po);
+            Marshal.FreeHGlobal(pqo);
+        }
+    }
+
+    // Delay state now lives in Rust.
+    public static bool DelayKey
+    {
+        get { return rs_delay_key_get() != 0; }
+        set { rs_delay_key_set(value ? 1 : 0); }
+    }
+
+    public static int DelayTimer
+    {
+        get { return rs_delay_timer_get(); }
+        set { rs_delay_timer_set(value); }
+    }
+
+    public static string DelayOut
+    {
+        get
+        {
+            IntPtr p = Marshal.AllocHGlobal(4096 * 2);
+            try { Marshal.WriteInt16(p, 0, 0); rs_delay_out_get(p, 4096); return ReadTerminatedUtf16(p, 4096); }
+            finally { Marshal.FreeHGlobal(p); }
+        }
+        set
+        {
+            int len;
+            IntPtr p = AllocUtf16(value ?? "", out len);
+            try { rs_delay_out_set(p, len); }
+            finally { Marshal.FreeHGlobal(p); }
+        }
+    }
+
+    public static string LastDelayOut
+    {
+        get
+        {
+            IntPtr p = Marshal.AllocHGlobal(4096 * 2);
+            try { Marshal.WriteInt16(p, 0, 0); rs_last_delay_out_get(p, 4096); return ReadTerminatedUtf16(p, 4096); }
+            finally { Marshal.FreeHGlobal(p); }
+        }
+        set
+        {
+            int len;
+            IntPtr p = AllocUtf16(value ?? "", out len);
+            try { rs_last_delay_out_set(p, len); }
+            finally { Marshal.FreeHGlobal(p); }
+        }
+    }
+
+    public static bool InstallForegroundWatcher()
+    {
+        return rs_install_foreground_watcher() != 0;
+    }
+
+    public static void RemoveForegroundWatcher()
+    {
+        rs_remove_foreground_watcher();
+    }
+
+    public static IntPtr TakeForegroundHwnd()
+    {
+        return rs_take_foreground_hwnd();
     }
 
     public static void Drag(IntPtr hwnd)

@@ -775,8 +775,8 @@ public class frmMain : Form
 		{
 			if (comLayouts.SelectedIndex == 0)
 			{
-				comLayouts.SelectedIndex = modKeyboard.defLayout;
-				mHandleInfo.AddInfo(modKeyboard.GetForegroundWindow(), modKeyboard.Layout[modKeyboard.defLayout]);
+				comLayouts.SelectedIndex = Math.Max(0, Math.Min(comLayouts.Items.Count - 1, modKeyboard.defLayout));
+				if (modKeyboard.defLayout >= 1 && modKeyboard.defLayout <= modKeyboard.Layout.Length) { mHandleInfo.AddInfo(modKeyboard.GetForegroundWindow(), modKeyboard.Layout[modKeyboard.defLayout - 1]); }
 			}
 			else
 			{
@@ -794,6 +794,9 @@ public class frmMain : Form
 	{
 		// PATCH: release the global WH_KEYBOARD_LL hook before the process exits.
 		modKeyboard.UnhookKeyboard();
+		// PATCH: foreground layout switching is event driven; stop watching on close.
+		modKeyboard.RemoveForegroundWatcher();
+		Application.Idle -= ForegroundIdle;
 		try
 		{
 			MyProject.Computer.Registry.SetValue("HKEY_CURRENT_USER\\SOFTWARE\\BijoyBayanno\\Options", "ApplicationMode", modKeyboard.AM);
@@ -811,8 +814,25 @@ public class frmMain : Form
 		}
 	}
 
+	private void ForegroundIdle(object sender, EventArgs e)
+	{
+		try
+		{
+			IntPtr hwnd;
+			while ((hwnd = modKeyboard.TakeForegroundHwnd()) != IntPtr.Zero)
+			{
+				int id = modKeyboard.ForegroundLayoutId(hwnd);
+				comLayouts.SelectedIndex = id >= 0 ? id + 1 : modKeyboard.defLayout;
+			}
+		}
+		catch (Exception)
+		{
+		}
+	}
+
 	private void frmMain_Load(object sender, EventArgs e)
 	{
+		Application.Idle += ForegroundIdle; // event-driven layout switching: consume foreground HWND without polling GetForegroundWindow
 		Theme.Apply(this);
 		ToolTip.SetToolTip(btnLEditor, "Keyboard Layout Editor...");
 		ToolTip.SetToolTip(btnOptions, "Options...");
@@ -848,7 +868,29 @@ public class frmMain : Form
 		modFindLayouts.Find();
 		Top = 0;
 		Height = 26;
-		modKeyboard.HookKeyboard();
+		// PATCH: event-driven foreground layout switching replaces the polling timer.
+		try
+		{
+			int remembered = modKeyboard.ForegroundLayoutId(new IntPtr(modKeyboard.GetForegroundWindow()));
+			if (remembered >= 0 && remembered < comLayouts.Items.Count - 1)
+			{
+				comLayouts.SelectedIndex = remembered + 1;
+			}
+		}
+		catch (Exception ex)
+		{
+			ProjectData.SetProjectError(ex);
+			ProjectData.ClearProjectError();
+		}
+		// OPT-IN: the hook can be turned off in Options; default keeps original behavior.
+		if (AppSettings.HookEnabled)
+		{
+			modKeyboard.HookKeyboard();
+		}
+		modKeyboard.InstallForegroundWatcher();
+		ConversionLogger.Refresh();
+		// OPT-IN: silent update check; the gate lives in Updater.IsDue().
+		CheckForUpdatesOnStartup();
 		Focus();
 	}
 
@@ -999,7 +1041,7 @@ public class frmMain : Form
 				{
 					ProjectData.SetProjectError(ex);
 					SetFallbackIcon();
-					mHandleInfo.AddInfo(modKeyboard.GetForegroundWindow(), modKeyboard.Layout[modKeyboard.defLayout]);
+				if (modKeyboard.defLayout >= 1 && modKeyboard.defLayout <= modKeyboard.Layout.Length) { mHandleInfo.AddInfo(modKeyboard.GetForegroundWindow(), modKeyboard.Layout[modKeyboard.defLayout - 1]); }
 					ProjectData.ClearProjectError();
 				}
 			}
@@ -1101,21 +1143,40 @@ public class frmMain : Form
 
 	private void CheckHandle_Tick(object sender, EventArgs e)
 	{
-		int foregroundWindow = modKeyboard.GetForegroundWindow();
-		if (lastHandle != foregroundWindow)
+		// PATCH: polling removed. Foreground layout changes are handled by the
+		// event-driven watcher installed in frmMain_Load; the Timer control is
+		// kept only so existing LAM registry code and the Designer stay untouched.
+	}
+
+	/// <summary>
+	/// OPT-IN startup check: does nothing unless AutoUpdate is enabled and the
+	/// configured interval has elapsed. Network errors are swallowed by Updater.
+	/// </summary>
+	private void CheckForUpdatesOnStartup()
+	{
+		try
 		{
-			try
+			if (!Updater.IsDue())
 			{
-				comLayouts.SelectedIndex = checked(mHandleInfo.FindInfo(modKeyboard.GetForegroundWindow()).ID + 1);
+				return;
 			}
-			catch (Exception ex)
+			ReleaseInfo info;
+			if (!Updater.TryFetch(out info) || info == null)
 			{
-				ProjectData.SetProjectError(ex);
-				Exception ex2 = ex;
-				comLayouts.SelectedIndex = 0;
-				ProjectData.ClearProjectError();
+				return;
 			}
-			lastHandle = foregroundWindow;
+			if (!Updater.IsNewer(info))
+			{
+				return;
+			}
+			if (MessageBox.Show(this, "A newer version of Bijoy Bayanno is available (" + info.Tag + "). Download it now?", "Update available", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+			{
+				Updater.OpenRelease(info);
+			}
+		}
+		catch (Exception)
+		{
+			// An update prompt must never prevent the app from starting.
 		}
 	}
 

@@ -35,3 +35,6 @@ Site: https://jabirking-ux.github.io/Open-Bayanno/
 
 ## Recent changes
 Dark/light/system theme with a settings button on the bar, Probhat layout, non-blocking conversion path, layout validation and crash-safe unhooking. Layouts now live in `src/Layouts` so the build no longer needs the original install.
+
+## Settings and updates
+General tab now has auto-update (opt-in, off by default), check interval, keyboard-hook enable, conversion logging and reset. "Check for Updates" queries the GitHub release API without downloading anything.
