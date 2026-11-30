@@ -115,6 +115,7 @@ public class frmOptions : Form
 	private ComboBox cboUpdateInterval;
 	private Button btnCheckUpdates;
 	private Button btnResetSettings;
+	private Button btnRemoveLicense;
 
 	internal virtual TableLayoutPanel TableLayoutPanel1
 	{
@@ -703,7 +704,7 @@ public class frmOptions : Form
 		this.TableLayoutPanel1.Controls.Add(this.Cancel_Button, 2, 0);
 		this.TableLayoutPanel1.Controls.Add(this.OK_Button, 1, 0);
 		System.Windows.Forms.TableLayoutPanel tableLayoutPanel = this.TableLayoutPanel1;
-		System.Drawing.Point location = new System.Drawing.Point(9, 523);
+		System.Drawing.Point location = new System.Drawing.Point(9, 562);
 		tableLayoutPanel.Location = location;
 		this.TableLayoutPanel1.Name = "TableLayoutPanel1";
 		this.TableLayoutPanel1.RowCount = 1;
@@ -754,7 +755,7 @@ public class frmOptions : Form
 		this.TabControl1.Name = "TabControl1";
 		this.TabControl1.SelectedIndex = 0;
 		System.Windows.Forms.TabControl tabControl2 = this.TabControl1;
-		size = new System.Drawing.Size(335, 505);
+		size = new System.Drawing.Size(335, 544);
 		tabControl2.Size = size;
 		this.TabControl1.TabIndex = 1;
 		this.TabPage1.Controls.Add(this.GroupBox2);
@@ -1035,7 +1036,7 @@ public class frmOptions : Form
 		System.Drawing.SizeF sizeF = new System.Drawing.SizeF(6f, 13f);
 		this.AutoScaleDimensions = sizeF;
 		this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-		size = new System.Drawing.Size(352, 561);
+		size = new System.Drawing.Size(352, 600);
 		this.ClientSize = size;
 		this.Controls.Add(this.TabControl1);
 		this.Controls.Add(this.TableLayoutPanel1);
@@ -1309,6 +1310,14 @@ public class frmOptions : Form
 		btnResetSettings.Text = "Reset settings";
 		btnResetSettings.UseVisualStyleBackColor = true;
 		btnResetSettings.Click += btnResetSettings_Click;
+		btnRemoveLicense = new Button();
+		btnRemoveLicense.Location = new System.Drawing.Point(10, 452);
+		btnRemoveLicense.Name = "btnRemoveLicense";
+		btnRemoveLicense.Size = new System.Drawing.Size(150, 23);
+		btnRemoveLicense.TabIndex = 12;
+		btnRemoveLicense.Text = "Remove License";
+		btnRemoveLicense.UseVisualStyleBackColor = true;
+		btnRemoveLicense.Click += btnRemoveLicense_Click;
 
 		TabPage1.Controls.Add(chkHookEnabled);
 		TabPage1.Controls.Add(chkAutoUpdate);
@@ -1317,6 +1326,7 @@ public class frmOptions : Form
 		TabPage1.Controls.Add(chkDebugLog);
 		TabPage1.Controls.Add(btnCheckUpdates);
 		TabPage1.Controls.Add(btnResetSettings);
+		TabPage1.Controls.Add(btnRemoveLicense);
 	}
 
 	private void chkAutoUpdate_CheckedChanged(object sender, EventArgs e)
@@ -1367,6 +1377,16 @@ public class frmOptions : Form
 	}
 
 	/// <summary>Resets only the new opt-in settings plus Theme; legacy options stay as-is.</summary>
+	private void btnRemoveLicense_Click(object sender, EventArgs e)
+	{
+		if (Interaction.MsgBox("Remove the saved license and show the activation form on next start?", MsgBoxStyle.YesNo | MsgBoxStyle.Question, "Remove License") != MsgBoxResult.Yes)
+		{
+			return;
+		}
+		License.Remove();
+		Interaction.MsgBox("License removed. The app will restart to the activation form.", MsgBoxStyle.Information, "Remove License");
+		Application.Restart();
+	}
 	private void btnResetSettings_Click(object sender, EventArgs e)
 	{
 		if (Interaction.MsgBox("Reset update, keyboard hook, logging and theme settings to their defaults?", MsgBoxStyle.YesNo | MsgBoxStyle.Question, "Reset settings") != MsgBoxResult.Yes)

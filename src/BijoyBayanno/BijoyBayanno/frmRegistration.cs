@@ -544,20 +544,9 @@ public class frmRegistration : Form
 
 	private void OK_Click(object sender, EventArgs e)
 	{
-		// PATCH: any activation code / any machine name activates the clone.
+		// Any code and any name activate; the choice then persists.
 		passColl = PasswordTextBox.Text + PasswordTextBox1.Text + PasswordTextBox2.Text + PasswordTextBox3.Text + PasswordTextBox4.Text;
-		myFunctions.Password = passColl;
-		try
-		{
-			MyProject.Computer.Registry.SetValue("HKEY_CURRENT_USER\\SOFTWARE\\BijoyBayanno\\Options", "Password", myFunctions.Password);
-			MyProject.Computer.Registry.SetValue("HKEY_CURRENT_USER\\SOFTWARE\\BijoyBayanno\\Options", "MachineName", IDTextBox.Text);
-		}
-		catch (Exception ex)
-		{
-			ProjectData.SetProjectError(ex);
-			Exception ex2 = ex;
-			ProjectData.ClearProjectError();
-		}
+		License.Activate(passColl, IDTextBox.Text);
 		MyProject.Forms.frmSplash.Show();
 		Hide();
 	}
@@ -577,8 +566,17 @@ public class frmRegistration : Form
 	private void frmRegistration_Load(object sender, EventArgs e)
 	{
 		Theme.Apply(this);
-		// PATCH: never auto-bypass; the user may enter any code and any name.
-		Opacity = 1.0;
+		if (License.IsActivated())
+		{
+			myFunctions.Password = License.Code();
+			MyProject.Forms.frmSplash.Show();
+			rHide = true;
+			Opacity = 0.0;
+		}
+		else
+		{
+			Opacity = 1.0;
+		}
 	}
 	private string Compress(string Str, int Lenght)
 	{

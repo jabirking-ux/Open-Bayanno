@@ -38,3 +38,6 @@ Dark/light/system theme with a settings button on the bar, Probhat layout, non-b
 
 ## Settings and updates
 General tab now has auto-update (opt-in, off by default), check interval, keyboard-hook enable, conversion logging and reset. "Check for Updates" queries the GitHub release API without downloading anything.
+
+## License
+Any code activates once and then persists. To see the activation form again, use **Remove License** in Settings.

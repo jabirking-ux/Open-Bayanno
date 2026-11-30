@@ -104,3 +104,8 @@ Output: `dist/BijoyBayanno/` and `dist/OpenBayannoRust/`.
 - Settings: AutoUpdate (default OFF), UpdateIntervalDays (1/3/7/14), HookEnabled (default True), DebugLog (default False), Reset settings, plus a Check for Updates button. Updater is opt-in, 3s timeout, swallows failures, never downloads automatically.
 - Fixed off-by-one in `ToggleLayout`/`DefaultLayout` that could index `Layout[3]` when the last layout was selected and kill startup; bounds are now clamped.
 - Verified after all changes: activation accepts any code, main bar 258x26, combo items English/Bijoy Classic/Unicode/Probhat, no error dialogs.
+## Persistent license + Remove License (latest)
+- `License.cs` centralises activation: any code/name activates and is stored in `HKCU\SOFTWARE\BijoyBayanno\Options` (`Password`, `MachineName`).
+- Once activated, `frmRegistration_Load` skips the form on later starts and goes straight to splash/main. Verified: stored `Password` present → main bar without entering a code.
+- Settings → General now has **Remove License**. It clears both values and restarts; verified `Password` became empty and the activation form returned on the next launch, then re-activating persisted again.
+- `frmMain` only writes the Password registry value while a license is active, so a removal cannot be undone by a stale close.
