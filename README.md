@@ -1,4 +1,6 @@
-# Open Bayanno
+# Releasing Bijoy Bayanno's Source Code
+
+Open Bayanno is an independent rebuild of Bijoy Bayanno, taken apart from the shipped EXE.
 
 A working copy of Bijoy Bayanno, taken apart from the shipped EXE and put back together in C#/WinForms. A small Rust DLL does the parsing and keystroke work.
 
