@@ -32,3 +32,6 @@ GitHub Actions builds the setup exe on every push to `main`; see `.github/workfl
 - Leave `bijoy_bridge.dll` beside `BijoyBayanno.exe`. The C# side still has its old parser as a fallback, but you lose the quick path without it.
 
 Site: https://jabirking-ux.github.io/Open-Bayanno/
+
+## Recent changes
+Dark/light/system theme with a settings button on the bar, Probhat layout, non-blocking conversion path, layout validation and crash-safe unhooking. Layouts now live in `src/Layouts` so the build no longer needs the original install.

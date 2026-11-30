@@ -51,6 +51,9 @@ internal sealed class modKeyboard
 
 	private static string lastDelayOut = "";
 
+	// Timestamp (Environment.TickCount) of the last juk replacement.
+	private static int lastJukTick;
+
 	private static bool flagLeft;
 
 	public const int KEYEVENTF_EXTENDEDKEY = 1;
@@ -154,20 +157,29 @@ internal sealed class modKeyboard
 	private static bool ReQue(string Text)
 	{
 		Que = RustBridge.ReQue(Que, Text);
-		bool result = default(bool);
-		return result;
+		return false;
+	}
+
+	// Guards against a stale/out-of-range curLayout after the layout list changes.
+	private static clsLayouts CurrentLayout()
+	{
+		if (Layout == null || curLayout < 0 || curLayout >= Layout.Length) return null;
+		clsLayouts l = Layout[curLayout];
+		if (l == null || l.Key == null || l.Key.Count == 0) return null;
+		return l;
 	}
 
 	public static bool IsHooked(ref KBDLLHOOKSTRUCT Hookstruct)
 	{
 		checked
 		{
-			bool result = default(bool);
+			bool result = false;
 			try
 			{
 				int rustId;
 				bool rustHit = RustBridge.ShortcutMatch(ShortcutBlob, Hookstruct.vkCode, MyProject.Computer.Keyboard.CtrlKeyDown, MyProject.Computer.Keyboard.AltKeyDown, MyProject.Computer.Keyboard.ShiftKeyDown, out rustId);
 				int num = LayoutNumber - 2;
+				if (Layout != null && num > Layout.Length - 1) num = Layout.Length - 1;
 				int num2 = 0;
 				while (true)
 				{
@@ -177,7 +189,7 @@ internal sealed class modKeyboard
 					{
 						break;
 					}
-						if ((rustHit && Layout[num2].ID == rustId))
+						if (rustHit && Layout != null && num2 < Layout.Length && Layout[num2] != null && Layout[num2].ID == rustId)
 					{
 						if (MyProject.Forms.frmMain.comLayouts.SelectedIndex == Layout[num2].ID + 1)
 						{
@@ -196,6 +208,10 @@ internal sealed class modKeyboard
 					}
 					num2++;
 				}
+				clsLayouts cur = CurrentLayout();
+				if (cur == null) return false;
+				if (string.IsNullOrEmpty(Que)) Que = new string('♠', 20);
+				if (Que.Length > 20) Que = Strings.Right(Que, 20);
 				if (!MyProject.Computer.Keyboard.CtrlKeyDown & !MyProject.Computer.Keyboard.AltKeyDown & (curLayout != -1))
 				{
 					if (Hookstruct.vkCode == 8)
@@ -206,16 +222,16 @@ internal sealed class modKeyboard
 					{
 						ReQue("\r\n");
 					}
-					if (!Layout[curLayout].Key.ContainsKey(32) & (Hookstruct.vkCode == 32))
+					if (!cur.Key.ContainsKey(32) & (Hookstruct.vkCode == 32))
 					{
 						ReQue(" ");
 					}
-					bool flag = default(bool);
+					bool flag = false;
 					if (MyProject.Computer.Keyboard.ShiftKeyDown)
 					{
-						if (Layout[curLayout].Key.ContainsKey(Hookstruct.vkCode))
+						if (cur.Key.ContainsKey(Hookstruct.vkCode))
 						{
-							string text = Conversions.ToString(Layout[curLayout].Key[Hookstruct.vkCode][3]);
+							string text = Conversions.ToString(cur.Key[Hookstruct.vkCode][3]);
 							if (Operators.CompareString(Strings.Left(text, 5), "DeInc", TextCompare: false) == 0)
 							{
 								if (!delayKey & (delayTimer == 4))
@@ -244,13 +260,13 @@ internal sealed class modKeyboard
 								}
 								delayKey = true;
 								delayTimer = 5;
-								delayOut = Conversions.ToString(Layout[curLayout].Key[Hookstruct.vkCode][1]);
+								delayOut = Conversions.ToString(cur.Key[Hookstruct.vkCode][1]);
 								ReQue(delayOut);
 								flag = true;
 							}
 							else
 							{
-								string text2 = Conversions.ToString(Layout[curLayout].Key[Hookstruct.vkCode][1]);
+								string text2 = Conversions.ToString(cur.Key[Hookstruct.vkCode][1]);
 								if (flagLeft)
 								{
 									try
@@ -261,7 +277,6 @@ internal sealed class modKeyboard
 									catch (Exception ex)
 									{
 										ProjectData.SetProjectError(ex);
-										Exception ex2 = ex;
 										ProjectData.ClearProjectError();
 									}
 								}
@@ -290,9 +305,9 @@ internal sealed class modKeyboard
 							}
 						}
 					}
-					else if (Layout[curLayout].Key.ContainsKey(Hookstruct.vkCode))
+					else if (cur.Key.ContainsKey(Hookstruct.vkCode))
 					{
-						string text3 = Conversions.ToString(Layout[curLayout].Key[Hookstruct.vkCode][2]);
+						string text3 = Conversions.ToString(cur.Key[Hookstruct.vkCode][2]);
 						if (Operators.CompareString(Strings.Left(text3, 5), "DeInc", TextCompare: false) == 0)
 						{
 							if (!delayKey & (delayTimer == 4))
@@ -320,7 +335,7 @@ internal sealed class modKeyboard
 							}
 							delayKey = true;
 							delayTimer = 5;
-							delayOut = Conversions.ToString(Layout[curLayout].Key[Hookstruct.vkCode][0]);
+							delayOut = Conversions.ToString(cur.Key[Hookstruct.vkCode][0]);
 							if (Operators.CompareString(text3, "MoveL", TextCompare: false) == 0)
 							{
 								Que = Strings.Left(Que, Que.Length - 1) + delayOut + Strings.Right(Que, 1);
@@ -334,7 +349,7 @@ internal sealed class modKeyboard
 						}
 						else
 						{
-							string text2 = Conversions.ToString(Layout[curLayout].Key[Hookstruct.vkCode][0]);
+							string text2 = Conversions.ToString(cur.Key[Hookstruct.vkCode][0]);
 							if (Operators.CompareString(text3, "MoveL", TextCompare: false) == 0)
 							{
 								Que = Strings.Left(Que, Que.Length - 1) + text2 + Strings.Right(Que, 1);
@@ -363,7 +378,7 @@ internal sealed class modKeyboard
 							ReQue("\u200c");
 						}
 					}
-					if (Layout[curLayout].Juk.Count > 0)
+					if (cur.Juk.Count > 0)
 					{
 						int num5 = 5;
 						int num9;
@@ -372,7 +387,7 @@ internal sealed class modKeyboard
 						{
 							string text2 = Strings.Right(Que, num5);
 							string jukValue;
-							if (RustBridge.JukGet(Layout[curLayout].JukBlob, text2, out jukValue))
+							if (RustBridge.JukGet(cur.JukBlob, text2, out jukValue))
 							{
 								if (delayTimer == 5)
 								{
@@ -387,7 +402,14 @@ internal sealed class modKeyboard
 								{
 									num5--;
 								}
-								Thread.Sleep(10);
+								// PATCH: non-blocking replacement for Thread.Sleep(10).
+								// SendInput queues backspaces and replacement text in order, so the
+								// old sleep only throttled our own injected keys; output is identical.
+								int jukTick = Environment.TickCount;
+								int jukGap = jukTick - lastJukTick;
+								if (jukGap < 0) jukGap = 0; // Environment.TickCount wrap guard
+								Debug.WriteLine("Juk replace gap=" + jukGap + "ms");
+								lastJukTick = jukTick;
 								int num6 = num5;
 								int num7 = 1;
 								while (true)
@@ -462,7 +484,6 @@ internal sealed class modKeyboard
 			catch (Exception ex3)
 			{
 				ProjectData.SetProjectError(ex3);
-				Exception ex4 = ex3;
 				ProjectData.ClearProjectError();
 			}
 			return result;
@@ -479,7 +500,6 @@ internal sealed class modKeyboard
 		Pass = true;
 		RustBridge.SendUnicode(KeyCode, false);
 		RustBridge.SendUnicode(KeyCode, true);
-		Pass = false;
 		Pass = false;
 	}
 
@@ -505,7 +525,7 @@ internal sealed class modKeyboard
 
 	public static void CheckHooked()
 	{
-		if (Conversions.ToBoolean(Hooked()))
+		if (Hooked())
 		{
 			Debug.WriteLine("Keyboard hooked");
 		}
@@ -515,16 +535,32 @@ internal sealed class modKeyboard
 		}
 	}
 
-	private static object Hooked()
+	private static bool Hooked()
 	{
 		return KeyboardHandle != 0;
 	}
 
 	public static void UnhookKeyboard()
 	{
-		if (Conversions.ToBoolean(Hooked()))
+		if (Hooked())
 		{
 			UnhookWindowsHookEx(KeyboardHandle);
+			KeyboardHandle = 0;
+		}
+	}
+
+	// Public safety hook: the coordinator should call this from
+	// AppDomain.CurrentDomain.UnhandledException (and from form close) so a
+	// crashing process never leaves a low-level keyboard hook installed.
+	public static void SafetyUnhook()
+	{
+		try
+		{
+			UnhookKeyboard();
+		}
+		catch (Exception ex)
+		{
+			Debug.WriteLine(ex);
 		}
 	}
 }

@@ -2,6 +2,7 @@ $ErrorActionPreference = 'Stop'
 $root = 'C:\Users\User\Documents\Open Bayanno'
 $proj = "$root\src\BijoyBayanno\BijoyBayanno.csproj"
 $src  = 'C:\Program Files (x86)\Ananda Computers\Bijoy_Bayanno'
+$layouts = "$root\src\Layouts"
 $out  = "$root\src\BijoyBayanno\bin\Release\net48"
 $dist = "$root\dist\BijoyBayanno"
 
@@ -10,7 +11,7 @@ if ($LASTEXITCODE -ne 0) { throw 'build failed' }
 
 Remove-Item -Recurse -Force -LiteralPath "$out\Layouts" -ErrorAction SilentlyContinue
 Remove-Item -Recurse -Force -LiteralPath "$out\Icons" -ErrorAction SilentlyContinue
-Copy-Item -Recurse -Force -LiteralPath "$src\Layouts" -Destination "$out\Layouts"
+Copy-Item -Recurse -Force -LiteralPath $layouts -Destination "$out\Layouts"
 Copy-Item -Recurse -Force -LiteralPath "$src\Icons"   -Destination "$out\Icons"
 
 Remove-Item -Recurse -Force -LiteralPath $dist -ErrorAction SilentlyContinue
@@ -25,8 +26,9 @@ $checks = @(
   @('config', "$src\BijoyBayanno.exe.config", "$dist\BijoyBayanno.exe.config"),
   @('Icons\Classic.ico', "$src\Icons\Classic.ico", "$dist\Icons\Classic.ico"),
   @('Icons\Unicode.ico', "$src\Icons\Unicode.ico", "$dist\Icons\Unicode.ico"),
-  @('Layouts\01 Bijoy  Classic.xml', "$src\Layouts\01 Bijoy  Classic.xml", "$dist\Layouts\01 Bijoy  Classic.xml"),
-  @('Layouts\03 Unicode.xml', "$src\Layouts\03 Unicode.xml", "$dist\Layouts\03 Unicode.xml")
+  @('Layouts\01 Bijoy  Classic.xml', "$layouts\01 Bijoy  Classic.xml", "$dist\Layouts\01 Bijoy  Classic.xml"),
+  @('Layouts\03 Unicode.xml', "$layouts\03 Unicode.xml", "$dist\Layouts\03 Unicode.xml"),
+  @('Layouts\04 Probhat.xml', "$layouts\04 Probhat.xml", "$dist\Layouts\04 Probhat.xml")
 )
 foreach ($c in $checks) {
   $a = Hash $c[1]; $b = Hash $c[2]

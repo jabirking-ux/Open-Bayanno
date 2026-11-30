@@ -54,6 +54,9 @@ public class frmMain : Form
 	[AccessedThroughProperty("btnLEditor")]
 	private PictureBox _btnLEditor;
 
+	[AccessedThroughProperty("btnSettings")]
+	private PictureBox _btnSettings;
+
 	[AccessedThroughProperty("ToolTip")]
 	private ToolTip _ToolTip;
 
@@ -66,6 +69,10 @@ public class frmMain : Form
 	private bool FadeStatus;
 
 	private int lastHandle;
+
+	private Icon customTrayIcon;
+
+	private Image customLayoutImage;
 
 	internal virtual NotifyIcon NotifyIcon
 	{
@@ -373,6 +380,36 @@ public class frmMain : Form
 		}
 	}
 
+	internal virtual PictureBox btnSettings
+	{
+		[DebuggerNonUserCode]
+		get
+		{
+			return _btnSettings;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[DebuggerNonUserCode]
+		set
+		{
+			EventHandler value2 = btnSettings_Click;
+			EventHandler value3 = btnSettings_MouseLeave;
+			EventHandler value4 = btnSettings_MouseHover;
+			if (_btnSettings != null)
+			{
+				_btnSettings.Click -= value2;
+				_btnSettings.MouseLeave -= value3;
+				_btnSettings.MouseHover -= value4;
+			}
+			_btnSettings = value;
+			if (_btnSettings != null)
+			{
+				_btnSettings.Click += value2;
+				_btnSettings.MouseLeave += value3;
+				_btnSettings.MouseHover += value4;
+			}
+		}
+	}
+
 	internal virtual ToolTip ToolTip
 	{
 		[DebuggerNonUserCode]
@@ -493,6 +530,24 @@ public class frmMain : Form
 		{
 			components.Dispose();
 		}
+		if (disposing)
+		{
+			if (btnSettings != null && btnSettings.Image != null)
+			{
+				btnSettings.Image.Dispose();
+				btnSettings.Image = null;
+			}
+			if (customTrayIcon != null)
+			{
+				customTrayIcon.Dispose();
+				customTrayIcon = null;
+			}
+			if (customLayoutImage != null)
+			{
+				customLayoutImage.Dispose();
+				customLayoutImage = null;
+			}
+		}
 		base.Dispose(disposing);
 	}
 
@@ -513,6 +568,7 @@ public class frmMain : Form
 		this.comLayouts = new System.Windows.Forms.ComboBox();
 		this.btnOptions = new System.Windows.Forms.PictureBox();
 		this.btnLEditor = new System.Windows.Forms.PictureBox();
+		this.btnSettings = new System.Windows.Forms.PictureBox();
 		this.ToolTip = new System.Windows.Forms.ToolTip(this.components);
 		this.btnDrag = new System.Windows.Forms.PictureBox();
 		this.CheckHandle = new System.Windows.Forms.Timer(this.components);
@@ -522,6 +578,7 @@ public class frmMain : Form
 		((System.ComponentModel.ISupportInitialize)this.picIco).BeginInit();
 		((System.ComponentModel.ISupportInitialize)this.btnOptions).BeginInit();
 		((System.ComponentModel.ISupportInitialize)this.btnLEditor).BeginInit();
+		((System.ComponentModel.ISupportInitialize)this.btnSettings).BeginInit();
 		((System.ComponentModel.ISupportInitialize)this.btnDrag).BeginInit();
 		this.SuspendLayout();
 		this.NotifyIcon.BalloonTipIcon = System.Windows.Forms.ToolTipIcon.Info;
@@ -599,7 +656,7 @@ public class frmMain : Form
 		comboBox.Location = location;
 		this.comLayouts.Name = "comLayouts";
 		System.Windows.Forms.ComboBox comboBox2 = this.comLayouts;
-		size = new System.Drawing.Size(97, 23);
+		size = new System.Drawing.Size(76, 23);
 		comboBox2.Size = size;
 		this.comLayouts.TabIndex = 0;
 		this.comLayouts.TabStop = false;
@@ -631,6 +688,20 @@ public class frmMain : Form
 		this.btnLEditor.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
 		this.btnLEditor.TabIndex = 8;
 		this.btnLEditor.TabStop = false;
+		this.btnSettings.Anchor = System.Windows.Forms.AnchorStyles.None;
+		this.btnSettings.BackColor = System.Drawing.Color.Transparent;
+		this.btnSettings.Image = BijoyBayanno.Theme.CreateGearIcon(18);
+		this.btnSettings.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+		System.Windows.Forms.PictureBox pictureBoxSettings = this.btnSettings;
+		location = new System.Drawing.Point(190, 3);
+		pictureBoxSettings.Location = location;
+		this.btnSettings.Name = "btnSettings";
+		System.Windows.Forms.PictureBox pictureBoxSettings2 = this.btnSettings;
+		size = new System.Drawing.Size(18, 18);
+		pictureBoxSettings2.Size = size;
+		this.btnSettings.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+		this.btnSettings.TabIndex = 10;
+		this.btnSettings.TabStop = false;
 		this.ToolTip.AutoPopDelay = 5000;
 		this.ToolTip.InitialDelay = 100;
 		this.ToolTip.ReshowDelay = 100;
@@ -655,6 +726,7 @@ public class frmMain : Form
 		this.ClientSize = size;
 		this.ControlBox = false;
 		this.Controls.Add(this.btnLEditor);
+		this.Controls.Add(this.btnSettings);
 		this.Controls.Add(this.btnOptions);
 		this.Controls.Add(this.btnMinimize);
 		this.Controls.Add(this.picIco);
@@ -673,6 +745,7 @@ public class frmMain : Form
 		((System.ComponentModel.ISupportInitialize)this.picIco).EndInit();
 		((System.ComponentModel.ISupportInitialize)this.btnOptions).EndInit();
 		((System.ComponentModel.ISupportInitialize)this.btnLEditor).EndInit();
+		((System.ComponentModel.ISupportInitialize)this.btnSettings).EndInit();
 		((System.ComponentModel.ISupportInitialize)this.btnDrag).EndInit();
 		this.ResumeLayout(false);
 	}
@@ -689,25 +762,30 @@ public class frmMain : Form
 
 	private void NotifyIcon_MouseClick(object sender, MouseEventArgs e)
 	{
+		if (e != null && e.Button == MouseButtons.Left)
+		{
+			ToggleLayout();
+		}
+	}
+
+	/// <summary>Shared by the tray icon and the picture box on the top bar.</summary>
+	private void ToggleLayout()
+	{
 		try
 		{
-			if (e.Button == MouseButtons.Left)
+			if (comLayouts.SelectedIndex == 0)
 			{
-				if (comLayouts.SelectedIndex == 0)
-				{
-					comLayouts.SelectedIndex = modKeyboard.defLayout;
-					mHandleInfo.AddInfo(modKeyboard.GetForegroundWindow(), modKeyboard.Layout[modKeyboard.defLayout]);
-				}
-				else
-				{
-					comLayouts.SelectedIndex = 0;
-				}
+				comLayouts.SelectedIndex = modKeyboard.defLayout;
+				mHandleInfo.AddInfo(modKeyboard.GetForegroundWindow(), modKeyboard.Layout[modKeyboard.defLayout]);
+			}
+			else
+			{
+				comLayouts.SelectedIndex = 0;
 			}
 		}
 		catch (Exception ex)
 		{
 			ProjectData.SetProjectError(ex);
-			Exception ex2 = ex;
 			ProjectData.ClearProjectError();
 		}
 	}
@@ -735,8 +813,10 @@ public class frmMain : Form
 
 	private void frmMain_Load(object sender, EventArgs e)
 	{
+		Theme.Apply(this);
 		ToolTip.SetToolTip(btnLEditor, "Keyboard Layout Editor...");
 		ToolTip.SetToolTip(btnOptions, "Options...");
+		ToolTip.SetToolTip(btnSettings, "Settings / Options...");
 		ToolTip.SetToolTip(btnMinimize, "Goto SysTray");
 		ToolTip.SetToolTip(btnClose, "Exit BijoyBayanno");
 		try
@@ -783,151 +863,34 @@ public class frmMain : Form
 
 	private void FadeTimer_Tick(object sender, EventArgs e)
 	{
-		int try0001_dispatch = -1;
-		int num3 = default(int);
-		int num2 = default(int);
-		int num = default(int);
-		while (true)
+		try
 		{
-			try
+			if (FadeStatus)
 			{
-				/*Note: ILSpy has introduced the following switch to emulate a goto from catch-block to try-block*/;
-				switch (try0001_dispatch)
+				if (Opacity > 0.0)
 				{
-				default:
-					ProjectData.ClearProjectError();
-					num3 = -2;
-					goto IL_0009;
-				case 324:
-					{
-						num2 = num;
-						switch ((num3 <= -2) ? 1 : num3)
-						{
-						case 1:
-							break;
-						default:
-							goto end_IL_0001;
-						}
-						int num4 = num2 + 1;
-						num2 = 0;
-						switch (num4)
-						{
-						case 1:
-							break;
-						case 2:
-							goto IL_0009;
-						case 3:
-							goto IL_0015;
-						case 4:
-							goto IL_002e;
-						case 6:
-							goto IL_0049;
-						case 7:
-							goto IL_004c;
-						case 8:
-							goto IL_005b;
-						case 9:
-							goto IL_0065;
-						case 12:
-							goto IL_0078;
-						case 13:
-							goto IL_007c;
-						case 14:
-							goto IL_0096;
-						case 16:
-							goto IL_00b2;
-						case 17:
-							goto IL_00b6;
-						case 18:
-							goto end_IL_0001_2;
-						default:
-							goto end_IL_0001;
-						case 5:
-						case 10:
-						case 11:
-						case 15:
-						case 19:
-						case 20:
-						case 21:
-							goto end_IL_0001_3;
-						}
-						goto default;
-					}
-					IL_0096:
-					num = 14;
-					Opacity += 0.01;
-					goto end_IL_0001_3;
-					IL_00b2:
-					num = 16;
-					goto IL_00b6;
-					IL_007c:
-					num = 13;
-					if (Opacity < 1.0)
-					{
-						goto IL_0096;
-					}
-					goto IL_00b2;
-					IL_00b6:
-					num = 17;
-					FadeTimer.Enabled = false;
-					break;
-					IL_0009:
-					num = 2;
-					if (FadeStatus)
-					{
-						goto IL_0015;
-					}
-					goto IL_0078;
-					IL_0015:
-					num = 3;
-					if (Opacity > 0.0)
-					{
-						goto IL_002e;
-					}
-					goto IL_0049;
-					IL_002e:
-					num = 4;
 					Opacity -= 0.01;
-					goto end_IL_0001_3;
-					IL_0049:
-					num = 6;
-					goto IL_004c;
-					IL_004c:
-					num = 7;
-					FadeTimer.Enabled = false;
-					goto IL_005b;
-					IL_005b:
-					num = 8;
-					Visible = false;
-					goto IL_0065;
-					IL_0065:
-					num = 9;
-					NotifyIcon.Visible = true;
-					goto end_IL_0001_3;
-					IL_0078:
-					num = 12;
-					goto IL_007c;
-					end_IL_0001_2:
-					break;
 				}
-				num = 18;
-				NotifyIcon.Visible = false;
-				break;
-				end_IL_0001:;
+				else
+				{
+					FadeTimer.Enabled = false;
+					Visible = false;
+					NotifyIcon.Visible = true;
+				}
 			}
-			catch (Exception obj) when (num3 != 0 && num2 == 0)
+			else if (Opacity < 1.0)
 			{
-				ProjectData.SetProjectError((Exception)obj);
-				try0001_dispatch = 324;
-				continue;
+				Opacity += 0.01;
 			}
-			throw ProjectData.CreateProjectError(-2146828237);
-			continue;
-			end_IL_0001_3:
-			break;
+			else
+			{
+				FadeTimer.Enabled = false;
+				NotifyIcon.Visible = false;
+			}
 		}
-		if (num2 != 0)
+		catch (Exception ex)
 		{
+			ProjectData.SetProjectError(ex);
 			ProjectData.ClearProjectError();
 		}
 	}
@@ -987,6 +950,22 @@ public class frmMain : Form
 	}
 
 	[MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
+	private void SetFallbackIcon()
+	{
+		if (customTrayIcon != null)
+		{
+			customTrayIcon.Dispose();
+			customTrayIcon = null;
+		}
+		NotifyIcon.Icon = Resources.BanN;
+		if (customLayoutImage != null)
+		{
+			customLayoutImage.Dispose();
+			customLayoutImage = null;
+		}
+		picIco.Image = Resources.Main;
+	}
+
 	private void comLayouts_SelectedIndexChanged(object sender, EventArgs e)
 	{
 		checked
@@ -994,29 +973,39 @@ public class frmMain : Form
 			modKeyboard.curLayout = comLayouts.SelectedIndex - 1;
 			if (modKeyboard.curLayout != -1)
 			{
-				string text = myFunctions.VerifyPath(MyProject.Application.Info.DirectoryPath);
-				text += "Icons\\";
+				string iconPath = myFunctions.VerifyPath(MyProject.Application.Info.DirectoryPath) + "Icons\\" + modKeyboard.Layout[modKeyboard.curLayout].IconName + ".ico";
 				try
 				{
-					Icon icon = new Icon(text + modKeyboard.Layout[modKeyboard.curLayout].IconName + ".ico", 16, 16);
-					NotifyIcon.Icon = icon;
-					icon = new Icon(text + modKeyboard.Layout[modKeyboard.curLayout].IconName + ".ico", 24, 24);
-					picIco.Image = icon.ToBitmap();
+					Icon nextTrayIcon = new Icon(iconPath, 16, 16);
+					Icon previousTrayIcon = customTrayIcon;
+					NotifyIcon.Icon = nextTrayIcon;
+					customTrayIcon = nextTrayIcon;
+					if (previousTrayIcon != null)
+					{
+						previousTrayIcon.Dispose();
+					}
+					using (Icon largeIcon = new Icon(iconPath, 24, 24))
+					{
+						Image previousImage = customLayoutImage;
+						customLayoutImage = largeIcon.ToBitmap();
+						picIco.Image = customLayoutImage;
+						if (previousImage != null)
+						{
+							previousImage.Dispose();
+						}
+					}
 				}
 				catch (Exception ex)
 				{
 					ProjectData.SetProjectError(ex);
-					Exception ex2 = ex;
-					NotifyIcon.Icon = Resources.BanN;
-					picIco.Image = Resources.Main;
+					SetFallbackIcon();
 					mHandleInfo.AddInfo(modKeyboard.GetForegroundWindow(), modKeyboard.Layout[modKeyboard.defLayout]);
 					ProjectData.ClearProjectError();
 				}
 			}
 			else
 			{
-				NotifyIcon.Icon = Resources.BanN;
-				picIco.Image = Resources.Main;
+				SetFallbackIcon();
 			}
 			if (comLayouts.SelectedIndex != 0)
 			{
@@ -1024,16 +1013,9 @@ public class frmMain : Form
 			}
 			foreach (ToolStripItem item in NotifyMenu.Items)
 			{
-				if ((Operators.ConditionalCompareObjectNotEqual(item.Tag, null, TextCompare: false) && item is ToolStripMenuItem) ? true : false)
+				if (item.Tag != null && item is ToolStripMenuItem menuItem)
 				{
-					if (Operators.ConditionalCompareObjectEqual(item.Tag, comLayouts.SelectedIndex + 1, TextCompare: false))
-					{
-						((ToolStripMenuItem)item).Checked = true;
-					}
-					else
-					{
-						((ToolStripMenuItem)item).Checked = false;
-					}
+					menuItem.Checked = Operators.ConditionalCompareObjectEqual(item.Tag, comLayouts.SelectedIndex + 1, TextCompare: false);
 				}
 			}
 		}
@@ -1054,329 +1036,44 @@ public class frmMain : Form
 
 	private void OptionToolStripMenuItem_Click(object sender, EventArgs e)
 	{
-		int try0001_dispatch = -1;
-		int num3 = default(int);
-		int num2 = default(int);
-		int num = default(int);
-		while (true)
-		{
-			try
-			{
-				/*Note: ILSpy has introduced the following switch to emulate a goto from catch-block to try-block*/;
-				switch (try0001_dispatch)
-				{
-				default:
-					ProjectData.ClearProjectError();
-					num3 = -2;
-					break;
-				case 60:
-					{
-						num2 = num;
-						switch ((num3 <= -2) ? 1 : num3)
-						{
-						case 1:
-							break;
-						default:
-							goto end_IL_0001;
-						}
-						int num4 = num2 + 1;
-						num2 = 0;
-						switch (num4)
-						{
-						case 1:
-							break;
-						case 2:
-							goto end_IL_0001_2;
-						default:
-							goto end_IL_0001;
-						case 3:
-							goto end_IL_0001_3;
-						}
-						goto default;
-					}
-					end_IL_0001_2:
-					break;
-				}
-				num = 2;
-				MyProject.Forms.frmOptions.ShowDialog();
-				break;
-				end_IL_0001:;
-			}
-			catch (Exception obj) when (num3 != 0 && num2 == 0)
-			{
-				ProjectData.SetProjectError((Exception)obj);
-				try0001_dispatch = 60;
-				continue;
-			}
-			throw ProjectData.CreateProjectError(-2146828237);
-			continue;
-			end_IL_0001_3:
-			break;
-		}
-		if (num2 != 0)
-		{
-			ProjectData.ClearProjectError();
-		}
+		MyProject.Forms.frmOptions.ShowDialog();
 	}
 
 	private void btnOptions_Click(object sender, EventArgs e)
 	{
-		int try0001_dispatch = -1;
-		int num2 = default(int);
-		int num = default(int);
-		int num3 = default(int);
-		while (true)
-		{
-			try
-			{
-				/*Note: ILSpy has introduced the following switch to emulate a goto from catch-block to try-block*/;
-				switch (try0001_dispatch)
-				{
-				case 38:
-					num2 = num;
-					switch ((num3 <= -2) ? 1 : num3)
-					{
-					case 1:
-					{
-						int num4 = num2 + 1;
-						num2 = 0;
-						switch (num4)
-						{
-						case 1:
-							break;
-						default:
-							goto end_IL_0001;
-						case 2:
-							goto end_IL_0001_2;
-						}
-						break;
-					}
-					default:
-						goto end_IL_0001;
-					}
-					break;
-				}
-				ProjectData.ClearProjectError();
-				num3 = -2;
-				break;
-				end_IL_0001:;
-			}
-			catch (Exception obj) when (num3 != 0 && num2 == 0)
-			{
-				ProjectData.SetProjectError((Exception)obj);
-				try0001_dispatch = 38;
-				continue;
-			}
-			throw ProjectData.CreateProjectError(-2146828237);
-			continue;
-			end_IL_0001_2:
-			break;
-		}
-		if (num2 != 0)
-		{
-			ProjectData.ClearProjectError();
-		}
+		MyProject.Forms.frmOptions.Show();
 	}
 
 	private void picIco_Click(object sender, EventArgs e)
 	{
-		int try0001_dispatch = -1;
-		int num3 = default(int);
-		int num2 = default(int);
-		int num = default(int);
-		while (true)
-		{
-			try
-			{
-				/*Note: ILSpy has introduced the following switch to emulate a goto from catch-block to try-block*/;
-				switch (try0001_dispatch)
-				{
-				default:
-					ProjectData.ClearProjectError();
-					num3 = -2;
-					break;
-				case 63:
-					{
-						num2 = num;
-						switch ((num3 <= -2) ? 1 : num3)
-						{
-						case 1:
-							break;
-						default:
-							goto end_IL_0001;
-						}
-						int num4 = num2 + 1;
-						num2 = 0;
-						switch (num4)
-						{
-						case 1:
-							break;
-						case 2:
-							goto end_IL_0001_2;
-						default:
-							goto end_IL_0001;
-						case 3:
-							goto end_IL_0001_3;
-						}
-						goto default;
-					}
-					end_IL_0001_2:
-					break;
-				}
-				num = 2;
-				NotifyIcon_MouseClick(RuntimeHelpers.GetObjectValue(sender), (MouseEventArgs)e);
-				break;
-				end_IL_0001:;
-			}
-			catch (Exception obj) when (num3 != 0 && num2 == 0)
-			{
-				ProjectData.SetProjectError((Exception)obj);
-				try0001_dispatch = 63;
-				continue;
-			}
-			throw ProjectData.CreateProjectError(-2146828237);
-			continue;
-			end_IL_0001_3:
-			break;
-		}
-		if (num2 != 0)
-		{
-			ProjectData.ClearProjectError();
-		}
+		ToggleLayout();
 	}
 
 	private void LayoutEditorToolStripMenuItem_Click(object sender, EventArgs e)
 	{
-		int try0001_dispatch = -1;
-		int num3 = default(int);
-		int num2 = default(int);
-		int num = default(int);
-		while (true)
-		{
-			try
-			{
-				/*Note: ILSpy has introduced the following switch to emulate a goto from catch-block to try-block*/;
-				switch (try0001_dispatch)
-				{
-				default:
-					ProjectData.ClearProjectError();
-					num3 = -2;
-					break;
-				case 60:
-					{
-						num2 = num;
-						switch ((num3 <= -2) ? 1 : num3)
-						{
-						case 1:
-							break;
-						default:
-							goto end_IL_0001;
-						}
-						int num4 = num2 + 1;
-						num2 = 0;
-						switch (num4)
-						{
-						case 1:
-							break;
-						case 2:
-							goto end_IL_0001_2;
-						default:
-							goto end_IL_0001;
-						case 3:
-							goto end_IL_0001_3;
-						}
-						goto default;
-					}
-					end_IL_0001_2:
-					break;
-				}
-				num = 2;
-				MyProject.Forms.frmLayoutCreator.Show();
-				break;
-				end_IL_0001:;
-			}
-			catch (Exception obj) when (num3 != 0 && num2 == 0)
-			{
-				ProjectData.SetProjectError((Exception)obj);
-				try0001_dispatch = 60;
-				continue;
-			}
-			throw ProjectData.CreateProjectError(-2146828237);
-			continue;
-			end_IL_0001_3:
-			break;
-		}
-		if (num2 != 0)
-		{
-			ProjectData.ClearProjectError();
-		}
+		MyProject.Forms.frmLayoutCreator.Show();
 	}
 
 	private void btnLEditor_Click(object sender, EventArgs e)
 	{
-		int try0001_dispatch = -1;
-		int num3 = default(int);
-		int num2 = default(int);
-		int num = default(int);
-		while (true)
-		{
-			try
-			{
-				/*Note: ILSpy has introduced the following switch to emulate a goto from catch-block to try-block*/;
-				switch (try0001_dispatch)
-				{
-				default:
-					ProjectData.ClearProjectError();
-					num3 = -2;
-					break;
-				case 60:
-					{
-						num2 = num;
-						switch ((num3 <= -2) ? 1 : num3)
-						{
-						case 1:
-							break;
-						default:
-							goto end_IL_0001;
-						}
-						int num4 = num2 + 1;
-						num2 = 0;
-						switch (num4)
-						{
-						case 1:
-							break;
-						case 2:
-							goto end_IL_0001_2;
-						default:
-							goto end_IL_0001;
-						case 3:
-							goto end_IL_0001_3;
-						}
-						goto default;
-					}
-					end_IL_0001_2:
-					break;
-				}
-				num = 2;
-				MyProject.Forms.frmLayoutCreator.Show();
-				break;
-				end_IL_0001:;
-			}
-			catch (Exception obj) when (num3 != 0 && num2 == 0)
-			{
-				ProjectData.SetProjectError((Exception)obj);
-				try0001_dispatch = 60;
-				continue;
-			}
-			throw ProjectData.CreateProjectError(-2146828237);
-			continue;
-			end_IL_0001_3:
-			break;
-		}
-		if (num2 != 0)
-		{
-			ProjectData.ClearProjectError();
-		}
+		MyProject.Forms.frmLayoutCreator.Show();
+	}
+
+	private void btnSettings_Click(object sender, EventArgs e)
+	{
+		MyProject.Forms.frmOptions.Show();
+	}
+
+	private void btnSettings_MouseHover(object sender, EventArgs e)
+	{
+		btnSettings.Width = 20;
+		btnSettings.Height = 20;
+	}
+
+	private void btnSettings_MouseLeave(object sender, EventArgs e)
+	{
+		btnSettings.Width = 18;
+		btnSettings.Height = 18;
 	}
 
 	private void btnLEditor_MouseHover(object sender, EventArgs e)

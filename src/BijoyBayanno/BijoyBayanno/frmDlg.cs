@@ -530,6 +530,7 @@ public class frmDlg : Form
 
 	private void frmDlg_Load(object sender, EventArgs e)
 	{
+		Theme.Apply(this);
 		if (TextBox2.TextLength > 0)
 		{
 			btnExpand.Text = "<";

@@ -219,38 +219,42 @@ public class myButton : UserControl
 	{
 		if (kState)
 		{
-			frmDlg frmDlg2 = new frmDlg();
-			frmDlg2.Text = "Enter Value";
-			frmDlg2.TextBox1.Text = ShiftKey;
-			frmDlg2.TextBox2.Text = ShiftKeyOption;
-			frmDlg2.TextBox1.Font = MyProject.Forms.frmLayoutCreator.dlgFont.Font;
-			frmDlg2.ShowDialog();
-			if (Operators.CompareString(frmDlg2.oStr, "", TextCompare: false) != 0)
+			using (frmDlg dialog = new frmDlg())
 			{
-				ShiftKey = frmDlg2.oStr;
-				mButton.Font = MyProject.Forms.frmLayoutCreator.dlgFont.Font;
-			}
-			if (Operators.CompareString(frmDlg2.Options, "", TextCompare: false) != 0)
-			{
-				ShiftKeyOption = frmDlg2.Options;
+				dialog.Text = "Enter Value";
+				dialog.TextBox1.Text = ShiftKey;
+				dialog.TextBox2.Text = ShiftKeyOption;
+				dialog.TextBox1.Font = MyProject.Forms.frmLayoutCreator.dlgFont.Font;
+				dialog.ShowDialog();
+				if (Operators.CompareString(dialog.oStr, "", TextCompare: false) != 0)
+				{
+					ShiftKey = dialog.oStr;
+					mButton.Font = MyProject.Forms.frmLayoutCreator.dlgFont.Font;
+				}
+				if (Operators.CompareString(dialog.Options, "", TextCompare: false) != 0)
+				{
+					ShiftKeyOption = dialog.Options;
+				}
 			}
 		}
 		else
 		{
-			frmDlg frmDlg3 = new frmDlg();
-			frmDlg3.Text = "Enter Value";
-			frmDlg3.TextBox1.Text = NormalKey;
-			frmDlg3.TextBox2.Text = NormalKeyOption;
-			frmDlg3.TextBox1.Font = MyProject.Forms.frmLayoutCreator.dlgFont.Font;
-			frmDlg3.ShowDialog();
-			if (Operators.CompareString(frmDlg3.oStr, "", TextCompare: false) != 0)
+			using (frmDlg dialog = new frmDlg())
 			{
-				NormalKey = frmDlg3.oStr;
-				mButton.Font = MyProject.Forms.frmLayoutCreator.dlgFont.Font;
-			}
-			if (Operators.CompareString(frmDlg3.Options, "", TextCompare: false) != 0)
-			{
-				NormalKeyOption = frmDlg3.Options;
+				dialog.Text = "Enter Value";
+				dialog.TextBox1.Text = NormalKey;
+				dialog.TextBox2.Text = NormalKeyOption;
+				dialog.TextBox1.Font = MyProject.Forms.frmLayoutCreator.dlgFont.Font;
+				dialog.ShowDialog();
+				if (Operators.CompareString(dialog.oStr, "", TextCompare: false) != 0)
+				{
+					NormalKey = dialog.oStr;
+					mButton.Font = MyProject.Forms.frmLayoutCreator.dlgFont.Font;
+				}
+				if (Operators.CompareString(dialog.Options, "", TextCompare: false) != 0)
+				{
+					NormalKeyOption = dialog.Options;
+				}
 			}
 		}
 	}

@@ -576,6 +576,7 @@ public class frmRegistration : Form
 
 	private void frmRegistration_Load(object sender, EventArgs e)
 	{
+		Theme.Apply(this);
 		// PATCH: never auto-bypass; the user may enter any code and any name.
 		Opacity = 1.0;
 	}

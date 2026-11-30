@@ -4665,6 +4665,7 @@ public class frmLayoutCreator : Form
 
 	private void frmLayoutCreator_Load(object sender, EventArgs e)
 	{
+		Theme.Apply(this);
 		myFunctions.SetControlStyle(txtCounter, myFunctions.Style.ES_NUMBER);
 		myFunctions.SetControlStyle(comKey, myFunctions.Style.ES_UPPERCASE);
 		checked
@@ -5168,20 +5169,32 @@ public class frmLayoutCreator : Form
 	[MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
 	private void txtIco_TextChanged(object sender, EventArgs e)
 	{
-		string text = myFunctions.VerifyPath(MyProject.Application.Info.DirectoryPath);
-		text += "Icons\\";
+		string iconPath = myFunctions.VerifyPath(MyProject.Application.Info.DirectoryPath) + "Icons\\" + Strings.Replace(txtIco.Text, ".ico", "") + ".ico";
 		try
 		{
 			lblNotFound.Visible = false;
-			Icon icon = new Icon(text + Strings.Replace(txtIco.Text, ".ico", "") + ".ico", 16, 16);
-			picIco16.Image = icon.ToBitmap();
-			icon = new Icon(text + Strings.Replace(txtIco.Text, ".ico", "") + ".ico", 24, 24);
-			picIco24.Image = icon.ToBitmap();
+			using (Icon icon16 = new Icon(iconPath, 16, 16))
+			{
+				Image old16 = picIco16.Image;
+				picIco16.Image = icon16.ToBitmap();
+				if (old16 != null)
+				{
+					old16.Dispose();
+				}
+			}
+			using (Icon icon24 = new Icon(iconPath, 24, 24))
+			{
+				Image old24 = picIco24.Image;
+				picIco24.Image = icon24.ToBitmap();
+				if (old24 != null)
+				{
+					old24.Dispose();
+				}
+			}
 		}
 		catch (Exception ex)
 		{
 			ProjectData.SetProjectError(ex);
-			Exception ex2 = ex;
 			picIco16.Image = null;
 			picIco24.Image = null;
 			lblNotFound.Visible = true;

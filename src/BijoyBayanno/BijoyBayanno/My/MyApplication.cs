@@ -67,6 +67,7 @@ internal class MyApplication : WindowsFormsApplicationBase
 		finally
 		{
 		}
+		AppDomain.CurrentDomain.UnhandledException += delegate { BijoyBayanno.modKeyboard.SafetyUnhook(); };
 		MyProject.Application.Run(Args);
 	}
 

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Xml;
 using System.Text;
 using BijoyBayanno.My;
+using Microsoft.VisualBasic;
 using Microsoft.VisualBasic.CompilerServices;
 
 namespace BijoyBayanno;
@@ -38,6 +39,11 @@ public class clsLayouts
 	// Serialized Juk dictionary passed to the Rust lookup function.
 	public string JukBlob;
 
+	// Set by LoadWithRust: false when the last file failed validation.
+	public bool Valid;
+
+	public string LastError = "";
+
 	public clsLayouts()
 	{
 		Key = new Dictionary<int, ArrayList>();
@@ -46,24 +52,29 @@ public class clsLayouts
 
 	private bool LoadWithRust(string layoutPath)
 	{
+		LastError = "";
 		string blob = RustBridge.ParseLayout(layoutPath);
 		if (string.IsNullOrEmpty(blob)) return false;
-		Key.Clear();
-		Juk.Clear();
+		string newName = null;
+		string newIcon = null;
+		LayoutShortcut newShortcut = default(LayoutShortcut);
+		bool gotShortcut = false;
+		Dictionary<int, ArrayList> newKey = new Dictionary<int, ArrayList>();
+		Dictionary<string, string> newJuk = new Dictionary<string, string>();
 		StringBuilder juks = new StringBuilder();
-		string[] lines = blob.Split('\n');
-		foreach (string line in lines)
+		foreach (string line in blob.Split('\n'))
 		{
 			string[] f = line.Split('\t');
 			if (f.Length < 2) continue;
-			if (f[0] == "N") Name = RustBridge.Unhex(f[1]);
-			else if (f[0] == "I") IconName = RustBridge.Unhex(f[1]);
+			if (f[0] == "N") newName = RustBridge.Unhex(f[1]);
+			else if (f[0] == "I") newIcon = RustBridge.Unhex(f[1]);
 			else if (f[0] == "S" && f.Length >= 5)
 			{
-				Shortcut.Alt = f[1] == "1";
-				Shortcut.Ctrl = f[2] == "1";
-				Shortcut.Shift = f[3] == "1";
-				Shortcut.KeyCode = Conversions.ToInteger(f[4]);
+				newShortcut.Alt = f[1] == "1";
+				newShortcut.Ctrl = f[2] == "1";
+				newShortcut.Shift = f[3] == "1";
+				newShortcut.KeyCode = Conversions.ToInteger(f[4]);
+				gotShortcut = true;
 			}
 			else if (f[0] == "K" && f.Length >= 6)
 			{
@@ -72,15 +83,32 @@ public class clsLayouts
 				a.Add(RustBridge.Unhex(f[3]));
 				a.Add(RustBridge.Unhex(f[4]));
 				a.Add(RustBridge.Unhex(f[5]));
-				Key.Add(Conversions.ToInteger(f[1]), a);
+				newKey[Conversions.ToInteger(f[1])] = a;
 			}
 			else if (f[0] == "J" && f.Length >= 3)
 			{
-				Juk.Add(RustBridge.Unhex(f[1]), RustBridge.Unhex(f[2]));
+				newJuk[RustBridge.Unhex(f[1])] = RustBridge.Unhex(f[2]);
 				juks.Append(line).Append('\n');
 			}
 		}
+		string error;
+		if (!Validate(newName, newIcon, newKey, newJuk, gotShortcut ? newShortcut.KeyCode : 0, out error))
+		{
+			LastError = "Invalid layout '" + layoutPath + "': " + error;
+			Valid = false;
+			Interaction.MsgBox(LastError, MsgBoxStyle.Critical, "Bijoy Bayanno - Layout error");
+			return false;
+		}
+		// Commit only after validation so a bad file can never replace a working layout.
+		Name = newName;
+		IconName = newIcon;
+		Shortcut = newShortcut;
+		Key.Clear();
+		foreach (KeyValuePair<int, ArrayList> kv in newKey) Key.Add(kv.Key, kv.Value);
+		Juk.Clear();
+		foreach (KeyValuePair<string, string> kv in newJuk) Juk.Add(kv.Key, kv.Value);
 		JukBlob = juks.ToString();
+		Valid = true;
 		if (Conversions.ToBoolean(MyProject.Computer.Registry.GetValue("HKEY_CURRENT_USER\\SOFTWARE\\BijoyBayanno\\Options\\" + Name, "KeyCode", false)))
 		{
 			Shortcut.Alt = Conversions.ToBoolean(MyProject.Computer.Registry.GetValue("HKEY_CURRENT_USER\\SOFTWARE\\BijoyBayanno\\Options\\" + Name, "Alt", false));
@@ -91,13 +119,21 @@ public class clsLayouts
 		return true;
 	}
 
-	private bool RustReady()
+	private static bool Validate(string name, string icon, Dictionary<int, ArrayList> key, Dictionary<string, string> juk, int keyCode, out string error)
 	{
+		if (string.IsNullOrWhiteSpace(name)) { error = "missing <Name>"; return false; }
+		if (string.IsNullOrWhiteSpace(icon)) { error = "missing <IconName>"; return false; }
+		if (key == null || key.Count == 0) { error = "no <Key> entries"; return false; }
+		if (juk == null || juk.Count == 0) { error = "no <Juk> entries"; return false; }
+		if (keyCode <= 0) { error = "missing or invalid <Shortcut><KeyCode>"; return false; }
+		error = "";
 		return true;
 	}
+
 	public void Init(string Path)
 	{
 		if (LoadWithRust(Path)) return; // PATCH: XML parsing handled by the Rust bridge
+		if (!string.IsNullOrEmpty(LastError)) return; // validation failed: keep previous layout
 		XmlReaderSettings xmlReaderSettings = new XmlReaderSettings();
 		xmlReaderSettings.CheckCharacters = true;
 		xmlReaderSettings.CloseInput = true;
@@ -155,7 +191,6 @@ public class clsLayouts
 		catch (Exception ex)
 		{
 			ProjectData.SetProjectError(ex);
-			Exception ex2 = ex;
 			ProjectData.ClearProjectError();
 		}
 		finally
@@ -167,6 +202,7 @@ public class clsLayouts
 	public void Update()
 	{
 		if (LoadWithRust(Path)) return; // PATCH: XML parsing handled by the Rust bridge
+		if (!string.IsNullOrEmpty(LastError)) return; // validation failed: keep previous layout
 		Key.Clear();
 		Juk.Clear();
 		XmlReaderSettings xmlReaderSettings = new XmlReaderSettings();
@@ -226,7 +262,6 @@ public class clsLayouts
 		catch (Exception ex)
 		{
 			ProjectData.SetProjectError(ex);
-			Exception ex2 = ex;
 			ProjectData.ClearProjectError();
 		}
 		finally

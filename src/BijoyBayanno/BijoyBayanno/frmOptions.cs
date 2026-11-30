@@ -97,7 +97,15 @@ public class frmOptions : Form
 	[AccessedThroughProperty("Label1")]
 	private Label _Label1;
 
+	[AccessedThroughProperty("lblTheme")]
+	private Label _lblTheme;
+
+	[AccessedThroughProperty("cboTheme")]
+	private ComboBox _cboTheme;
+
 	private clsLayouts WorkLay;
+
+	private bool _themeLoading;
 
 	internal virtual TableLayoutPanel TableLayoutPanel1
 	{
@@ -546,12 +554,43 @@ public class frmOptions : Form
 		}
 	}
 
+	internal virtual Label lblTheme
+	{
+		[DebuggerNonUserCode]
+		get
+		{
+			return _lblTheme;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[DebuggerNonUserCode]
+		set
+		{
+			_lblTheme = value;
+		}
+	}
+
+	internal virtual ComboBox cboTheme
+	{
+		[DebuggerNonUserCode]
+		get
+		{
+			return _cboTheme;
+		}
+		[MethodImpl(MethodImplOptions.Synchronized)]
+		[DebuggerNonUserCode]
+		set
+		{
+			_cboTheme = value;
+		}
+	}
+
 	[DebuggerNonUserCode]
 	public frmOptions()
 	{
 		base.Load += frmSettings_Load;
 		__ENCAddToList(this);
 		InitializeComponent();
+		cboTheme.SelectedIndexChanged += cboTheme_SelectedIndexChanged;
 	}
 
 	[DebuggerNonUserCode]
@@ -633,6 +672,8 @@ public class frmOptions : Form
 		this.chkAlt = new System.Windows.Forms.CheckBox();
 		this.Label5 = new System.Windows.Forms.Label();
 		this.Label2 = new System.Windows.Forms.Label();
+		this.lblTheme = new System.Windows.Forms.Label();
+		this.cboTheme = new System.Windows.Forms.ComboBox();
 		this.TableLayoutPanel1.SuspendLayout();
 		this.TabControl1.SuspendLayout();
 		this.TabPage1.SuspendLayout();
@@ -839,6 +880,25 @@ public class frmOptions : Form
 		this.chkStart.TabIndex = 0;
 		this.chkStart.Text = "Start Bijoy Bayanno when Windows starts";
 		this.chkStart.UseVisualStyleBackColor = true;
+		this.lblTheme.AutoSize = true;
+		this.lblTheme.Location = new System.Drawing.Point(10, 282);
+		this.lblTheme.Name = "lblTheme";
+		System.Windows.Forms.Label themeLabel = this.lblTheme;
+		System.Drawing.Size themeSize = new System.Drawing.Size(88, 13);
+		themeLabel.Size = themeSize;
+		this.lblTheme.TabIndex = 3;
+		this.lblTheme.Text = "Appearance (Theme) -";
+		this.cboTheme.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+		this.cboTheme.FormattingEnabled = true;
+		this.cboTheme.Items.AddRange(new object[3] { "Light", "Dark", "System" });
+		System.Drawing.Point themeLocation = new System.Drawing.Point(10, 298);
+		this.cboTheme.Location = themeLocation;
+		this.cboTheme.Name = "cboTheme";
+		System.Drawing.Size themeComboSize = new System.Drawing.Size(150, 21);
+		this.cboTheme.Size = themeComboSize;
+		this.cboTheme.TabIndex = 4;
+		this.TabPage1.Controls.Add(this.lblTheme);
+		this.TabPage1.Controls.Add(this.cboTheme);
 		this.TabPage2.Controls.Add(this.GroupBox3);
 		System.Windows.Forms.TabPage tabPage4 = this.TabPage2;
 		location = new System.Drawing.Point(4, 22);
@@ -1095,7 +1155,8 @@ public class frmOptions : Form
 		rWindow.Checked = MyProject.Forms.frmMain.CheckHandle.Enabled;
 		rAM2.Checked = modKeyboard.AM == 2;
 		rAM3.Checked = modKeyboard.AM == 3;
-		chkStart.Checked = Operators.ConditionalCompareObjectNotEqual(MyProject.Computer.Registry.GetValue("HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", "BijoyBayanno", ""), "", TextCompare: false);
+		object startup = MyProject.Computer.Registry.GetValue("HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", "BijoyBayanno", "");
+		chkStart.Checked = startup != null && !string.Equals(startup.ToString(), "", StringComparison.Ordinal);
 		myFunctions.SetControlStyle(comKey, myFunctions.Style.ES_UPPERCASE);
 		comLayouts.Items.Clear();
 		checked
@@ -1129,6 +1190,23 @@ public class frmOptions : Form
 				while (num5 <= num4);
 				comKey.Text = "";
 			}
+		}
+		_themeLoading = true;
+		cboTheme.SelectedIndex = (int)Theme.Mode;
+		_themeLoading = false;
+		Theme.Apply(this);
+	}
+
+	private void cboTheme_SelectedIndexChanged(object sender, EventArgs e)
+	{
+		if (_themeLoading || cboTheme.SelectedIndex < 0)
+		{
+			return;
+		}
+		Theme.Set((ThemeMode)cboTheme.SelectedIndex);
+		foreach (Form openForm in Application.OpenForms)
+		{
+			Theme.Apply(openForm);
 		}
 	}
 

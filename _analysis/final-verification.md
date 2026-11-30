@@ -90,3 +90,11 @@ Output: `dist/BijoyBayanno/` and `dist/OpenBayannoRust/`.
 - Installs in ~6 ms (no shortcuts) / ~560 ms (with Desktop + Start Menu shortcuts via PowerShell COM).
 - Usage: `BijoyBayanno-Setup.exe [TARGET_DIR] [--silent] [--no-shortcuts]`; default target is `%LOCALAPPDATA%\Programs\Bijoy Bayanno`.
 - Verified: install to a temp dir produced 7 files and the installed `BijoyBayanno.exe` hash matches the source EXE.
+
+## Dark mode, settings button, Probhat, engine fixes (latest)
+- Theme helper: Light / Dark / System, stored in `HKCU\SOFTWARE\BijoyBayanno\Options\Theme`. Defaults to Light so existing installs keep their look. Verified screen pixels: Light `R47 G79 B79`, Dark `R32 G35 B40`.
+- A gear `btnSettings` sits on the 258x26 top bar and opens the Options dialog (verified by UI Automation).
+- Added `src/Layouts/04 Probhat.xml` (48 keys / 837 juks). Build scripts now copy from `src/Layouts`, so the original Program Files install is no longer required to build. Original two XMLs remain byte-identical.
+- Combo box verified: English / Bijoy Classic / Unicode / Probhat. Portable CLI lists the same three layouts.
+- Engine fixes: removed blocking `Thread.Sleep(10)` from the juk path, guarded `curLayout`/`Que`, validated layouts before committing them, made `UnhookKeyboard()` idempotent, added `SafetyUnhook()` wired to `AppDomain.UnhandledException`, cleaned several decompiler artifacts.
+- All builds succeeded; installer rebuilt with the new payload (372,799 bytes).

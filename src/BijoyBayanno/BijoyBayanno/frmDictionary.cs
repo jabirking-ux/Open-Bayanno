@@ -56,6 +56,7 @@ public class frmDictionary : Form
 	[DebuggerNonUserCode]
 	public frmDictionary()
 	{
+		base.Load += frmDictionary_Load;
 		__ENCAddToList(this);
 		InitializeComponent();
 	}
@@ -153,5 +154,10 @@ public class frmDictionary : Form
 		this.Text = "frmDictionary";
 		this.ResumeLayout(false);
 		this.PerformLayout();
+	}
+
+	private void frmDictionary_Load(object sender, EventArgs e)
+	{
+		Theme.Apply(this);
 	}
 }
