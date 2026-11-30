@@ -55,6 +55,7 @@ nav a:hover,nav a.active{color:var(--ink);border-bottom-color:var(--accent)}
 }
 .logo::after{content:"";position:absolute;inset:5px;border-radius:23px;border-top:1px solid rgba(255,255,255,.8);border-left:1px solid rgba(255,255,255,.45)}
 .hero h1{font:700 clamp(38px,6vw,58px)/1.1 Poppins,sans-serif;letter-spacing:-.045em;margin:0 0 18px;position:relative}
+.hero h1 small{display:block;font:500 clamp(14px,2.2vw,20px)/1.4 Poppins,sans-serif;letter-spacing:.02em;color:#bcd0e2;margin-top:10px;text-transform:none}
 .hero-copy{max-width:680px;margin:0 auto 28px;color:#d7e0e8;position:relative}
 .cta{
   display:inline-block;padding:13px 30px;border-radius:13px;background:var(--green);color:#fff;

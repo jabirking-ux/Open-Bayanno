@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open Bayanno — Bengali typing, rebuilt</title>
+<title>Open Bayanno — improving upon the original</title>
 <meta name="description" content="Bijoy Bayanno taken apart and put back together. Same layouts, same juk rules, a small setup exe, and the source out in the open.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,8 +32,8 @@
 <main id="top">
   <section class="hero">
     <div class="logo">বি</div>
-    <h1>OPEN BAYANNO</h1>
-    <p class="hero-copy">Bijoy Bayanno rebuilt from the shipped EXE. The same keyboard maps, the same juk rules, the same little top bar — checked pixel by pixel against the original.</p>
+    <h1>OPEN BAYANNO<small>improving upon the original</small></h1>
+    <p class="hero-copy">Bijoy Bayanno rebuilt from the shipped EXE. Same keyboard maps, same juk rules, same little top bar — then the slow parts were replaced, the settings were made portable, and a few things the original never had were added.</p>
     <a class="cta" href="#install">Download Now</a>
     <svg class="wave" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,80 L600,8 L1200,80 Z"/></svg>
   </section>
@@ -41,9 +41,9 @@
   <section id="about" class="wrap prose">
     <div class="glass intro">
       <img class="float-logo" src="assets/installer.png" alt="Setup wizard">
-      <p><em>Bijoy Bayanno is a Bengali typing application from Ananda Computers. This is an independent reconstruction, not a patched copy of the installer.</em></p>
-      <p>The original EXE was taken apart statically — no execution, no guessing at runtime behaviour. What came out of that is a WinForms app with the original layouts and a small Rust DLL that does the parsing and keystroke work.</p>
-      <p>The classic and Unicode layout XML files ship byte-for-byte. Old juk sequences behave exactly as they did before.</p>
+      <p><em>Bijoy Bayanno is a Bengali typing application from Ananda Computers. This is an independent rebuild — the original behaviour, then the fixes it needed.</em></p>
+      <p>The original EXE was taken apart statically — no execution, no guessing at runtime behaviour. What came out is a WinForms app with the original layouts and a small Rust DLL that does the parsing and keystroke work. Then we fixed what was slow, fragile or missing.</p>
+      <p>The classic and Unicode layout XML files ship byte-for-byte, with Probhat added. Old juk sequences behave exactly as they did before.</p>
     </div>
   </section>
 
@@ -60,7 +60,7 @@
 
   <section class="wrap prose">
     <h2 class="bar">Overview</h2>
-    <p>An old Bengali typist tool, rebuilt so it can be read, fixed and shared. The top bar, tray menu and layout switcher kept their original measurements. The activation box still accepts any code — sitting behind a fake licence check was never useful.</p>
+    <p>An old Bengali typist tool, rebuilt so it can be read, fixed and shared. The top bar, tray menu and layout switcher kept their original measurements. The activation box accepts any code now — sitting behind a fake licence check was never useful. Dark mode, a settings button on the bar, and a state machine instead of a blocking sleep call in the keyboard hook.</p>
     <p><strong>Pros</strong></p>
     <ul><li>Layout files are unchanged, so your old mappings survive.</li><li>Works offline; no sign-in, no analytics.</li><li>Setup extracts in a few milliseconds.</li><li>The engine is documented in the repo.</li></ul>
     <p><strong>Cons</strong></p>
@@ -73,8 +73,10 @@
       <div class="glass feat"><h4>Keyboard Layout</h4><p>Classic and Unicode, switchable with a hotkey or the tray menu.</p></div>
       <div class="glass feat"><h4>Juk Sequences</h4><p>Longest-suffix matching over a 20-character queue, same as the original.</p></div>
       <div class="glass feat"><h4>Unicode Output</h4><p>Characters go out through SendInput as Unicode — no code page tricks.</p></div>
-      <div class="glass feat"><h4>Rust Bridge</h4><p>A 100 KB native DLL handles parsing, juk lookup and key injection.</p></div>
+      <div class="glass feat"><h4>Rust Bridge</h4><p>A 100 KB native DLL handles parsing, juk lookup and key injection. No more blocking sleep inside the hook.</p></div>
       <div class="glass feat"><h4>Portable Converter</h4><p>A no-window CLI for scripts and pipes, using the same layout files.</p></div>
+      <div class="glass feat"><h4>Dark Mode</h4><p>Light, dark or system — a settings button on the bar gets you there.</p></div>
+      <div class="glass feat"><h4>Probhat Layout</h4><p>The standard Bangladesh layout, alongside the original Classic and Unicode maps.</p></div>
       <div class="glass feat"><h4>Open Source</h4><p>Everything, including the reverse-engineering notes, is in the repo.</p></div>
     </div>
   </section>
@@ -84,7 +86,7 @@
     <p><strong>a.</strong> Download the setup exe from the release page.</p>
     <p><strong>b.</strong> Run it. Pick a folder you can write to.</p>
     <p><strong>c.</strong> Click Install, then Finish.</p>
-    <p>Keep <code>bijoy_bridge.dll</code> next to <code>BijoyBayanno.exe</code>. The app falls back to its C# parser without it, but the native path is gone.</p>
+    <p>Keep <code>bijoy_bridge.dll</code> next to <code>BijoyBayanno.exe</code>. The app falls back to its C# parser without it, but the native path is gone. Open settings from the bar to switch themes.</p>
     <div class="glass download-card">
       <img class="float-logo small" src="assets/installer.png" alt="">
       <a class="cta" href="https://github.com/jabirking-ux/Open-Bayanno/releases/latest/download/BijoyBayanno-Setup.exe">Download Here</a>
