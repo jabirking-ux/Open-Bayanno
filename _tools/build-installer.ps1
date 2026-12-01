@@ -6,14 +6,14 @@ $zip="$proj\payload.zip"
 $out="$root\dist\Installer"
 
 Get-Process -Name BijoyBayanno -ErrorAction SilentlyContinue | ForEach-Object { $_.Kill(); $_.WaitForExit() }
-& "$root\_tools\build-64.ps1" | Out-Null
+& "$root\_tools\build-64.ps1" 
 if(Test-Path -LiteralPath $zip){Remove-Item -LiteralPath $zip -Force}
 Compress-Archive -Path "$dist\*" -DestinationPath $zip -CompressionLevel Optimal
 Push-Location $proj
-cargo build --release | Out-Null
+cargo build --release 
 if($LASTEXITCODE -ne 0){throw 'installer build failed'}
 Pop-Location
-New-Item -ItemType Directory -Force -Path $out | Out-Null
+New-Item -ItemType Directory -Force -Path $out 
 Copy-Item -Force "$proj\target\release\bijoy-installer.exe" "$out\BijoyBayanno-Setup.exe"
 "SETUP=$out\BijoyBayanno-Setup.exe"
 "PAYLOAD_ZIP=$((Get-Item $zip).Length) bytes"
