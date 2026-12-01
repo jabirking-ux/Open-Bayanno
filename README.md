@@ -41,3 +41,6 @@ General tab now has auto-update (opt-in, off by default), check interval, keyboa
 
 ## License
 Any code activates once and then persists. To see the activation form again, use **Remove License** in Settings.
+
+## Builds
+All release installers are built by GitHub Actions (`.github/workflows/installer.yml`). Locally: `powershell -File _tools/build-installer.ps1` builds x86 + x64 and the NSIS-style setup. The shipped launcher picks 64-bit automatically and falls back to 32-bit.

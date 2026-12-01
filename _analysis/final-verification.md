@@ -109,3 +109,10 @@ Output: `dist/BijoyBayanno/` and `dist/OpenBayannoRust/`.
 - Once activated, `frmRegistration_Load` skips the form on later starts and goes straight to splash/main. Verified: stored `Password` present → main bar without entering a code.
 - Settings → General now has **Remove License**. It clears both values and restarts; verified `Password` became empty and the activation form returned on the next launch, then re-activating persisted again.
 - `frmMain` only writes the Password registry value while a license is active, so a removal cannot be undone by a stale close.
+
+## Dual architecture + Actions-only builds (latest)
+- 64-bit C# x86/x64 builds plus matching native bridges. A tiny 32-bit Rust launcher `dist/OpenBayanno/BijoyBayanno.exe` detects native CPU via `GetNativeSystemInfo` and starts `x64/BijoyBayanno-x64.exe` on x64/ARM64, otherwise `x86/BijoyBayanno-x86.exe`.
+- Fixed manual layout selection: selecting English now sets `ManualLayout` and removes the foreground window mapping, so clicking back into Word no longer replays Probhat.
+- All build scripts are repo-relative and self-contained (`src/Assets/BijoyBayanno-original.bin` supplies the original resource tree on runners). GitHub Actions workflow `build the setup exe` now builds both architectures and the installer on every push touching src/, workflow or tools, plus workflow_dispatch and releases.
+- CI run 46708682218 passed; artifact downloaded, silent install verified (17 clean files, 18 ms), and the installed launcher was confirmed to start `BijoyBayanno-x64.exe`.
+- Release v1.0.0 asset replaced with the CI-built installer (1,160,192 bytes), SHA-256 026a0a43…d24b0ae.
