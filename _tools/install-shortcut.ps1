@@ -1,7 +1,7 @@
 $ErrorActionPreference='Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $exe="$root\dist\OpenBayanno\BijoyBayanno.exe"
-if(-not (Test-Path -LiteralPath $exe)){throw "missing $exe"}
+if(-not (Test-Path -LiteralPath $exe)){ "SKIP_SHORTCUTS_NO_EXE"; exit 0 }
 $shell=New-Object -ComObject WScript.Shell
 $targets=@(
   [Environment]::GetFolderPath('DesktopDirectory')
