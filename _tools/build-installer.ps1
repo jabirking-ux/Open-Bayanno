@@ -1,12 +1,12 @@
 $ErrorActionPreference='Stop'
 $root='C:\Users\User\Documents\Open Bayanno'
 $proj="$root\src\BijoyInstaller"
-$dist="$root\dist\BijoyBayanno"
+$dist="$root\dist\OpenBayanno"
 $zip="$proj\payload.zip"
 $out="$root\dist\Installer"
 
 Get-Process -Name BijoyBayanno -ErrorAction SilentlyContinue | ForEach-Object { $_.Kill(); $_.WaitForExit() }
-& "$root\_tools\build-clone.ps1" | Out-Null
+& "$root\_tools\build-64.ps1" | Out-Null
 if(Test-Path -LiteralPath $zip){Remove-Item -LiteralPath $zip -Force}
 Compress-Archive -Path "$dist\*" -DestinationPath $zip -CompressionLevel Optimal
 Push-Location $proj

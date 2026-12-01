@@ -43,6 +43,10 @@ internal sealed class modKeyboard
 	public static int curLayout;
 
 	public static int defLayout;
+	// Combo index explicitly chosen by the user. The foreground watcher uses
+	// this as its fallback so an explicit selection is never replayed away.
+	public static int ManualLayout = -1;
+	public static bool ApplyingForeground;
 
 	public static int AM;
 

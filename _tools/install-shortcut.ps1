@@ -1,6 +1,6 @@
 $ErrorActionPreference='Stop'
 $root='C:\Users\User\Documents\Open Bayanno'
-$exe="$root\dist\BijoyBayanno\BijoyBayanno.exe"
+$exe="$root\dist\OpenBayanno\BijoyBayanno.exe"
 if(-not (Test-Path -LiteralPath $exe)){throw "missing $exe"}
 $shell=New-Object -ComObject WScript.Shell
 $targets=@(

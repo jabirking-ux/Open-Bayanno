@@ -48,4 +48,8 @@
   <Target Name="RestoreWin32Resources" AfterTargets="RestoreOriginalConfig">
     <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\..\_tools\patch-rsrc.ps1&quot;" />
   </Target>
+  <ItemGroup>
+    <Compile Remove="obj\**\*.cs" />
+    <Compile Remove="bin\**\*.cs" />
+  </ItemGroup>
 </Project>

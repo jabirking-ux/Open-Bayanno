@@ -822,7 +822,9 @@ public class frmMain : Form
 			while ((hwnd = modKeyboard.TakeForegroundHwnd()) != IntPtr.Zero)
 			{
 				int id = modKeyboard.ForegroundLayoutId(hwnd);
-				comLayouts.SelectedIndex = id >= 0 ? id + 1 : modKeyboard.defLayout;
+				modKeyboard.ApplyingForeground = true;
+				comLayouts.SelectedIndex = id >= 0 ? id + 1 : (modKeyboard.ManualLayout >= 0 ? modKeyboard.ManualLayout : modKeyboard.defLayout);
+				modKeyboard.ApplyingForeground = false;
 			}
 		}
 		catch (Exception)
@@ -1012,6 +1014,11 @@ public class frmMain : Form
 	{
 		checked
 		{
+			if (!modKeyboard.ApplyingForeground)
+			{
+				modKeyboard.ManualLayout = comLayouts.SelectedIndex;
+				try { mHandleInfo.RemoveInfo(modKeyboard.GetForegroundWindow()); } catch (Exception) { }
+			}
 			modKeyboard.curLayout = comLayouts.SelectedIndex - 1;
 			if (modKeyboard.curLayout != -1)
 			{

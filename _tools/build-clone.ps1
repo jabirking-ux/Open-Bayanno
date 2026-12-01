@@ -2,6 +2,7 @@ $ErrorActionPreference = 'Stop'
 $root = 'C:\Users\User\Documents\Open Bayanno'
 $proj = "$root\src\BijoyBayanno\BijoyBayanno.csproj"
 $src  = 'C:\Program Files (x86)\Ananda Computers\Bijoy_Bayanno'
+if (-not (Test-Path -LiteralPath $src)) { $src = "$root\src\Assets" }
 $layouts = "$root\src\Layouts"
 $out  = "$root\src\BijoyBayanno\bin\Release\net48"
 $dist = "$root\dist\BijoyBayanno"

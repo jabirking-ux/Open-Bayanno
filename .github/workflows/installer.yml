@@ -4,7 +4,7 @@ on:
   push:
     branches: [ main ]
     paths:
-      - 'src/BijoyInstaller/**'
+      - 'src/**'
       - '.github/workflows/installer.yml'
   workflow_dispatch:
   release:
@@ -19,13 +19,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: cargo build --release
-        working-directory: src/BijoyInstaller
-        run: cargo build --release
+      - name: Install Rust targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: i686-pc-windows-msvc,x86_64-pc-windows-msvc
+
+      - name: Build x86 + x64 packages and installer
+        shell: pwsh
+        run: ./_tools/build-installer.ps1
 
       - name: Rename artifact
-        run: |
-          Copy-Item src/BijoyInstaller/target/release/bijoy-installer.exe BijoyBayanno-Setup.exe
+        run: Copy-Item dist/Installer/BijoyBayanno-Setup.exe BijoyBayanno-Setup.exe
 
       - uses: actions/upload-artifact@v4
         with:
