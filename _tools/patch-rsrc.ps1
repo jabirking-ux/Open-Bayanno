@@ -1,8 +1,9 @@
 param([string]$ClonePath)
+$root = Split-Path -Parent $PSScriptRoot
 $ErrorActionPreference='Stop'
 $origPath = 'C:\Program Files (x86)\Ananda Computers\Bijoy_Bayanno\BijoyBayanno.exe'
-if (-not (Test-Path -LiteralPath $origPath)) { $origPath = 'C:\Users\User\Documents\Open Bayanno\src\Assets\BijoyBayanno-original.exe' }
-if ([string]::IsNullOrEmpty($ClonePath)) { $ClonePath = 'C:\Users\User\Documents\Open Bayanno\src\BijoyBayanno\bin\Release\net48\BijoyBayanno.exe' }
+if (-not (Test-Path -LiteralPath $origPath)) { $origPath = "$root\src\Assets\BijoyBayanno-original.exe" }
+if ([string]::IsNullOrEmpty($ClonePath)) { $ClonePath = "$root\src\BijoyBayanno\bin\Release\net48\BijoyBayanno.exe" }
 $clonePath = $ClonePath
 function U32([byte[]]$b,[int]$o){[BitConverter]::ToUInt32($b,$o)}
 function S32([byte[]]$b,[int]$o,[uint32]$v){[Array]::Copy([BitConverter]::GetBytes($v),0,$b,$o,4)}

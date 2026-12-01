@@ -1,5 +1,6 @@
+$root = Split-Path -Parent $PSScriptRoot
 $ErrorActionPreference = 'Stop'
-$root = 'C:\Users\User\Documents\Open Bayanno'
+$root = Split-Path -Parent $PSScriptRoot
 $proj = "$root\src\BijoyBayanno\BijoyBayanno.csproj"
 $src  = 'C:\Program Files (x86)\Ananda Computers\Bijoy_Bayanno'
 if (-not (Test-Path -LiteralPath $src)) { $src = "$root\src\Assets" }

@@ -1,5 +1,5 @@
 $ErrorActionPreference='Stop'
-$root='C:\Users\User\Documents\Open Bayanno'
+$root = Split-Path -Parent $PSScriptRoot
 $proj="$root\src\BijoyBayanno\BijoyBayanno.csproj"
 $src="$root\src"
 $pkg="$root\dist\OpenBayanno"
@@ -20,7 +20,7 @@ if($LASTEXITCODE -ne 0){throw 'x86 build failed'}
 dotnet build $proj -c Release -p:PlatformTarget=x64 -p:BaseIntermediateOutputPath=obj\x64\ -v q --nologo
 if($LASTEXITCODE -ne 0){throw "x64 build failed exit=$LASTEXITCODE"}
 New-Item -ItemType Directory -Force -Path $x64 | Out-Null
-Get-ChildItem -LiteralPath 'C:\Users\User\Documents\Open Bayanno\src\BijoyBayanno\bin\Release\net48' -File | Copy-Item -Destination $x64 -Force
+Get-ChildItem -LiteralPath "$root\src\BijoyBayanno\bin\Release\net48" -File | Copy-Item -Destination $x64 -Force
 Copy-Item -Force "$root\src\BijoyBayanno\app.config" "$x64\BijoyBayanno.exe.config"
 
 # native resources must match the original

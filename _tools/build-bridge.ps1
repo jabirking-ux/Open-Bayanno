@@ -1,5 +1,5 @@
 $ErrorActionPreference='Stop'
-$root='C:\Users\User\Documents\Open Bayanno'
+$root = Split-Path -Parent $PSScriptRoot
 $proj="$root\src\BijoyBridge"
 $dll="$proj\target\i686-pc-windows-msvc\release\bijoy_bridge.dll"
 $dist="$root\dist\BijoyBayanno"

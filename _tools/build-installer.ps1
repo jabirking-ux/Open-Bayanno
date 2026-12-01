@@ -1,5 +1,5 @@
 $ErrorActionPreference='Stop'
-$root='C:\Users\User\Documents\Open Bayanno'
+$root = Split-Path -Parent $PSScriptRoot
 $proj="$root\src\BijoyInstaller"
 $dist="$root\dist\OpenBayanno"
 $zip="$proj\payload.zip"
