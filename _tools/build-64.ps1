@@ -46,6 +46,12 @@ foreach($d in @($x64,$x86)){
   Copy-Item -Recurse -Force "$root\dist\BijoyBayanno\Icons" "$d\Icons"
 }
 
+# remove duplicates copied from the legacy dist, then keep only clean data
+foreach($d in @($x64,$x86)){
+  Remove-Item -Recurse -Force -LiteralPath "$d\Icons\Icons" -ErrorAction SilentlyContinue
+  Remove-Item -Recurse -Force -LiteralPath "$d\Layouts\Layouts" -ErrorAction SilentlyContinue
+}
+
 # launcher (32-bit, runs everywhere) at package root
 Push-Location "$root\src\BijoyLauncher"
 cargo build --release --target i686-pc-windows-msvc 
