@@ -8,8 +8,8 @@ $layouts = "$root\src\Layouts"
 $out  = "$root\src\BijoyBayanno\bin\Release\net48"
 $dist = "$root\dist\BijoyBayanno"
 
-dotnet build $proj -c Release -v q --nologo | Out-Null
-if ($LASTEXITCODE -ne 0) { throw 'build failed' }
+dotnet build $proj -c Release -v q --nologo 2>&1 | Tee-Object -Variable buildOut | Out-String -Width 240
+if ($LASTEXITCODE -ne 0) { Write-Output ($buildOut | Out-String); throw 'build failed' }
 
 Remove-Item -Recurse -Force -LiteralPath "$out\Layouts" -ErrorAction SilentlyContinue
 Remove-Item -Recurse -Force -LiteralPath "$out\Icons" -ErrorAction SilentlyContinue
