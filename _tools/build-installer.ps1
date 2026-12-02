@@ -16,4 +16,15 @@ Pop-Location
 New-Item -ItemType Directory -Force -Path $out 
 Copy-Item -Force "$proj\target\release\bijoy-installer.exe" "$out\BijoyBayanno-Setup.exe"
 "SETUP=$out\BijoyBayanno-Setup.exe"
+
+# Optional final compression: UPX --best --lzma (~40% smaller installer).
+$upxCmd = Get-Command upx -ErrorAction SilentlyContinue
+if ($null -ne $upxCmd) {
+  $setup = "$out\BijoyBayanno-Setup.exe"
+  & $upxCmd.Source --best --lzma $setup | Out-String -Width 200
+  "PACKED_SETUP=$((Get-Item $setup).Length) bytes"
+} else {
+  "UPX_NOT_FOUND (installer left uncompressed)"
+}
+
 "PAYLOAD_ZIP=$((Get-Item $zip).Length) bytes"

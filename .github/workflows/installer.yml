@@ -24,6 +24,14 @@ jobs:
         with:
           targets: i686-pc-windows-msvc,x86_64-pc-windows-msvc
 
+      - name: Download UPX
+        shell: pwsh
+        run: |
+          curl.exe -L --fail -o upx.zip https://github.com/upx/upx/releases/download/v5.0.2/upx-5.0.2-win64.zip
+          Expand-Archive -Force upx.zip upx
+          $exe = (Get-ChildItem upx -Recurse -Filter upx.exe | Select-Object -First 1).FullName
+          Copy-Item $exe "$env:WINDIR\System32\upx.exe"
+          upx --version
       - name: Build x86 + x64 packages and installer
         shell: pwsh
         run: ./_tools/build-installer.ps1
