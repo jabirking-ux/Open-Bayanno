@@ -86,22 +86,22 @@ internal sealed class modKeyboard
 
 	private const int WH_KEYBOARD_LL = 13;
 
-	public static int KeyboardHandle;
+	public static IntPtr KeyboardHandle;
 
 	[MarshalAs(UnmanagedType.FunctionPtr)]
 	private static KeyboardHookDelegate callback;
 
 	[DllImport("user32", CharSet = CharSet.Ansi, ExactSpelling = true, SetLastError = true)]
-	public static extern int UnhookWindowsHookEx(int hHook);
+	public static extern int UnhookWindowsHookEx(IntPtr hHook);
 
 	[DllImport("user32", CharSet = CharSet.Ansi, EntryPoint = "SetWindowsHookExA", ExactSpelling = true, SetLastError = true)]
-	public static extern int SetWindowsHookEx(int idHook, KeyboardHookDelegate lpfn, int hmod, int dwThreadId);
+	public static extern IntPtr SetWindowsHookEx(int idHook, KeyboardHookDelegate lpfn, IntPtr hmod, int dwThreadId);
 
 	[DllImport("user32", CharSet = CharSet.Ansi, ExactSpelling = true, SetLastError = true)]
 	public static extern int GetAsyncKeyState(int vKey);
 
 	[DllImport("user32", CharSet = CharSet.Ansi, ExactSpelling = true, SetLastError = true)]
-	public static extern int CallNextHookEx(int hHook, int nCode, int wParam, KBDLLHOOKSTRUCT lParam);
+	public static extern int CallNextHookEx(IntPtr hHook, int nCode, int wParam, KBDLLHOOKSTRUCT lParam);
 
 	[DllImport("user32", CharSet = CharSet.Ansi, ExactSpelling = true, SetLastError = true)]
 	public static extern int GetForegroundWindow();
@@ -332,7 +332,7 @@ internal sealed class modKeyboard
 	public static void HookKeyboard()
 	{
 		callback = KeyboardCallback;
-		KeyboardHandle = SetWindowsHookEx(13, callback, Marshal.GetHINSTANCE(Assembly.GetExecutingAssembly().GetModules()[0]).ToInt32(), 0);
+		KeyboardHandle = SetWindowsHookEx(13, callback, Marshal.GetHINSTANCE(Assembly.GetExecutingAssembly().GetModules()[0]), 0);
 		CheckHooked();
 	}
 
@@ -350,7 +350,7 @@ internal sealed class modKeyboard
 
 	public static bool Hooked()
 	{
-		return KeyboardHandle != 0;
+		return KeyboardHandle != IntPtr.Zero;
 	}
 
 	public static void UnhookKeyboard()
@@ -358,7 +358,7 @@ internal sealed class modKeyboard
 		if (Hooked())
 		{
 			UnhookWindowsHookEx(KeyboardHandle);
-			KeyboardHandle = 0;
+		KeyboardHandle = IntPtr.Zero;
 		}
 	}
 

@@ -23,6 +23,7 @@ New-Item -ItemType Directory -Force -Path $x64
 Get-ChildItem -LiteralPath "$root\src\BijoyBayanno\bin\Release\net48" -File | Copy-Item -Destination $x64 -Force
 Copy-Item -Force "$root\src\BijoyBayanno\app.config" "$x64\BijoyBayanno.exe.config"
 
+Copy-Item -Force "$x64\BijoyBayanno.exe.config" "$x64\BijoyBayanno-x64.exe.config"
 # native resources must match the original
 & "$root\_tools\patch-rsrc.ps1" -ClonePath "$x64\BijoyBayanno.exe" 
 Rename-Item -LiteralPath "$x64\BijoyBayanno.exe" -NewName 'BijoyBayanno-x64.exe' -Force
@@ -41,6 +42,8 @@ Rename-Item -LiteralPath "$x86\BijoyBayanno.exe" -NewName 'BijoyBayanno-x86.exe'
 # resources.bin must sit beside each EXE (the runtime loads it from Application.StartupPath)
 Copy-Item -Force "$root\src\BijoyBayanno\bin\Release\net48\resources.bin" -Destination "$x64\resources.bin"
 Copy-Item -Force "$root\dist\BijoyBayanno\resources.bin" -Destination "$x86\resources.bin"
+
+Copy-Item -Force "$x86\BijoyBayanno.exe.config" "$x86\BijoyBayanno-x86.exe.config"
 
 # data files for both
 foreach($d in @($x64,$x86)){

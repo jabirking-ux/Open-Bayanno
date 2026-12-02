@@ -11,7 +11,7 @@ internal sealed class mHandleInfo
 	public static ArrayList layInfo = new ArrayList();
 
 	[DllImport("user32.dll", CharSet = CharSet.Ansi, ExactSpelling = true, SetLastError = true)]
-	private static extern int IsWindow(int hWnd);
+	private static extern bool IsWindow(IntPtr hWnd);
 
 	public static bool AddInfo(long Handle, clsLayouts Status)
 	{
@@ -32,12 +32,12 @@ internal sealed class mHandleInfo
 			ProjectData.ClearProjectError();
 		}
 		clsHandleInfo clsHandleInfo3 = new clsHandleInfo();
-		clsHandleInfo3.Handle = checked((int)Handle);
+		clsHandleInfo3.Handle = Handle;
 		clsHandleInfo3.Status = Status;
 		layInfo.Add(clsHandleInfo3);
 		foreach (clsHandleInfo item2 in layInfo)
 		{
-			if (IsWindow(item2.Handle) == 0)
+			if (!IsWindow(new IntPtr(item2.Handle)))
 			{
 				layInfo.Remove(item2);
 			}

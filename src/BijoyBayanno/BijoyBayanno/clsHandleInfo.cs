@@ -2,11 +2,11 @@ namespace BijoyBayanno;
 
 public class clsHandleInfo
 {
-	private int lnghWnd;
+	private long lnghWnd;
 
 	private clsLayouts layStatus;
 
-	public int Handle
+	public long Handle
 	{
 		get
 		{
