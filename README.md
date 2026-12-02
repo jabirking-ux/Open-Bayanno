@@ -1,52 +1,58 @@
 # Open Bayanno
 
-A working copy of Bijoy Bayanno, taken apart from the shipped EXE and put back together in C#/WinForms. A small Rust DLL does the parsing and keystroke work.
+An open-source Bijoy Bayanno keyboard utility for Windows, rebuilt in C# (WinForms) with a Rust engine (`bijoy_bridge.dll`) handling layout parsing, juktoborno lookup, key conversion, and input injection.
 
-I wanted the same layouts, the same juk behaviour and the same little top bar. The bar pixel-diffed clean against the original — 0 of 6708 pixels different. The activation form matched too, once the blinking caret was ignored. Details and the ugly bits are in `_analysis/final-verification.md`.
+Site: https://jabirking-ux.github.io/Open-Bayanno/  
+Releases: https://github.com/jabirking-ux/Open-Bayanno/releases/latest
 
-## Layout of the repo
+## Install
 
-- `src/BijoyBayanno/` — the app. net48, x86, the original nine `.resources` blobs embedded unchanged.
-- `src/BijoyBridge/` — 32-bit Rust DLL. Layout XML parsing, juk lookup, Unicode key injection, the 20-char queue, drag and F-key mapping.
-- `src/OpenBayannoPortable/` — no-window converter for scripts and pipes.
-- `src/BijoyInstaller/` — the setup wizard. Payload is zipped and embedded; extraction alone takes about 6 ms.
-- `_analysis/` — REA evidence notes, layout tables, UI spec, decompilation report.
-- `_tools/` — build and verification scripts.
+Download `BijoyBayanno-Setup.exe` from the [latest release](https://github.com/jabirking-ux/Open-Bayanno/releases/latest) and run it. The installer packages both 64-bit and 32-bit builds and picks the right one automatically through the launcher.
 
-## Building
+To uninstall, use **Uninstall Open Bayanno** from the Start Menu or Windows **Add or Remove Programs** (`RemoveBayanno.exe`).
 
-On Windows, with .NET Framework 4.8 and Rust installed:
+## Features
 
+- **Layouts**: Bijoy Classic, Unicode, and Probhat included in `src/Layouts`, plus the built-in layout editor.
+- **First-run setup**: Pick your theme (Light, Dark, or System), choose which layouts appear in the top bar, and set layout hotkeys. You can re-run it anytime from **Settings > General > Setup Wizard...**.
+- **Themes**: Light, Dark, and System-following themes across the top bar, settings, and dialogs.
+- **Update checker**: Opt-in update checks with a **What's New** release notes viewer in Settings.
+- **Native Rust core**: Keystroke conversion, 20-char queue/delay state, and `SendInput` injection run in `bijoy_bridge.dll` (x86 and x64), with an event-driven foreground window watcher.
+
+## Repo structure
+
+- `src/BijoyBayanno/` — WinForms UI (.NET Framework 4.8, x86 & x64) with externalized `resources.bin`.
+- `src/BijoyBridge/` — Rust DLL (`bijoy_bridge.dll`) for XML layout parsing, conversion, `SendInput` replay, theme helpers, and foreground window events.
+- `src/BijoyLauncher/` — 32-bit launcher that starts the x64 or x86 build.
+- `src/BijoyInstaller/` — Rust setup wizard with compressed payload (~850 KB packed with UPX).
+- `src/BijoyUninstaller/` — Rust uninstaller registered in Add/Remove Programs.
+- `src/OpenBayannoPortable/` — Headless CLI converter for scripts and pipes.
+- `src/Layouts/` — Keyboard layout XMLs.
+- `_tools/` — Build and verification scripts.
+
+## Building from source
+
+Requires Windows with .NET Framework 4.8 SDK / `dotnet` CLI and Rust (`i686-pc-windows-msvc` and `x86_64-pc-windows-msvc` targets). No existing Bijoy Bayanno installation is needed.
+
+Build both x86 and x64 packages:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File _tools\build-64.ps1
 ```
-powershell -NoProfile -ExecutionPolicy Bypass -File _tools\build-clone.ps1
+
+Build the full setup executable (`dist\Installer\BijoyBayanno-Setup.exe`):
+
+```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File _tools\build-installer.ps1
 ```
 
-`build-clone.ps1` pulls the original embedded resources from `C:\Program Files (x86)\Ananda Computers\Bijoy_Bayanno`, so it needs that install around. The installer build does not — `payload.zip` is committed.
+GitHub Actions (`.github/workflows/installer.yml`) runs this automatically on pushes to `main` that touch `src/` and attaches `BijoyBayanno-Setup.exe` to a new release.
 
-GitHub Actions builds the setup exe on every push to `main`; see `.github/workflows/installer.yml`. Releases get the exe attached.
+## Notes
 
-## Two things worth knowing
-
-- The activation box accepts anything now. Keeping the old code-and-message-box routine wasn't useful to anyone.
-- Leave `bijoy_bridge.dll` beside `BijoyBayanno.exe`. The C# side still has its old parser as a fallback, but you lose the quick path without it.
-
-Site: https://jabirking-ux.github.io/Open-Bayanno/
-
-## Recent changes
-Dark/light/system theme with a settings button on the bar, Probhat layout, non-blocking conversion path, layout validation and crash-safe unhooking. Layouts now live in `src/Layouts` so the build no longer needs the original install.
-
-## Settings and updates
-General tab now has auto-update (opt-in, off by default), check interval, keyboard-hook enable, conversion logging and reset. "Check for Updates" queries the GitHub release API without downloading anything.
+- **Activation**: Any activation code is accepted and saved. You can clear it from **Settings > General > Remove License**.
+- **Bridge DLL**: Keep `bijoy_bridge.dll` and `resources.bin` in the same folder as the app executable.
 
 ## License
-Any code activates once and then persists. To see the activation form again, use **Remove License** in Settings.
 
-## Builds
-All release installers are built by GitHub Actions (`.github/workflows/installer.yml`). Locally: `powershell -File _tools/build-installer.ps1` builds x86 + x64 and the NSIS-style setup. The shipped launcher picks 64-bit automatically and falls back to 32-bit.
-
-## Size
-App EXE is ~306 KB plus a 199 KB compressed `resources.bin` (73% smaller than the original EXE). The CI installer is ~847 KB after UPX LZMA packing. UI theme decisions run in the Rust bridge; the installer is a dark-capable interactive wizard.
-
-## Uninstall
-The app installs `RemoveBayanno.exe` and an Add/Remove Programs entry. Use "Uninstall Open Bayanno" in the Start Menu, or Remove Apps.
+[MIT](LICENSE)
