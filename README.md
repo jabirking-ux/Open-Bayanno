@@ -47,3 +47,6 @@ All release installers are built by GitHub Actions (`.github/workflows/installer
 
 ## Size
 App EXE is ~306 KB plus a 199 KB compressed `resources.bin` (73% smaller than the original EXE). The CI installer is ~847 KB after UPX LZMA packing. UI theme decisions run in the Rust bridge; the installer is a dark-capable interactive wizard.
+
+## Uninstall
+The app installs `RemoveBayanno.exe` and an Add/Remove Programs entry. Use "Uninstall Open Bayanno" in the Start Menu, or Remove Apps.

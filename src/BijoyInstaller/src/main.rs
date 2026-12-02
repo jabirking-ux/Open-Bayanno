@@ -311,6 +311,16 @@ fn install_to(target: &Path, c: Choices, progress: HWND, status: HWND) -> Result
     if !progress.is_null() { unsafe { pump(); } }
 
     let exe = target.join(EXE);
+    // Add/Remove Programs entry pointing at the shipped uninstaller.
+    set_status(status, "Registering uninstaller...");
+    let uninstall = target.join("RemoveBayanno.exe");
+    if uninstall.exists() {
+        let ps = format!(r#"$k='HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Open Bayanno'; New-Item -Force -Path $k | Out-Null; Set-ItemProperty -Path $k -Name DisplayName -Value 'Open Bayanno'; Set-ItemProperty -Path $k -Name DisplayVersion -Value '1.0'; Set-ItemProperty -Path $k -Name InstallDir -Value '{0}'; Set-ItemProperty -Path $k -Name UninstallString -Value '{1}'; Set-ItemProperty -Path $k -Name DisplayIcon -Value '{1},0'"#,
+            target.to_string_lossy(), uninstall.to_string_lossy());
+        let _ = std::process::Command::new("powershell")
+            .args(["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", &ps]).output();
+    }
+
     if c.desktop {
         set_status(status, "Creating desktop shortcut...");
         if let Ok(p) = env::var("USERPROFILE") {

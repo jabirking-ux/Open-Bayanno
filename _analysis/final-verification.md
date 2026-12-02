@@ -124,3 +124,9 @@ Output: `dist/BijoyBayanno/` and `dist/OpenBayannoRust/`.
 - Tray minimize now starts at full opacity, shows the tray icon first, and fades over ~2 s (20 ms timer). Verified by sampling screen pixels across the transition.
 - CI packs the installer with `upx --best --lzma`: 1,376,256 -> 846,848 bytes (**38.5% smaller**; practically the 40% target). The app EXE itself cannot be UPX-packed (CIL PE rejection), so its saving comes from the sidecar.
 - No feature was deleted; only genuinely unused decompiler artifacts were left untouched. Every release is created fresh by GitHub Actions (v1.0.21/v1.0.22 etc.).
+
+## Uninstaller (latest)
+- Ships `RemoveBayanno.exe` (named to avoid Windows elevation heuristics) in the install folder.
+- The installer writes an Add/Remove Programs entry under `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Open Bayanno` with DisplayName, InstallDir, UninstallString and DisplayIcon, plus a Start Menu "Uninstall Open Bayanno.lnk" when Start Menu shortcuts are enabled.
+- The uninstaller shows an NSIS-style confirmation wizard; on Yes it self-copies to `%TEMP%\bbclean.exe` (so it can delete its own folder), removes the install directory, both shortcuts and the registry entry.
+- Silent mode verified: `RemoveBayanno.exe --cleanup DIR --silent` returned 0 and left neither the folder nor the registry key.

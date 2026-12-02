@@ -60,6 +60,14 @@ foreach($d in @($x64,$x86)){
   Remove-Item -Recurse -Force -LiteralPath "$d\Layouts\Layouts" -ErrorAction SilentlyContinue
 }
 
+
+# uninstaller (32-bit, works on both architectures)
+Push-Location "$root\src\BijoyUninstaller"
+cargo build --release --target i686-pc-windows-msvc
+if($LASTEXITCODE -ne 0){throw 'uninstaller build failed'}
+Pop-Location
+Copy-Item -Force "$root\src\BijoyUninstaller\target\i686-pc-windows-msvc\release\bijoy-uninstaller.exe" "$pkg\RemoveBayanno.exe"
+
 # launcher (32-bit, runs everywhere) at package root
 Push-Location "$root\src\BijoyLauncher"
 cargo build --release --target i686-pc-windows-msvc 
