@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Layout>
+  <Name>Phonetic</Name>
+  <IconName>Unicode</IconName>
+  <Shortcut>
+    <Alt>True</Alt>
+    <Ctrl>True</Ctrl>
+    <Shift>False</Shift>
+    <KeyCode>70</KeyCode>
+  </Shortcut>
+  <Keys>
+    <Key KeyCode="65">
+      <Normal>অ</Normal>
+      <Shift>আ</Shift>
+    </Key>
+  </Keys>
+</Layout>

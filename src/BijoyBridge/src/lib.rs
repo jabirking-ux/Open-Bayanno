@@ -1,3 +1,4 @@
+mod phonetic;
 // Native bridge used by the C# clone for layout parsing and Juk lookup.
 use std::ffi::CStr;
 use std::fs;
@@ -547,6 +548,57 @@ pub unsafe extern "C" fn rs_convert_call(
     if blob.is_null() || out.is_null() || out_que.is_null() { return -1; }
     let text = match CStr::from_ptr(blob).to_str() { Ok(s) => s, Err(_) => return -1 };
     let (shortcuts, keys, juks) = parse_conv_blob(text);
+    if text.starts_with("P\t1\n") {
+        // Check layout shortcuts first so Ctrl+Alt+F/B/V/P still switch layouts.
+        if let Some(sc) = shortcuts.iter().find(|sc| sc.vk == vk && sc.ctrl == (ctrl != 0) && sc.alt == (alt != 0) && sc.shift == (shift != 0)) { let id = sc.id; let toggle = selected_index == id + 1; if true {
+            phonetic::reset();
+            let ui = format!("S{}{}", id, if toggle { '1' } else { '0' });
+            let ui_units: Vec<u16> = ui.encode_utf16().collect();
+            if 2 + ui_units.len() > out_cap.max(0) as usize { return -2; }
+            *out_que.add(0) = 0;
+            ptr::copy_nonoverlapping(ui_units.as_ptr(), out_que.add(1), ui_units.len());
+            *out_que.add(1 + ui_units.len()) = 0;
+            return 1;
+        } }
+        if ctrl != 0 || alt != 0 {
+            phonetic::reset();
+            *out_que.add(0) = 0;
+            *out_que.add(1) = 0;
+            return 0;
+        }
+        let mut ops = Ops { buf: Vec::new() };
+        let mut handled = false;
+        if let Ok(mut pst) = phonetic::PHONETIC_STATE.lock() {
+            if vk == 8 {
+                if !pst.raw.is_empty() {
+                    pst.raw.pop();
+                    let new_bn: Vec<u16> = phonetic::transliterate(&pst.raw).encode_utf16().collect();
+                    let common = pst.out.iter().zip(new_bn.iter()).take_while(|(a, b)| a == b).count();
+                    let bs = pst.out.len() - common;
+                    if bs > 0 { ops.uni_bs(bs as i32); }
+                    if common < new_bn.len() { ops.text(&new_bn[common..]); }
+                    pst.out = new_bn;
+                    handled = true;
+                }
+            } else if let Some(ch) = phonetic::vk_to_ascii(vk, shift != 0) {
+                pst.raw.push(ch);
+                let new_bn: Vec<u16> = phonetic::transliterate(&pst.raw).encode_utf16().collect();
+                let common = pst.out.iter().zip(new_bn.iter()).take_while(|(a, b)| a == b).count();
+                let bs = pst.out.len() - common;
+                if bs > 0 { ops.uni_bs(bs as i32); }
+                if common < new_bn.len() { ops.text(&new_bn[common..]); }
+                pst.out = new_bn;
+                handled = true;
+            } else {
+                pst.raw.clear();
+                pst.out.clear();
+            }
+        }
+        if handled { execute_ops(&ops); }
+        *out_que.add(0) = 0;
+        *out_que.add(1) = 0;
+        return if handled { 1 } else { 0 };
+    }
     let mut st = match CONV_STATE.lock() { Ok(g) => g, Err(p) => p.into_inner() };
     seed_queue(&mut st, que_in, que_len);
     let ops = convert_key(vk, shift, ctrl, alt, &shortcuts, &keys, &juks, &mut st, selected_index);
