@@ -1,8 +1,10 @@
 using System;
 using System.Diagnostics;
 using System.Globalization;
+using System.IO;
 using System.Net.Http;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace BijoyBayanno;
@@ -145,6 +147,53 @@ internal static class Updater
 		{
 			// A missing browser must not crash the app after a successful check.
 		}
+	}
+
+	/// <summary>
+	/// Downloads BijoyBayanno-Setup.exe to %TEMP% and launches it.
+	/// Reports progress 0..100 via <paramref name="onProgress"/>.
+	/// </summary>
+	internal static async Task<bool> DownloadAndInstallAsync(ReleaseInfo info, Action<int> onProgress, CancellationToken ct)
+	{
+		if (info == null || string.IsNullOrEmpty(info.DownloadUrl))
+		{
+			return false;
+		}
+		string dest = Path.Combine(Path.GetTempPath(), AssetName);
+		using (HttpClient client = new HttpClient())
+		{
+			client.Timeout = TimeSpan.FromMinutes(5);
+			client.DefaultRequestHeaders.Add("User-Agent", "BijoyBayanno-UpdateChecker/1.0");
+			using (HttpResponseMessage resp = await client.GetAsync(info.DownloadUrl, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false))
+			{
+				resp.EnsureSuccessStatusCode();
+				long total = resp.Content.Headers.ContentLength ?? -1L;
+				using (Stream src = await resp.Content.ReadAsStreamAsync().ConfigureAwait(false))
+				using (FileStream dst = new FileStream(dest, FileMode.Create, FileAccess.Write, FileShare.None, 81920, true))
+				{
+					byte[] buf = new byte[81920];
+					long readTotal = 0;
+					int lastPct = -1;
+					int n;
+					while ((n = await src.ReadAsync(buf, 0, buf.Length, ct).ConfigureAwait(false)) > 0)
+					{
+						await dst.WriteAsync(buf, 0, n, ct).ConfigureAwait(false);
+						readTotal += n;
+						if (total > 0 && onProgress != null)
+						{
+							int pct = (int)Math.Min(100, (readTotal * 100L) / total);
+							if (pct != lastPct)
+							{
+								lastPct = pct;
+								onProgress(pct);
+							}
+						}
+					}
+				}
+			}
+		}
+		Process.Start(new ProcessStartInfo(dest) { UseShellExecute = true });
+		return true;
 	}
 
 	private static async Task<string> GetJsonAsync()

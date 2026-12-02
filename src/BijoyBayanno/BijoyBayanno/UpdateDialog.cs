@@ -1,5 +1,6 @@
 using System;
 using System.Drawing;
+using System.Threading;
 using System.Windows.Forms;
 
 namespace BijoyBayanno;
@@ -26,9 +27,11 @@ internal sealed class UpdateDialog : Form, IThemeAwareForm
     private Label _published;
     private Label _status;
     private TextBox _notes;
+    private ProgressBar _progress;
     private Button _refresh;
     private Button _download;
     private Button _close;
+    private CancellationTokenSource _cts;
 
     private UpdateDialog(bool useCacheOnFailure)
     {
@@ -104,7 +107,7 @@ internal sealed class UpdateDialog : Form, IThemeAwareForm
         _notes = new TextBox
         {
             Location = new Point(24, 204),
-            Size = new Size(512, 176),
+            Size = new Size(512, 170),
             Multiline = true,
             ReadOnly = true,
             ScrollBars = ScrollBars.Vertical,
@@ -114,13 +117,23 @@ internal sealed class UpdateDialog : Form, IThemeAwareForm
             Text = ""
         };
 
+        _progress = new ProgressBar
+        {
+            Location = new Point(24, 378),
+            Size = new Size(512, 6),
+            Minimum = 0,
+            Maximum = 100,
+            Visible = false
+        };
+
         _footer = new Panel { Location = new Point(0, 388), Size = new Size(560, 42) };
         _refresh = new Button { Location = new Point(24, 7), Size = new Size(100, 28), Text = "Refresh" };
         _download = new Button { Location = new Point(312, 7), Size = new Size(148, 28), Text = "View release page" };
         _close = new Button { Location = new Point(468, 7), Size = new Size(68, 28), Text = "Close" };
         _refresh.Click += (s, e) => LoadInfo();
-        _download.Click += (s, e) => Updater.OpenRelease(_info);
+        _download.Click += Download_Click;
         _close.Click += (s, e) => Close();
+        FormClosing += (s, e) => { if (_cts != null) _cts.Cancel(); };
         _footer.Controls.Add(_refresh);
         _footer.Controls.Add(_download);
         _footer.Controls.Add(_close);
@@ -130,6 +143,7 @@ internal sealed class UpdateDialog : Form, IThemeAwareForm
         Controls.Add(_infoCard);
         Controls.Add(_status);
         Controls.Add(_notes);
+        Controls.Add(_progress);
         Controls.Add(_footer);
     }
 
@@ -178,6 +192,63 @@ internal sealed class UpdateDialog : Form, IThemeAwareForm
         finally
         {
             Cursor.Current = previous;
+        }
+    }
+
+    private async void Download_Click(object sender, EventArgs e)
+    {
+        if (_info == null) return;
+        if (!Updater.IsNewer(_info) || string.IsNullOrEmpty(_info.DownloadUrl))
+        {
+            Updater.OpenRelease(_info);
+            return;
+        }
+        _refresh.Enabled = false;
+        _download.Enabled = false;
+        _progress.Value = 0;
+        _progress.Visible = true;
+        _statusIsWarning = false;
+        _status.Text = "Downloading update...";
+        _status.ForeColor = UiTheme.Muted;
+        _cts = new CancellationTokenSource();
+        try
+        {
+            bool ok = await Updater.DownloadAndInstallAsync(_info, pct =>
+            {
+                if (IsDisposed || !IsHandleCreated) return;
+                BeginInvoke((Action)(() =>
+                {
+                    if (IsDisposed) return;
+                    _progress.Value = Math.Max(0, Math.Min(100, pct));
+                    _status.Text = "Downloading update... " + pct + "%";
+                }));
+            }, _cts.Token);
+            if (ok)
+            {
+                Application.Exit();
+                return;
+            }
+            Updater.OpenRelease(_info);
+        }
+        catch (OperationCanceledException)
+        {
+            _status.Text = "Download cancelled.";
+        }
+        catch (Exception)
+        {
+            _statusIsWarning = true;
+            _status.Text = "Download failed. Opening release page...";
+            _status.ForeColor = Theme.IsDark ? Color.FromArgb(240, 180, 110) : Color.FromArgb(155, 92, 25);
+            Updater.OpenRelease(_info);
+        }
+        finally
+        {
+            if (!IsDisposed)
+            {
+                _progress.Visible = false;
+                _refresh.Enabled = true;
+                _download.Enabled = _info != null;
+            }
         }
     }
 
