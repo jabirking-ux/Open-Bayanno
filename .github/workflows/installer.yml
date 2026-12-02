@@ -40,7 +40,7 @@ jobs:
           $c = Get-Content -Raw $p
           $c = $c -replace 'AssemblyVersion\("[^"]*"\)', "AssemblyVersion(`"$v`")"
           $c = $c -replace 'AssemblyFileVersion\("[^"]*"\)', "AssemblyFileVersion(`"$v`")"
-          Set-Content -NoNewline $p $c
+          [System.IO.File]::WriteAllText((Resolve-Path $p), $c)
       - name: Build x86 + x64 packages and installer
         shell: pwsh
         run: ./_tools/build-installer.ps1
