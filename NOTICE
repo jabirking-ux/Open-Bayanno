@@ -1,0 +1,16 @@
+Open Bayanno
+Copyright (c) 2026 jabirking-ux and Open Bayanno Contributors
+
+Licensing:
+- The Open Bayanno application, installer, uninstaller, launcher, and CLI
+  tools are licensed under the GNU General Public License v3.0 (see LICENSE).
+  Any modified or redistributed versions of the application must remain open
+  source under GPL-3.0.
+- The Rust conversion engine in src/BijoyBridge/ is dual-licensed under
+  MIT OR GPL-3.0-or-later (see src/BijoyBridge/LICENSE), so it can also be
+  reused in other projects under MIT terms.
+
+Trademarks:
+"Bijoy" and "Bijoy Bayanno" are trademarks of Ananda Computers / their
+respective owners. Open Bayanno is an independent open-source project and is
+not affiliated with or endorsed by Ananda Computers.

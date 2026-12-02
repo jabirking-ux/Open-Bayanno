@@ -55,4 +55,7 @@ GitHub Actions (`.github/workflows/installer.yml`) runs this automatically on pu
 
 ## License
 
-[MIT](LICENSE)
+- Application, installer, and tools: [GNU GPL v3.0](LICENSE) (keeps forks and derivatives open source).
+- Rust engine (`src/BijoyBridge/`): [MIT](src/BijoyBridge/LICENSE) or GPL-3.0-or-later.
+
+See [NOTICE](NOTICE) for licensing and trademark details.
