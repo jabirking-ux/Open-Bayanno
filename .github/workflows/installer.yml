@@ -37,8 +37,10 @@ jobs:
           path: BijoyBayanno-Setup.exe
           if-no-files-found: error
 
-      - name: Attach to release
-        if: github.event_name == 'release'
+      - name: Create a new release for this build
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: v1.0.${{ github.run_number }} — installer build
+          generate_release_notes: true
           files: BijoyBayanno-Setup.exe
