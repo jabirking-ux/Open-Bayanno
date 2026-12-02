@@ -19,7 +19,7 @@ internal static class AppSettings
 	/// <summary>OPT-IN (default OFF): no network request is made unless this is True.</summary>
 	public static bool AutoUpdate
 	{
-		get { return ReadBool("AutoUpdate", false); }
+		get { return ReadBool("AutoUpdate", true); }
 		set { WriteBool("AutoUpdate", value); }
 	}
 

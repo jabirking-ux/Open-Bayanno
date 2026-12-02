@@ -876,6 +876,7 @@ public class frmMain : Form
 		// PATCH: foreground layout switching is event driven; stop watching on close.
 		modKeyboard.RemoveForegroundWatcher();
 		Application.Idle -= ForegroundIdle;
+		if (_updateTimer != null) { _updateTimer.Stop(); _updateTimer.Dispose(); _updateTimer = null; }
 		try
 		{
 			MyProject.Computer.Registry.SetValue("HKEY_CURRENT_USER\\SOFTWARE\\BijoyBayanno\\Options", "ApplicationMode", modKeyboard.AM);
@@ -999,8 +1000,7 @@ public class frmMain : Form
 		}
 		modKeyboard.InstallForegroundWatcher();
 		ConversionLogger.Refresh();
-		// OPT-IN: silent update check; the gate lives in Updater.IsDue().
-		CheckForUpdatesOnStartup();
+		StartUpdateChecks();
 		Focus();
 	}
 
@@ -1267,33 +1267,60 @@ public class frmMain : Form
 		// kept only so existing LAM registry code and the Designer stay untouched.
 	}
 
-	/// <summary>
-	/// OPT-IN startup check: does nothing unless AutoUpdate is enabled and the
-	/// configured interval has elapsed. Network errors are swallowed by Updater.
-	/// </summary>
-	private void CheckForUpdatesOnStartup()
+	private System.Windows.Forms.Timer _updateTimer;
+	private string _promptedUpdateTag;
+	private bool _checkingUpdate;
+
+	private void StartUpdateChecks()
 	{
-		try
+		CheckForUpdatesAsync();
+		_updateTimer = new System.Windows.Forms.Timer { Interval = 5 * 60 * 1000 };
+		_updateTimer.Tick += (s, e) => CheckForUpdatesAsync();
+		_updateTimer.Start();
+	}
+
+	/// <summary>
+	/// Checks GitHub on launch and every 5 minutes when AutoUpdate is enabled.
+	/// Runs off the UI thread so it never blocks typing or startup.
+	/// </summary>
+	private void CheckForUpdatesAsync()
+	{
+		if (_checkingUpdate || !AppSettings.AutoUpdate)
 		{
-			if (!Updater.IsDue())
-			{
-				return;
-			}
-			ReleaseInfo info;
-			if (!Updater.TryFetch(out info) || info == null)
-			{
-				return;
-			}
-			if (!Updater.IsNewer(info))
-			{
-				return;
-			}
-			UpdateDialog.Show(this, false);
+			return;
 		}
-		catch (Exception)
+		_checkingUpdate = true;
+		System.Threading.Tasks.Task.Run(() =>
 		{
-			// An update prompt must never prevent the app from starting.
-		}
+			try
+			{
+				ReleaseInfo info;
+				if (!Updater.TryFetch(out info) || info == null || !Updater.IsNewer(info))
+				{
+					return;
+				}
+				if (IsDisposed || !IsHandleCreated)
+				{
+					return;
+				}
+				BeginInvoke((Action)(() =>
+				{
+					if (IsDisposed || string.Equals(_promptedUpdateTag, info.Tag, StringComparison.Ordinal))
+					{
+						return;
+					}
+					_promptedUpdateTag = info.Tag;
+					UpdateDialog.Show(this, false);
+				}));
+			}
+			catch (Exception)
+			{
+			}
+			finally
+			{
+				_checkingUpdate = false;
+			}
+		});
 	}
 
 	private void NotifyIcon_MouseDoubleClick(object sender, MouseEventArgs e)
