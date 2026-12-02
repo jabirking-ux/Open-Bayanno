@@ -38,6 +38,10 @@ Copy-Item -Force "$root\src\BijoyBridge\target\x86_64-pc-windows-msvc\release\bi
 Copy-Item -Force "$root\dist\BijoyBayanno\*" -Destination $x86 -Recurse
 Rename-Item -LiteralPath "$x86\BijoyBayanno.exe" -NewName 'BijoyBayanno-x86.exe' -Force
 
+# resources.bin must sit beside each EXE (the runtime loads it from Application.StartupPath)
+Copy-Item -Force "$root\src\BijoyBayanno\bin\Release\net48\resources.bin" -Destination "$x64\resources.bin"
+Copy-Item -Force "$root\dist\BijoyBayanno\resources.bin" -Destination "$x86\resources.bin"
+
 # data files for both
 foreach($d in @($x64,$x86)){
   Remove-Item -Recurse -Force -LiteralPath "$d\Icons\Icons" -ErrorAction SilentlyContinue

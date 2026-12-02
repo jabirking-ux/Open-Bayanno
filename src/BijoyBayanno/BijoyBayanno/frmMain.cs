@@ -555,7 +555,7 @@ public class frmMain : Form
 	private void InitializeComponent()
 	{
 		this.components = new System.ComponentModel.Container();
-		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(BijoyBayanno.frmMain));
+		SidecarResourceManager resources = new SidecarResourceManager(typeof(BijoyBayanno.frmMain));
 		this.NotifyIcon = new System.Windows.Forms.NotifyIcon(this.components);
 		this.NotifyMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
 		this.ShowToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -608,7 +608,7 @@ public class frmMain : Form
 		size = new System.Drawing.Size(180, 22);
 		exitToolStripMenuItem.Size = size;
 		this.ExitToolStripMenuItem.Text = "Close";
-		this.FadeTimer.Interval = 10;
+		this.FadeTimer.Interval = 20;
 		this.btnClose.Anchor = System.Windows.Forms.AnchorStyles.None;
 		this.btnClose.BackColor = System.Drawing.Color.Transparent;
 		this.btnClose.Image = BijoyBayanno.My.Resources.Resources.Close2;
@@ -952,6 +952,9 @@ public class frmMain : Form
 
 	private void btnMinimize_Click(object sender, EventArgs e)
 	{
+		// Make the tray transition visible: start fully opaque and show the tray icon first.
+		Opacity = 1.0;
+		NotifyIcon.Visible = true;
 		FadeStatus = true;
 		FadeTimer.Enabled = true;
 		myFunctions.TrayMode = true;

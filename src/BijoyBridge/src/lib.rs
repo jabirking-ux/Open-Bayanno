@@ -604,3 +604,28 @@ unsafe extern "system" fn on_foreground(_hook: isize, _event: u32, hwnd: usize,
 }
 
 
+
+
+// ---- UI theme decisions moved into Rust ----
+#[no_mangle]
+pub extern "C" fn rs_theme_resolve(mode: c_int, system_light: c_int) -> c_int {
+    // 0 = Light, 1 = Dark, 2 = System
+    if mode == 2 { if system_light != 0 { 0 } else { 1 } } else if mode == 1 { 1 } else { 0 }
+}
+
+#[no_mangle]
+pub extern "C" fn rs_theme_color(slot: c_int, dark: c_int) -> u32 {
+    // 0 = window back, 1 = control back, 2 = text, 3 = top bar back
+    let d = dark != 0;
+    match (slot, d) {
+        (0, true) => 0x00202328,       // R32 G35 B40 as 0x00RRGGBB handled by caller
+        (0, false) => 0x002F4F4F,
+        (1, true) => 0x00303438,
+        (1, false) => 0x00C0C0C0,
+        (2, true) => 0x00EBEEEF,
+        (2, false) => 0x00000000,
+        (3, true) => 0x00282320,
+        (3, false) => 0x004F4F2F,
+        _ => 0,
+    }
+}

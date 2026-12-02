@@ -28,7 +28,7 @@ internal sealed class Resources
 		{
 			if (object.ReferenceEquals(resourceMan, null))
 			{
-				ResourceManager resourceManager = new ResourceManager("BijoyBayanno.Resources", typeof(Resources).Assembly);
+				ResourceManager resourceManager = new global::BijoyBayanno.SidecarResourceManager("BijoyBayanno.Resources", typeof(Resources).Assembly);
 				resourceMan = resourceManager;
 			}
 			return resourceMan;

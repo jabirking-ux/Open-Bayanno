@@ -94,6 +94,15 @@ internal static class RustBridge
         return ReadUtf16(buffer, n);
     }
 
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+    private static extern int rs_theme_resolve(int mode, int systemLight);
+
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+    private static extern uint rs_theme_color(int slot, int dark);
+
+    public static int ThemeResolve(int mode, bool systemLight) { return rs_theme_resolve(mode, systemLight ? 1 : 0); }
+    public static System.Drawing.Color ThemeColor(int slot, bool dark) { uint v = rs_theme_color(slot, dark ? 1 : 0); return System.Drawing.Color.FromArgb((int)((v >> 16) & 0xFF), (int)((v >> 8) & 0xFF), (int)(v & 0xFF)); }
+
     public static string Unhex(string hex)
     {
         StringBuilder sb = new StringBuilder();

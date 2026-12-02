@@ -2733,7 +2733,7 @@ public class frmLayoutCreator : Form
 	private void InitializeComponent()
 	{
 		this.components = new System.ComponentModel.Container();
-		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(BijoyBayanno.frmLayoutCreator));
+		SidecarResourceManager resources = new SidecarResourceManager(typeof(BijoyBayanno.frmLayoutCreator));
 		this.GroupBox2 = new System.Windows.Forms.GroupBox();
 		this.GroupBox3 = new System.Windows.Forms.GroupBox();
 		this.lblNotFound = new System.Windows.Forms.Label();

@@ -347,7 +347,7 @@ public class frmRegistration : Form
 	[System.Diagnostics.DebuggerStepThrough]
 	private void InitializeComponent()
 	{
-		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(BijoyBayanno.frmRegistration));
+		SidecarResourceManager resources = new SidecarResourceManager(typeof(BijoyBayanno.frmRegistration));
 		this.LogoPictureBox = new System.Windows.Forms.PictureBox();
 		this.UsernameLabel = new System.Windows.Forms.Label();
 		this.PasswordLabel = new System.Windows.Forms.Label();

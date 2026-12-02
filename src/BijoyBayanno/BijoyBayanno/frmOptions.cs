@@ -656,7 +656,7 @@ public class frmOptions : Form
 	[System.Diagnostics.DebuggerStepThrough]
 	private void InitializeComponent()
 	{
-		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(BijoyBayanno.frmOptions));
+		SidecarResourceManager resources = new SidecarResourceManager(typeof(BijoyBayanno.frmOptions));
 		this.TableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
 		this.btnLayout = new System.Windows.Forms.Button();
 		this.Cancel_Button = new System.Windows.Forms.Button();

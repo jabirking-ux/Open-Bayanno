@@ -107,7 +107,7 @@ public class frmSplash : Form
 	private void InitializeComponent()
 	{
 		this.components = new System.ComponentModel.Container();
-		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(BijoyBayanno.frmSplash));
+		SidecarResourceManager resources = new SidecarResourceManager(typeof(BijoyBayanno.frmSplash));
 		this.FadeTimer = new System.Windows.Forms.Timer(this.components);
 		this.SuspendLayout();
 		this.FadeTimer.Enabled = true;

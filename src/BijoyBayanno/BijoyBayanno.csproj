@@ -30,17 +30,7 @@
     <Reference Include="Microsoft.VisualBasic.Compatibility" />
     <Reference Include="System.Management" />
   </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="..\..\_assets\raw\resources\BijoyBayanno.frmOptions.resources" LogicalName="BijoyBayanno.frmOptions.resources" />
-    <EmbeddedResource Include="..\..\_assets\raw\resources\BijoyBayanno.Resources.resources" LogicalName="BijoyBayanno.Resources.resources" />
-    <EmbeddedResource Include="..\..\_assets\raw\resources\BijoyBayanno.frmLayoutCreator.resources" LogicalName="BijoyBayanno.frmLayoutCreator.resources" />
-    <EmbeddedResource Include="..\..\_assets\raw\resources\BijoyBayanno.myButton.resources" LogicalName="BijoyBayanno.myButton.resources" />
-    <EmbeddedResource Include="..\..\_assets\raw\resources\BijoyBayanno.frmRegistration.resources" LogicalName="BijoyBayanno.frmRegistration.resources" />
-    <EmbeddedResource Include="..\..\_assets\raw\resources\BijoyBayanno.frmDlg.resources" LogicalName="BijoyBayanno.frmDlg.resources" />
-    <EmbeddedResource Include="..\..\_assets\raw\resources\BijoyBayanno.frmDictionary.resources" LogicalName="BijoyBayanno.frmDictionary.resources" />
-    <EmbeddedResource Include="..\..\_assets\raw\resources\BijoyBayanno.frmMain.resources" LogicalName="BijoyBayanno.frmMain.resources" />
-    <EmbeddedResource Include="..\..\_assets\raw\resources\BijoyBayanno.frmSplash.resources" LogicalName="BijoyBayanno.frmSplash.resources" />
-  </ItemGroup>
+  <!-- The 9 .resources blobs are externalized into resources.bin (see SidecarResourceManager.cs). -->
   <Target Name="RestoreOriginalConfig" AfterTargets="Build">
     <Copy SourceFiles="$(MSBuildProjectDirectory)\app.config" DestinationFiles="$(TargetPath).config" />
   </Target>

@@ -26,9 +26,9 @@ public static class Theme
 	private static ThemeMode _mode = ThemeMode.Light;
 	private static bool _loaded;
 
-	public static readonly Color DarkBack = Color.FromArgb(32, 35, 40);
-	public static readonly Color DarkControl = Color.FromArgb(48, 52, 58);
-	public static readonly Color DarkText = Color.FromArgb(235, 238, 242);
+	public static Color DarkBack => RustBridge.ThemeColor(0, true);
+	public static Color DarkControl => RustBridge.ThemeColor(1, true);
+	public static Color DarkText => RustBridge.ThemeColor(2, true);
 
 	public static ThemeMode Mode
 	{
@@ -39,7 +39,17 @@ public static class Theme
 		}
 	}
 
-	public static bool IsDark => Resolve(Mode) == ThemeMode.Dark;
+	public static bool IsDark => RustBridge.ThemeResolve((int)Mode, SystemUsesLightTheme()) == 1;
+
+	private static bool SystemUsesLightTheme()
+	{
+		try
+		{
+			object value = Registry.GetValue(PersonalizeKey, "AppsUseLightTheme", null);
+			return value == null || Convert.ToInt32(value) != 0;
+		}
+		catch (Exception) { return true; }
+	}
 
 	private static void EnsureLoaded()
 	{
@@ -136,7 +146,7 @@ public static class Theme
 		{
 			return DarkBack;
 		}
-		return isTopBar ? Color.DarkSlateGray : SystemColors.Control;
+		return isTopBar ? RustBridge.ThemeColor(3, false) : SystemColors.Control;
 	}
 
 	private static void ApplyToControls(Control.ControlCollection controls, bool dark)
