@@ -44,6 +44,7 @@ foreach($d in @($x64,$x86)){
   Remove-Item -Recurse -Force -LiteralPath "$d\Layouts\Layouts" -ErrorAction SilentlyContinue
   Copy-Item -Recurse -Force "$src\Layouts" "$d\Layouts"
   Copy-Item -Recurse -Force "$root\dist\BijoyBayanno\Icons" "$d\Icons"
+  Copy-Item -Force "$root\src\Assets\Bijoy52.ico" "$d\Bijoy52.ico"
 }
 
 # remove duplicates copied from the legacy dist, then keep only clean data

@@ -11,6 +11,7 @@ use zip::ZipArchive;
 
 const PAYLOAD: &[u8] = include_bytes!("../payload.zip");
 const EXE: &str = "BijoyBayanno.exe";
+const APP_ICON: &[u8] = include_bytes!("../../Assets/Bijoy52.ico");
 
 type HWND = *mut c_void;
 type WPARAM = usize;
@@ -66,6 +67,7 @@ extern "system" {
     fn DispatchMessageW(m: *const MSG) -> LRESULT;
     fn DefWindowProcW(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT;
     fn PostQuitMessage(code: i32);
+    fn LoadImageW(inst: *mut c_void, name: *const u16, typ: u32, cx: i32, cy: i32, flags: u32) -> *mut c_void;
     fn SendMessageW(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT;
     fn SetWindowTextW(h: HWND, t: *const u16) -> i32;
     fn EnableWindow(h: HWND, e: i32) -> i32;
@@ -115,8 +117,8 @@ fn shortcut(dir: &Path, name: &str, target: &Path) {
     let exe = target.to_string_lossy();
     let work = target.parent().unwrap_or(target).to_string_lossy();
     let ps = format!(
-        "$s=New-Object -ComObject WScript.Shell; $l=$s.CreateShortcut('{link}'); $l.TargetPath='{exe}'; $l.WorkingDirectory='{work}'; $l.IconLocation='{exe},0'; $l.Save()",
-        link = link.to_string_lossy(), exe = exe, work = work);
+        "$s=New-Object -ComObject WScript.Shell; $l=$s.CreateShortcut('{link}'); $l.TargetPath='{exe}'; $l.WorkingDirectory='{work}'; $l.IconLocation='{icon},0'; $l.Save()",
+        link = link.to_string_lossy(), exe = exe, work = work, icon = dir.join("Bijoy52.ico").to_string_lossy());
     let _ = std::process::Command::new("powershell")
         .args(["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", &ps]).output();
 }
@@ -362,6 +364,11 @@ fn main() {
     let dir = args.iter().find(|a| !a.starts_with("--")).map(PathBuf::from);
     if sil { std::process::exit(silent(dir, !no)); }
 
+    let icon_path = std::env::temp_dir().join("bijoybayanno-setup-icon.ico");
+    let _ = std::fs::write(&icon_path, APP_ICON);
+    let icon_path_w = wide(&icon_path.to_string_lossy());
+    let app_icon = unsafe { LoadImageW(ptr::null_mut(), icon_path_w.as_ptr(), 1, 32, 32, 0x0000) };
+
     unsafe {
         let icc = ICC { size: std::mem::size_of::<ICC>() as u32, icc: 0x20 };
         InitCommonControlsEx(&icc);
@@ -369,8 +376,8 @@ fn main() {
         let cls = wide("BijoyInstallerWizard");
         let mut wc = WNDCLASSEXW {
             cb: std::mem::size_of::<WNDCLASSEXW>() as u32, style: 0, proc: Some(proc),
-            ce: 0, we: 0, inst, icon: ptr::null_mut(), cursor: ptr::null_mut(),
-            bg: (6usize) as *mut c_void, menu: ptr::null(), cls: cls.as_ptr(), icon_sm: ptr::null_mut(),
+            ce: 0, we: 0, inst, icon: app_icon, cursor: ptr::null_mut(),
+            bg: (6usize) as *mut c_void, menu: ptr::null(), cls: cls.as_ptr(), icon_sm: app_icon,
         };
         RegisterClassExW(&wc);
         let title = wide("Bijoy Bayanno Setup");
