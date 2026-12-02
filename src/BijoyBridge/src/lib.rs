@@ -113,22 +113,51 @@ pub unsafe extern "C" fn rs_juk_get(blob: *const c_char, key: *const u16, key_le
 
 #[repr(C)]
 #[derive(Clone, Copy)]
-struct KeyBdInput32 {
+struct KeyBdInput {
     w_vk: u16, w_scan: u16, dw_flags: u32, time: u32, extra: usize,
 }
+// Win32 INPUT: the union is 24 bytes on x86 and 32 bytes on x64 because
+// dwExtraInfo is ULONG_PTR. The old fixed 24-byte union gave the wrong
+// cbSize on x64, so size it per target here.
+#[cfg(target_pointer_width = "32")]
 #[repr(C)]
-union InputUnion32 { ki: KeyBdInput32, raw: [u8; 24] }
+union InputUnion { ki: KeyBdInput, raw: [u8; 24] }
+#[cfg(target_pointer_width = "32")]
 #[repr(C)]
-struct Input32 { typ: u32, u: InputUnion32 }
+struct Input { typ: u32, u: InputUnion }
+#[cfg(target_pointer_width = "64")]
+#[repr(C)]
+union InputUnion { ki: KeyBdInput, raw: [u8; 32] }
+#[cfg(target_pointer_width = "64")]
+#[repr(C)]
+struct Input { typ: u32, u: InputUnion }
 #[link(name = "user32")]
-extern "system" { fn SendInput(count: u32, inputs: *const Input32, size: u32) -> u32; }
+extern "system" { fn SendInput(count: u32, inputs: *const Input, size: u32) -> u32; }
+
+/// The single SendInput primitive. Unicode text, VK arrows/backspaces and the
+/// original DoKeyBoardA(UNICODE, 8) erasures all go through this wire format.
+unsafe fn send_input_raw(w_vk: u16, w_scan: u16, flags: u32) -> c_int {
+    let i = Input { typ: 1, u: InputUnion { ki: KeyBdInput {
+        w_vk, w_scan, dw_flags: flags, time: 0, extra: 0 } } };
+    if SendInput(1, &i, std::mem::size_of::<Input>() as u32) == 0 { 0 } else { 1 }
+}
 
 #[no_mangle]
 pub unsafe extern "C" fn rs_send_unicode(scan: i16, keyup: c_int) -> c_int {
     let flags = 0x0004u32 | if keyup != 0 { 0x0002 } else { 0 };
-    let i = Input32 { typ: 1, u: InputUnion32 { ki: KeyBdInput32 {
-        w_vk: 0, w_scan: scan as u16, dw_flags: flags, time: 0, extra: 0 } } };
-    if SendInput(1, &i, std::mem::size_of::<Input32>() as u32) == 0 { 0 } else { 1 }
+    send_input_raw(0, scan as u16, flags)
+}
+
+unsafe fn send_vk(vk: i16, keyup: bool) {
+    send_input_raw(vk as u16, 0, if keyup { 0x0002 } else { 0 });
+}
+
+unsafe fn send_unicode_backspaces(n: usize) {
+    // Exactly the old DoKeyBoardA(KEYEVENTF.UNICODE, 8) + KEYUP pair.
+    for _ in 0..n {
+        send_input_raw(8, 0, 0x0004);
+        send_input_raw(8, 0, 0x0002);
+    }
 }
 
 #[no_mangle]
@@ -183,15 +212,18 @@ pub unsafe extern "C" fn rs_define_key(input: *const c_char) -> c_int {
 }
 // ---- more parts moved out of the C# clone ----
 
-#[no_mangle]
-pub unsafe extern "C" fn rs_send_text(text: *const u16, len: c_int) -> c_int {
-    if text.is_null() || len <= 0 { return 0; }
-    let units = std::slice::from_raw_parts(text, len as usize);
+unsafe fn send_text_units(units: &[u16]) -> c_int {
     for &u in units {
         rs_send_unicode(u as i16, 0);
         rs_send_unicode(u as i16, 1);
     }
     1
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn rs_send_text(text: *const u16, len: c_int) -> c_int {
+    if text.is_null() || len <= 0 { return 0; }
+    send_text_units(std::slice::from_raw_parts(text, len as usize))
 }
 
 #[no_mangle]
@@ -351,30 +383,22 @@ unsafe fn finish(st: &ConvState, ops: &Ops, out: *mut u16, out_cap: c_int,
     n
 }
 
-/// The single conversion entry point. Returns the number of UTF-16 units in
-/// the out buffer (>= 0), or a negative value on capacity/marshalling failure.
-/// The out buffer is an op stream: see the OP_* constants above.
-#[no_mangle]
-pub unsafe extern "C" fn rs_convert_call(
-    vk: c_int, shift: c_int, ctrl: c_int, alt: c_int,
-    blob: *const c_char,
-    que_in: *const u16, que_len: c_int,
-    selected_index: c_int,
-    out: *mut u16, out_cap: c_int,
-    out_que: *mut u16, que_cap: c_int,
-) -> c_int {
-    if blob.is_null() || out.is_null() || out_que.is_null() { return -1; }
-    let text = match CStr::from_ptr(blob).to_str() { Ok(s) => s, Err(_) => return -1 };
-    let (shortcuts, keys, juks) = parse_conv_blob(text);
-    let mut ops = Ops { buf: Vec::new() };
-    let mut st = match CONV_STATE.lock() { Ok(g) => g, Err(p) => p.into_inner() };
-
+unsafe fn seed_queue(st: &mut ConvState, que_in: *const u16, que_len: c_int) {
     if st.que.is_empty() && !que_in.is_null() && que_len > 0 {
         st.que = std::slice::from_raw_parts(que_in, que_len as usize).to_vec();
     }
     if st.que.is_empty() { st.que = vec![QUE_SEED; 20]; }
     if st.que.len() > 20 { let n = st.que.len() - 20; st.que.drain(0..n); }
+}
 
+/// The conversion decision itself. Shared verbatim by both exports; it only
+/// mutates Rust-owned state and appends ops, never injects input.
+fn convert_key(
+    vk: c_int, shift: c_int, ctrl: c_int, alt: c_int,
+    shortcuts: &[ShortcutRow], keys: &[KeyRow], juks: &[JukRow],
+    st: &mut ConvState, selected_index: c_int,
+) -> Ops {
+    let mut ops = Ops { buf: Vec::new() };
     // Shortcut evaluation (modifier state is checked here, not in C#).
     if let Some(sc) = shortcuts.iter().find(|s| {
         s.vk == vk && (s.ctrl as c_int) == ctrl && (s.alt as c_int) == alt && (s.shift as c_int) == shift
@@ -384,7 +408,7 @@ pub unsafe extern "C" fn rs_convert_call(
         // delay bookkeeping is left untouched in both cases.
         if !toggle { st.que = vec![QUE_SEED; 20]; }
         ops.shortcut(sc.id, toggle);
-        return finish(&st, &ops, out, out_cap, out_que, que_cap);
+        return ops;
     }
 
     let mut flag = false;
@@ -506,9 +530,122 @@ pub unsafe extern "C" fn rs_convert_call(
     }
 
     if flag { ops.handled(); }
+    ops
+}
+
+/// Legacy op-stream export, kept for existing callers and parity tests.
+/// Returns the number of UTF-16 units written to `out` (negative on failure).
+#[no_mangle]
+pub unsafe extern "C" fn rs_convert_call(
+    vk: c_int, shift: c_int, ctrl: c_int, alt: c_int,
+    blob: *const c_char,
+    que_in: *const u16, que_len: c_int,
+    selected_index: c_int,
+    out: *mut u16, out_cap: c_int,
+    out_que: *mut u16, que_cap: c_int,
+) -> c_int {
+    if blob.is_null() || out.is_null() || out_que.is_null() { return -1; }
+    let text = match CStr::from_ptr(blob).to_str() { Ok(s) => s, Err(_) => return -1 };
+    let (shortcuts, keys, juks) = parse_conv_blob(text);
+    let mut st = match CONV_STATE.lock() { Ok(g) => g, Err(p) => p.into_inner() };
+    seed_queue(&mut st, que_in, que_len);
+    let ops = convert_key(vk, shift, ctrl, alt, &shortcuts, &keys, &juks, &mut st, selected_index);
     finish(&st, &ops, out, out_cap, out_que, que_cap)
 }
 
+/// Runs all non-UI ops through the same SendInput primitives used by the old
+/// C# replay loop. OP_SHORTCUT is deliberately left for the caller (WinForms).
+unsafe fn execute_ops(ops: &Ops) {
+    let b = &ops.buf;
+    let mut i = 0usize;
+    while i < b.len() {
+        match b[i] {
+            OP_TEXT => {
+                let len = b[i + 1] as usize;
+                if i + 2 + len <= b.len() { send_text_units(&b[i + 2..i + 2 + len]); }
+                i += 2 + len;
+            }
+            OP_VK => {
+                let vk = b[i + 1] as i16;
+                send_vk(vk, false);
+                send_vk(vk, true);
+                i += 2;
+            }
+            OP_UNI_BS => {
+                send_unicode_backspaces(b[i + 1] as usize);
+                i += 2;
+            }
+            OP_SHORTCUT => { i += 3; } // UI: C# sets comLayouts.SelectedIndex
+            OP_HANDLED => { i += 1; }
+            _ => break,
+        }
+    }
+}
+
+/// Single entry point for the low-level keyboard hook. Conversion, queue,
+/// delay state and every injected keystroke happen here; only UI work crosses
+/// back to C#.
+///
+/// `out_que` receives two NUL-terminated UTF-16 strings back to back: the
+/// (max 20 units) queue, then the UI op string (empty or `S<id><toggle>`,
+/// where toggle is '0'/'1'). The c_int return is 1 when the key is consumed,
+/// 0 when it should pass to the next hook, negative on failure.
+#[no_mangle]
+pub unsafe extern "C" fn rs_process_key(
+    vk: c_int, shift: c_int, ctrl: c_int, alt: c_int,
+    blob: *const c_char,
+    que_ptr: *const u16, que_len: c_int,
+    selected_index: c_int,
+    out_que: *mut u16, out_cap: c_int,
+) -> c_int {
+    if blob.is_null() || out_que.is_null() || out_cap < 2 { return -1; }
+    let text = match CStr::from_ptr(blob).to_str() { Ok(s) => s, Err(_) => return -1 };
+    let (shortcuts, keys, juks) = parse_conv_blob(text);
+    let mut st = match CONV_STATE.lock() { Ok(g) => g, Err(p) => p.into_inner() };
+    seed_queue(&mut st, que_ptr, que_len);
+    let ops = convert_key(vk, shift, ctrl, alt, &shortcuts, &keys, &juks, &mut st, selected_index);
+
+    // Build the UI-only op string and the handled flag from the same ops that
+    // are about to be injected. No text/VK/backspace op ever reaches C#.
+    let mut ui = String::new();
+    let mut handled = false;
+    let mut j = 0usize;
+    while j < ops.buf.len() {
+        match ops.buf[j] {
+            OP_TEXT => { handled = true; j += 2 + ops.buf[j + 1] as usize; }
+            OP_VK => { j += 2; }
+            OP_UNI_BS => { j += 2; }
+            OP_SHORTCUT => {
+                handled = true;
+                let id = ops.buf[j + 1] as i32;
+                let toggle = ops.buf[j + 2] != 0;
+                if id >= 0 { ui = format!("S{}{}", id, if toggle { '1' } else { '0' }); }
+                j += 3;
+            }
+            OP_HANDLED => { handled = true; j += 1; }
+            _ => break,
+        }
+    }
+    let ui_units: Vec<u16> = ui.encode_utf16().collect();
+    let que_snapshot = st.que.clone();
+    drop(st); // never hold the state mutex while calling SendInput
+
+    if que_snapshot.len() + 1 + ui_units.len() + 1 > out_cap.max(0) as usize { return -2; }
+
+    execute_ops(&ops);
+
+    let mut at = 0usize;
+    ptr::copy_nonoverlapping(que_snapshot.as_ptr(), out_que.add(at), que_snapshot.len());
+    at += que_snapshot.len();
+    *out_que.add(at) = 0;
+    at += 1;
+    if !ui_units.is_empty() {
+        ptr::copy_nonoverlapping(ui_units.as_ptr(), out_que.add(at), ui_units.len());
+        at += ui_units.len();
+    }
+    *out_que.add(at) = 0;
+    if handled { 1 } else { 0 }
+}
 // Extended shortcut matcher: also reports whether the shortcut would toggle
 // the current layout off (selected_index == id + 1).
 #[no_mangle]

@@ -768,19 +768,98 @@ public class frmMain : Form
 		}
 	}
 
+	internal int SelectedLayoutId()
+	{
+		if (comLayouts.SelectedItem is LayoutComboItem item)
+		{
+			return item.Id;
+		}
+		return comLayouts.SelectedIndex - 1;
+	}
+
+	internal void SelectLayoutById(int id)
+	{
+		if (id < 0)
+		{
+			if (comLayouts.Items.Count > 0) comLayouts.SelectedIndex = 0;
+			return;
+		}
+		for (int i = 0; i < comLayouts.Items.Count; i++)
+		{
+			if (comLayouts.Items[i] is LayoutComboItem item && item.Id == id)
+			{
+				comLayouts.SelectedIndex = i;
+				return;
+			}
+		}
+		if (comLayouts.Items.Count > 0) comLayouts.SelectedIndex = 0;
+	}
+
+	internal void RefreshEnabledLayouts()
+	{
+		if (modKeyboard.Layout == null || modKeyboard.Layout.Length == 0) return;
+		int prevId = SelectedLayoutId();
+		bool[] enabled = AppSettings.ResolveEnabledLayouts(modKeyboard.Layout.Length);
+
+		comLayouts.BeginUpdate();
+		try
+		{
+			comLayouts.Items.Clear();
+			comLayouts.Items.Add("English");
+			for (int i = 0; i < modKeyboard.Layout.Length; i++)
+			{
+				if (i < enabled.Length && enabled[i])
+				{
+					comLayouts.Items.Add(new LayoutComboItem(i, modKeyboard.Layout[i].Name));
+				}
+			}
+		}
+		finally
+		{
+			comLayouts.EndUpdate();
+		}
+
+		foreach (ToolStripItem item in NotifyMenu.Items)
+		{
+			if (item.Tag is int tag && tag >= 2)
+			{
+				int id = tag - 2;
+				item.Visible = id >= 0 && id < enabled.Length && enabled[id];
+			}
+		}
+
+		if (prevId >= 0 && prevId < enabled.Length && enabled[prevId])
+		{
+			SelectLayoutById(prevId);
+		}
+		else if (comLayouts.Items.Count > 0)
+		{
+			comLayouts.SelectedIndex = 0;
+		}
+	}
+
 	/// <summary>Shared by the tray icon and the picture box on the top bar.</summary>
 	private void ToggleLayout()
 	{
 		try
 		{
-			if (comLayouts.SelectedIndex == 0)
+			if (SelectedLayoutId() < 0)
 			{
-				comLayouts.SelectedIndex = Math.Max(0, Math.Min(comLayouts.Items.Count - 1, modKeyboard.defLayout));
-				if (modKeyboard.defLayout >= 1 && modKeyboard.defLayout <= modKeyboard.Layout.Length) { mHandleInfo.AddInfo(modKeyboard.GetForegroundWindow(), modKeyboard.Layout[modKeyboard.defLayout - 1]); }
+				int targetId = modKeyboard.defLayout - 1;
+				if (targetId < 0 && comLayouts.Items.Count > 1 && comLayouts.Items[1] is LayoutComboItem first)
+				{
+					targetId = first.Id;
+				}
+				SelectLayoutById(targetId);
+				int activeId = SelectedLayoutId();
+				if (activeId >= 0 && activeId < modKeyboard.Layout.Length)
+				{
+					mHandleInfo.AddInfo(modKeyboard.GetForegroundWindow(), modKeyboard.Layout[activeId]);
+				}
 			}
 			else
 			{
-				comLayouts.SelectedIndex = 0;
+				SelectLayoutById(-1);
 			}
 		}
 		catch (Exception ex)
@@ -823,7 +902,8 @@ public class frmMain : Form
 			{
 				int id = modKeyboard.ForegroundLayoutId(hwnd);
 				modKeyboard.ApplyingForeground = true;
-				comLayouts.SelectedIndex = id >= 0 ? id + 1 : (modKeyboard.ManualLayout >= 0 ? modKeyboard.ManualLayout : modKeyboard.defLayout);
+				int target = id >= 0 ? id : (modKeyboard.ManualLayout >= 0 ? modKeyboard.ManualLayout - 1 : modKeyboard.defLayout - 1);
+				SelectLayoutById(target);
 				modKeyboard.ApplyingForeground = false;
 			}
 		}
@@ -887,15 +967,24 @@ public class frmMain : Form
 		NotifyMenu.Items.Insert(0, value);
 		NotifyMenu.Items.Insert(0, toolStripMenuItem);
 		modFindLayouts.Find();
+		if (!AppSettings.Onboarded)
+		{
+			using (Welcome welcome = new Welcome())
+			{
+				welcome.ShowDialog(this);
+			}
+			Theme.Apply(this);
+		}
+		RefreshEnabledLayouts();
 		Top = 0;
 		Height = 26;
 		// PATCH: event-driven foreground layout switching replaces the polling timer.
 		try
 		{
 			int remembered = modKeyboard.ForegroundLayoutId(new IntPtr(modKeyboard.GetForegroundWindow()));
-			if (remembered >= 0 && remembered < comLayouts.Items.Count - 1)
+			if (remembered >= 0 && remembered < modKeyboard.Layout.Length)
 			{
-				comLayouts.SelectedIndex = remembered + 1;
+				SelectLayoutById(remembered);
 			}
 		}
 		catch (Exception ex)
@@ -1036,12 +1125,13 @@ public class frmMain : Form
 	{
 		checked
 		{
+			int layoutId = SelectedLayoutId();
 			if (!modKeyboard.ApplyingForeground)
 			{
-				modKeyboard.ManualLayout = comLayouts.SelectedIndex;
+				modKeyboard.ManualLayout = layoutId + 1;
 				try { mHandleInfo.RemoveInfo(modKeyboard.GetForegroundWindow()); } catch (Exception) { }
 			}
-			modKeyboard.curLayout = comLayouts.SelectedIndex - 1;
+			modKeyboard.curLayout = layoutId;
 			if (modKeyboard.curLayout != -1)
 			{
 				string iconPath = myFunctions.VerifyPath(MyProject.Application.Info.DirectoryPath) + "Icons\\" + modKeyboard.Layout[modKeyboard.curLayout].IconName + ".ico";
@@ -1078,15 +1168,15 @@ public class frmMain : Form
 			{
 				SetFallbackIcon();
 			}
-			if (comLayouts.SelectedIndex != 0)
+			if (SelectedLayoutId() >= 0)
 			{
-				modKeyboard.defLayout = comLayouts.SelectedIndex;
+				modKeyboard.defLayout = SelectedLayoutId() + 1;
 			}
 			foreach (ToolStripItem item in NotifyMenu.Items)
 			{
 				if (item.Tag != null && item is ToolStripMenuItem menuItem)
 				{
-					menuItem.Checked = Operators.ConditionalCompareObjectEqual(item.Tag, comLayouts.SelectedIndex + 1, TextCompare: false);
+					menuItem.Checked = Operators.ConditionalCompareObjectEqual(item.Tag, SelectedLayoutId() + 2, TextCompare: false);
 				}
 			}
 		}
@@ -1096,7 +1186,7 @@ public class frmMain : Form
 	{
 		if (Operators.ConditionalCompareObjectNotEqual(e.ClickedItem.Tag, null, TextCompare: false))
 		{
-			comLayouts.SelectedIndex = Conversions.ToInteger(Operators.SubtractObject(e.ClickedItem.Tag, 1));
+			SelectLayoutById(Conversions.ToInteger(Operators.SubtractObject(e.ClickedItem.Tag, 2)));
 		}
 	}
 
@@ -1198,10 +1288,7 @@ public class frmMain : Form
 			{
 				return;
 			}
-			if (MessageBox.Show(this, "A newer version of Bijoy Bayanno is available (" + info.Tag + "). Download it now?", "Update available", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
-			{
-				Updater.OpenRelease(info);
-			}
+			UpdateDialog.Show(this, false);
 		}
 		catch (Exception)
 		{

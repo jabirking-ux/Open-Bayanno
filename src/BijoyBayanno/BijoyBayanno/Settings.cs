@@ -78,6 +78,96 @@ internal static class AppSettings
 		return 7;
 	}
 
+	/// <summary>REG_SZ "True" once the first-run wizard has been completed.</summary>
+	public static bool Onboarded
+	{
+		get { return ReadBool("Onboarded", false); }
+		set { WriteBool("Onboarded", value); }
+	}
+
+	/// <summary>
+	/// REG_SZ comma-separated layout IDs enabled in the top bar (e.g. "0,1,2").
+	/// A missing or empty value means "no restriction" so existing installs keep
+	/// every layout exactly as before.
+	/// </summary>
+	public static string EnabledLayouts
+	{
+		get
+		{
+			object raw = Get("EnabledLayouts");
+			return raw == null ? "" : raw.ToString();
+		}
+		set { Set("EnabledLayouts", value ?? "", RegistryValueKind.String); }
+	}
+
+	/// <summary>
+	/// Resolves EnabledLayouts into a per-layout flag array. Missing, malformed or
+	/// empty values enable everything: a typo must never hide every layout.
+	/// </summary>
+	internal static bool[] ResolveEnabledLayouts(int count)
+	{
+		bool[] enabled = new bool[Math.Max(count, 0)];
+		if (enabled.Length == 0) return enabled;
+		string value = EnabledLayouts;
+		if (string.IsNullOrWhiteSpace(value))
+		{
+			for (int i = 0; i < enabled.Length; i++) enabled[i] = true;
+			return enabled;
+		}
+		bool any = false;
+		foreach (string part in value.Split(','))
+		{
+			int id;
+			if (!int.TryParse(part.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out id)) continue;
+			if (id < 0 || id >= enabled.Length) continue;
+			enabled[id] = true;
+			any = true;
+		}
+		// A value that names no valid layout is treated as unset (safety).
+		if (!any) for (int i = 0; i < enabled.Length; i++) enabled[i] = true;
+		return enabled;
+	}
+
+	/// <summary>Lightweight cache used by the "What's new" dialog when GitHub is offline.</summary>
+	public static string LastReleaseTag
+	{
+		get { return Get("LastReleaseTag")?.ToString() ?? ""; }
+		set { Set("LastReleaseTag", value ?? "", RegistryValueKind.String); }
+	}
+
+	public static string LastReleasePublished
+	{
+		get { return Get("LastReleasePublished")?.ToString() ?? ""; }
+		set { Set("LastReleasePublished", value ?? "", RegistryValueKind.String); }
+	}
+
+	public static string LastReleaseUrl
+	{
+		get { return Get("LastReleaseUrl")?.ToString() ?? ""; }
+		set { Set("LastReleaseUrl", value ?? "", RegistryValueKind.String); }
+	}
+
+	public static string LastReleaseNotes
+	{
+		get { return Get("LastReleaseNotes")?.ToString() ?? ""; }
+		set
+		{
+			string notes = value ?? "";
+			if (notes.Length > 12000) notes = notes.Substring(0, 12000);
+			Set("LastReleaseNotes", notes, RegistryValueKind.String);
+		}
+	}
+
+	/// <summary>Stores the details of a successful release check for offline viewing.</summary>
+	internal static void CacheRelease(ReleaseInfo info)
+	{
+		if (info == null) return;
+		LastReleaseTag = info.Tag ?? "";
+		LastReleasePublished = info.Published ?? "";
+		LastReleaseUrl = info.ReleaseUrl ?? Updater.ReleasePage;
+		LastReleaseNotes = info.Notes ?? "";
+	}
+
 	/// <summary>Restores every setting owned by this file plus the theme to its default.</summary>
 	internal static void Reset()
 	{

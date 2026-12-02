@@ -148,13 +148,6 @@ internal sealed class modKeyboard
 		}
 	}
 
-	// Op codes returned by rs_convert_call (see Rust bridge for the producer).
-	private const char OpText = (char)0xE000;
-	private const char OpVk = (char)0xE001;
-	private const char OpUnicodeBackspace = (char)0xE002;
-	private const char OpShortcut = (char)0xE003;
-	private const char OpHandled = (char)0xE004;
-
 	// Only the current layout is serialized for the Rust conversion engine.
 	// This is glue over existing clsLayouts data; all decisions are made in Rust.
 	private static string ConversionBlob(clsLayouts cur)
@@ -179,79 +172,12 @@ internal sealed class modKeyboard
 		return sb.ToString();
 	}
 
-	// Replays the Rust op stream. Only SendKey / SendInput and the WinForms
-	// combo update stay in C#; no conversion state is kept here.
-	private static bool ExecuteOps(string ops)
+	// Single Rust call per key stroke. The bridge converts, updates the queue
+	// and all delay state, and injects text / VK / backspaces itself. The only
+	// payload coming back is UI work: S<id><toggle> for a layout shortcut.
+	private static bool ProcessKey(int vk)
 	{
 		bool handled = false;
-		int i = 0;
-		while (i < ops.Length)
-		{
-			char op = ops[i++];
-			if (op == OpText)
-			{
-				int len = ops[i++];
-				SendKey(ops.Substring(i, len));
-				i += len;
-				handled = true;
-			}
-			else if (op == OpVk)
-			{
-				short vk = (short)ops[i++];
-				Pass = true;
-				DoKeyBoardA((NativeMethods.KEYEVENTF)0, vk);
-				DoKeyBoardA(NativeMethods.KEYEVENTF.KEYUP, vk);
-				Pass = false;
-			}
-			else if (op == OpUnicodeBackspace)
-			{
-				int count = ops[i++];
-				for (int k = 0; k < count; k++)
-				{
-					Pass = true;
-					DoKeyBoardA(NativeMethods.KEYEVENTF.UNICODE, 8);
-					DoKeyBoardA(NativeMethods.KEYEVENTF.KEYUP, 8);
-					Pass = false;
-				}
-			}
-			else if (op == OpHandled)
-			{
-				handled = true;
-			}
-			else if (op == OpShortcut)
-			{
-				int id = ops[i++];
-				bool toggle = ops[i++] != 0;
-				ApplyShortcut(id, toggle);
-				handled = true;
-			}
-			else
-			{
-				break;
-			}
-		}
-		return handled;
-	}
-
-	private static void ApplyShortcut(int id, bool toggle)
-	{
-		if (Layout == null || id < 0 || id >= Layout.Length) return;
-		if (toggle)
-		{
-			defLayout = MyProject.Forms.frmMain.comLayouts.SelectedIndex;
-			mHandleInfo.RemoveInfo(GetForegroundWindow());
-			MyProject.Forms.frmMain.comLayouts.SelectedIndex = 0;
-		}
-		else
-		{
-			MyProject.Forms.frmMain.comLayouts.SelectedIndex = id + 1;
-			mHandleInfo.AddInfo(GetForegroundWindow(), Layout[id]);
-		}
-	}
-
-	public static bool IsHooked(ref KBDLLHOOKSTRUCT Hookstruct)
-	{
-		bool result = false;
 		try
 		{
 			if (Layout == null) return false;
@@ -259,23 +185,50 @@ internal sealed class modKeyboard
 			// Shortcut evaluation must still run when no layout is active.
 			string blob = cur != null && cur.Key != null && cur.Key.Count > 0 ? ConversionBlob(cur) : (ShortcutBlob ?? "");
 			string newQue;
-			string ops = RustBridge.ConvertCall(Hookstruct.vkCode,
-				MyProject.Computer.Keyboard.ShiftKeyDown,
-				MyProject.Computer.Keyboard.CtrlKeyDown,
-				MyProject.Computer.Keyboard.AltKeyDown,
-				blob, Que,
-				MyProject.Forms.frmMain.comLayouts.SelectedIndex, out newQue);
+			string uiOps;
+			int selectedIndex = MyProject.Forms.frmMain.SelectedLayoutId() + 1;
+			Pass = true;
+			try
+			{
+				handled = RustBridge.ProcessKey(vk,
+					MyProject.Computer.Keyboard.ShiftKeyDown,
+					MyProject.Computer.Keyboard.CtrlKeyDown,
+					MyProject.Computer.Keyboard.AltKeyDown,
+					blob, Que, selectedIndex, out newQue, out uiOps);
+			}
+			finally
+			{
+				Pass = false;
+			}
 			Que = newQue;
-			if (string.IsNullOrEmpty(ops)) return false;
-			result = ExecuteOps(ops);
-			ConversionLogger.Log("vk=" + Hookstruct.vkCode + " ops=" + ops);
+			if (!string.IsNullOrEmpty(uiOps) && uiOps[0] == 'S')
+			{
+				int i = 1;
+				int id = 0;
+				while (i < uiOps.Length && uiOps[i] >= '0' && uiOps[i] <= '9')
+				{
+					id = id * 10 + (uiOps[i] - '0');
+					i++;
+				}
+				bool toggle = i < uiOps.Length && uiOps[i] == '1';
+				if (id >= 0 && id < Layout.Length)
+				{
+					MyProject.Forms.frmMain.SelectLayoutById(toggle ? -1 : id);
+				}
+			}
+			ConversionLogger.Log("vk=" + vk + " ui=" + (uiOps ?? "") + " handled=" + handled);
 		}
 		catch (Exception ex3)
 		{
 			ProjectData.SetProjectError(ex3);
 			ProjectData.ClearProjectError();
 		}
-		return result;
+		return handled;
+	}
+
+	public static bool IsHooked(ref KBDLLHOOKSTRUCT Hookstruct)
+	{
+		return ProcessKey(Hookstruct.vkCode);
 	}
 
 	private static void SendKey(string Text)
@@ -321,7 +274,9 @@ internal sealed class modKeyboard
 		if ((Code == 0 && wParam == 256) & !Pass)
 		{
 			Debug.WriteLine("Calling IsHooked");
-			if (IsHooked(ref lParam))
+			// One Rust call owns conversion, state and all key injection. Only a
+			// layout-shortcut UI op is applied here.
+			if (ProcessKey(lParam.vkCode))
 			{
 				return 1;
 			}

@@ -10,6 +10,23 @@ using Microsoft.VisualBasic.FileIO;
 
 namespace BijoyBayanno;
 
+internal sealed class LayoutComboItem
+{
+	internal readonly int Id;
+	internal readonly string Name;
+
+	internal LayoutComboItem(int id, string name)
+	{
+		Id = id;
+		Name = name ?? "";
+	}
+
+	public override string ToString()
+	{
+		return Name;
+	}
+}
+
 [StandardModule]
 internal sealed class modFindLayouts
 {
@@ -46,7 +63,8 @@ internal sealed class modFindLayouts
 				modKeyboard.Layout[num2].Init(files[num2]);
 				try { System.IO.File.WriteAllText("C:\\Users\\User\\Documents\\Open Bayanno\\_runtime\\bridge-status.txt", "keys=" + modKeyboard.Layout[num2].Key.Count + ";juks=" + modKeyboard.Layout[num2].Juk.Count + ";blobNull=" + (modKeyboard.Layout[num2].JukBlob == null)); } catch { }
 				modKeyboard.Layout[num2].Path = files[num2];
-				MyProject.Forms.frmMain.comLayouts.Items.Add(modKeyboard.Layout[num2].Name);
+				modKeyboard.Layout[num2].ID = num2;
+				MyProject.Forms.frmMain.comLayouts.Items.Add(new LayoutComboItem(num2, modKeyboard.Layout[num2].Name));
 				ToolStripMenuItem toolStripMenuItem = new ToolStripMenuItem();
 				toolStripMenuItem.Text = modKeyboard.Layout[num2].Name;
 				try

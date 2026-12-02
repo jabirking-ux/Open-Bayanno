@@ -114,6 +114,8 @@ public class frmOptions : Form
 	private Label lblUpdateInterval;
 	private ComboBox cboUpdateInterval;
 	private Button btnCheckUpdates;
+	private Button btnWhatsNew;
+	private Button btnSetupWizard;
 	private Button btnResetSettings;
 	private Button btnRemoveLicense;
 
@@ -1302,19 +1304,38 @@ public class frmOptions : Form
 		btnCheckUpdates.UseVisualStyleBackColor = true;
 		btnCheckUpdates.Click += btnCheckUpdates_Click;
 
+		btnWhatsNew = new Button();
+		btnWhatsNew.Location = new System.Drawing.Point(170, 421);
+		btnWhatsNew.Name = "btnWhatsNew";
+		btnWhatsNew.Size = new System.Drawing.Size(150, 23);
+		btnWhatsNew.TabIndex = 11;
+		btnWhatsNew.Text = "What's New...";
+		btnWhatsNew.UseVisualStyleBackColor = true;
+		btnWhatsNew.Click += btnWhatsNew_Click;
+
+		btnSetupWizard = new Button();
+		btnSetupWizard.Location = new System.Drawing.Point(10, 452);
+		btnSetupWizard.Name = "btnSetupWizard";
+		btnSetupWizard.Size = new System.Drawing.Size(150, 23);
+		btnSetupWizard.TabIndex = 12;
+		btnSetupWizard.Text = "Setup Wizard...";
+		btnSetupWizard.UseVisualStyleBackColor = true;
+		btnSetupWizard.Click += btnSetupWizard_Click;
+
 		btnResetSettings = new Button();
-		btnResetSettings.Location = new System.Drawing.Point(170, 421);
+		btnResetSettings.Location = new System.Drawing.Point(170, 452);
 		btnResetSettings.Name = "btnResetSettings";
 		btnResetSettings.Size = new System.Drawing.Size(150, 23);
-		btnResetSettings.TabIndex = 11;
+		btnResetSettings.TabIndex = 13;
 		btnResetSettings.Text = "Reset settings";
 		btnResetSettings.UseVisualStyleBackColor = true;
 		btnResetSettings.Click += btnResetSettings_Click;
+
 		btnRemoveLicense = new Button();
-		btnRemoveLicense.Location = new System.Drawing.Point(10, 452);
+		btnRemoveLicense.Location = new System.Drawing.Point(10, 483);
 		btnRemoveLicense.Name = "btnRemoveLicense";
 		btnRemoveLicense.Size = new System.Drawing.Size(150, 23);
-		btnRemoveLicense.TabIndex = 12;
+		btnRemoveLicense.TabIndex = 14;
 		btnRemoveLicense.Text = "Remove License";
 		btnRemoveLicense.UseVisualStyleBackColor = true;
 		btnRemoveLicense.Click += btnRemoveLicense_Click;
@@ -1325,6 +1346,8 @@ public class frmOptions : Form
 		TabPage1.Controls.Add(cboUpdateInterval);
 		TabPage1.Controls.Add(chkDebugLog);
 		TabPage1.Controls.Add(btnCheckUpdates);
+		TabPage1.Controls.Add(btnWhatsNew);
+		TabPage1.Controls.Add(btnSetupWizard);
 		TabPage1.Controls.Add(btnResetSettings);
 		TabPage1.Controls.Add(btnRemoveLicense);
 	}
@@ -1350,29 +1373,30 @@ public class frmOptions : Form
 	/// <summary>Manual check works even when the opt-in automatic check is off.</summary>
 	private void btnCheckUpdates_Click(object sender, EventArgs e)
 	{
-		Cursor previous = Cursor.Current;
-		Cursor.Current = Cursors.WaitCursor;
-		try
+		UpdateDialog.Show(this, false);
+	}
+
+	private void btnWhatsNew_Click(object sender, EventArgs e)
+	{
+		UpdateDialog.Show(this, true);
+	}
+
+	private void btnSetupWizard_Click(object sender, EventArgs e)
+	{
+		using (Welcome welcome = new Welcome())
 		{
-			ReleaseInfo info;
-			if (!Updater.TryFetch(out info) || info == null)
-			{
-				Interaction.MsgBox("Could not check for updates. Please check your connection and try again.", MsgBoxStyle.Information, "Check for Updates");
-				return;
-			}
-			if (!Updater.IsNewer(info))
-			{
-				Interaction.MsgBox("You are up to date (version " + Updater.CurrentVersion + ").", MsgBoxStyle.Information, "Check for Updates");
-				return;
-			}
-			if (Interaction.MsgBox("A newer version is available: " + info.Tag + ". Download it now?", MsgBoxStyle.YesNo | MsgBoxStyle.Information, "Check for Updates") == MsgBoxResult.Yes)
-			{
-				Updater.OpenRelease(info);
-			}
+			welcome.ShowDialog(this);
 		}
-		finally
+		_themeLoading = true;
+		cboTheme.SelectedIndex = (int)Theme.Mode;
+		_themeLoading = false;
+		Theme.Apply(this);
+		MyProject.Forms.frmMain.RefreshEnabledLayouts();
+		comLayouts.Items.Clear();
+		int count = MyProject.Forms.frmMain.comLayouts.Items.Count - 1;
+		for (int i = 1; i <= count; i++)
 		{
-			Cursor.Current = previous;
+			comLayouts.Items.Add(MyProject.Forms.frmMain.comLayouts.Items[i]);
 		}
 	}
 
@@ -1523,7 +1547,7 @@ public class frmOptions : Form
 		chkAlt.Enabled = comLayouts.Text.Length > 1;
 		chkCtrl.Enabled = comLayouts.Text.Length > 1;
 		chkShift.Enabled = comLayouts.Text.Length > 1;
-		WorkLay = modKeyboard.Layout[comLayouts.SelectedIndex];
+		WorkLay = (comLayouts.SelectedItem is LayoutComboItem item) ? modKeyboard.Layout[item.Id] : modKeyboard.Layout[comLayouts.SelectedIndex];
 		chkAlt.Checked = WorkLay.Shortcut.Alt;
 		chkCtrl.Checked = WorkLay.Shortcut.Ctrl;
 		chkShift.Checked = WorkLay.Shortcut.Shift;

@@ -4733,7 +4733,7 @@ public class frmLayoutCreator : Form
 	private void btnEdit_Click(object sender, EventArgs e)
 	{
 		btnCancel.Enabled = true;
-		WorkLay = modKeyboard.Layout[comLayouts.SelectedIndex];
+		WorkLay = (comLayouts.SelectedItem is LayoutComboItem item) ? modKeyboard.Layout[item.Id] : modKeyboard.Layout[comLayouts.SelectedIndex];
 		chkAlt.Enabled = true;
 		chkCtrl.Enabled = true;
 		chkShift.Enabled = true;

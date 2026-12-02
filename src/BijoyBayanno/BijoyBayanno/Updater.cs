@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Globalization;
 using System.Net.Http;
+using System.Text;
 using System.Threading.Tasks;
 
 namespace BijoyBayanno;
@@ -13,6 +14,10 @@ internal sealed class ReleaseInfo
 	internal string DownloadUrl { get; set; }
 	internal string ReleaseUrl { get; set; }
 	internal Version Version { get; set; }
+	/// <summary>Human-readable published date from the GitHub API.</summary>
+	internal string Published { get; set; }
+	/// <summary>Plain-text release notes (the API "body" field).</summary>
+	internal string Notes { get; set; }
 }
 
 /// <summary>
@@ -60,30 +65,60 @@ internal static class Updater
 	/// </summary>
 	internal static bool TryFetch(out ReleaseInfo info)
 	{
-		info = null;
+		info = FetchLatest();
+		if (info == null)
+		{
+			return false;
+		}
+		AppSettings.LastUpdateCheck = DateTime.UtcNow; // only a successful check resets the timer
+		AppSettings.CacheRelease(info);
+		return true;
+	}
+
+	/// <summary>
+	/// Detailed release lookup: tag, published date and the plain-text release
+	/// notes from releases/latest. Uses the same 3s timeout and no new packages.
+	/// Returns null on any network or parse failure.
+	/// </summary>
+	internal static ReleaseInfo FetchLatest()
+	{
 		try
 		{
 			// Task.Run keeps any UI SynchronizationContext out of the HTTP continuation.
 			Task<string> request = Task.Run(() => GetJsonAsync());
 			if (!request.Wait(TimeSpan.FromMilliseconds(3200)))
 			{
-				return false;
+				return null;
 			}
 			string json = request.GetAwaiter().GetResult();
 			ReleaseInfo parsed = Parse(json);
-			if (parsed == null || parsed.Version == null)
-			{
-				return false;
-			}
-			info = parsed;
-			AppSettings.LastUpdateCheck = DateTime.UtcNow; // only a successful check resets the timer
-			return true;
+			return parsed != null && parsed.Version != null ? parsed : null;
 		}
 		catch (Exception)
 		{
 			// Offline, rate limited, DNS failure or malformed response: fail silently.
-			return false;
+			return null;
 		}
+	}
+
+	/// <summary>Rebuilds the last successful check from the registry cache.</summary>
+	internal static ReleaseInfo GetCached()
+	{
+		string tag = AppSettings.LastReleaseTag;
+		if (string.IsNullOrWhiteSpace(tag))
+		{
+			return null;
+		}
+		Version version;
+		TryParseVersion(tag, out version);
+		return new ReleaseInfo
+		{
+			Tag = tag,
+			Version = version,
+			Published = AppSettings.LastReleasePublished,
+			Notes = AppSettings.LastReleaseNotes,
+			ReleaseUrl = string.IsNullOrEmpty(AppSettings.LastReleaseUrl) ? ReleasePage : AppSettings.LastReleaseUrl
+		};
 	}
 
 	/// <summary>True only when the tag parses and is newer than this assembly.</summary>
@@ -176,13 +211,32 @@ internal static class Updater
 			}
 		}
 
+		string publishedRaw = ExtractString(json, "published_at", 0);
+		string notes = ExtractString(json, "body", 0) ?? "";
 		return new ReleaseInfo
 		{
 			Tag = tag,
 			Version = version,
 			DownloadUrl = download,
-			ReleaseUrl = string.IsNullOrEmpty(releaseUrl) ? ReleasePage : releaseUrl
+			ReleaseUrl = string.IsNullOrEmpty(releaseUrl) ? ReleasePage : releaseUrl,
+			Published = FormatPublished(publishedRaw),
+			Notes = notes.Trim()
 		};
+	}
+
+	private static string FormatPublished(string iso)
+	{
+		if (string.IsNullOrEmpty(iso))
+		{
+			return "";
+		}
+		DateTime parsed;
+		if (DateTime.TryParse(iso, CultureInfo.InvariantCulture,
+			DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out parsed))
+		{
+			return parsed.ToString("dd MMM yyyy", CultureInfo.InvariantCulture);
+		}
+		return iso;
 	}
 
 	/// <summary>Minimal JSON string extraction for a simple key/string response.</summary>
@@ -195,7 +249,7 @@ internal static class Updater
 	private static string ExtractString(string json, string key, int startIndex, out int endIndex)
 	{
 		endIndex = startIndex;
-		string needle = """ + key + """;
+		string needle = "\"" + key + "\"";
 		int keyIndex = json.IndexOf(needle, startIndex, StringComparison.Ordinal);
 		if (keyIndex < 0)
 		{
@@ -208,6 +262,11 @@ internal static class Updater
 		}
 		int open = json.IndexOf('"', colon + 1);
 		if (open < 0 || open > colon + 32)
+		{
+			return null;
+		}
+		string head = json.Substring(colon + 1, open - colon - 1);
+		if (head.IndexOf("null", StringComparison.OrdinalIgnoreCase) >= 0)
 		{
 			return null;
 		}
@@ -242,9 +301,48 @@ internal static class Updater
 		return -1;
 	}
 
+	/// <summary>Decodes the JSON escapes GitHub uses in release notes.</summary>
 	private static string Unescape(string text)
 	{
-		return text.Replace("\\/", "/").Replace("\\\"", "\"");
+		StringBuilder result = new StringBuilder(text.Length);
+		for (int i = 0; i < text.Length; i++)
+		{
+			char c = text[i];
+			if (c != '\\' || i + 1 >= text.Length)
+			{
+				result.Append(c);
+				continue;
+			}
+			char next = text[++i];
+			switch (next)
+			{
+				case 'n': result.Append('\n'); break;
+				case 'r': result.Append('\r'); break;
+				case 't': result.Append('\t'); break;
+				case 'b': result.Append('\b'); break;
+				case 'f': result.Append('\f'); break;
+				case '/': result.Append('/'); break;
+				case '\\': result.Append('\\'); break;
+				case '"': result.Append('"'); break;
+				case 'u':
+					if (i + 4 < text.Length)
+					{
+						int code;
+						if (int.TryParse(text.Substring(i + 1, 4), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out code))
+						{
+							result.Append((char)code);
+							i += 4;
+							break;
+						}
+					}
+					result.Append('u');
+					break;
+				default:
+					result.Append('\\').Append(next);
+					break;
+			}
+		}
+		return result.ToString();
 	}
 
 	private static bool TryParseVersion(string tag, out Version version)

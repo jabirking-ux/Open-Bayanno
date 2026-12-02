@@ -43,6 +43,14 @@ internal static class RustBridge
         [MarshalAs(UnmanagedType.LPStr)] string blob, IntPtr que, int queLength, int selectedIndex,
         IntPtr output, int capacity, IntPtr newQue, int queCapacity);
 
+    // New single-call hook path. outBuffer holds two NUL-terminated UTF-16
+    // strings: the queue, then the UI-only op string ("" or "S<id><toggle>").
+    // Return: 1 = key consumed, 0 = pass through, <0 = failure.
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
+    private static extern int rs_process_key(int vk, int shift, int ctrl, int alt,
+        [MarshalAs(UnmanagedType.LPStr)] string blob, IntPtr que, int queLength, int selectedIndex,
+        IntPtr outBuffer, int capacity);
+
     [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
     private static extern int rs_delay_key_get();
     [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)]
@@ -250,6 +258,39 @@ internal static class RustBridge
             Marshal.FreeHGlobal(pq);
             Marshal.FreeHGlobal(po);
             Marshal.FreeHGlobal(pqo);
+        }
+    }
+
+
+    // One call per key stroke: Rust converts, updates queue/delay state and
+    // injects text/VK/backspaces. Returns handled; uiOps is the only payload
+    // left for the WinForms layer (S<id><toggle> for a layout shortcut).
+    public static bool ProcessKey(int vk, bool shift, bool ctrl, bool alt, string blob, string queue,
+        int selectedIndex, out string newQueue, out string uiOps)
+    {
+        int qLen;
+        IntPtr pq = AllocUtf16(queue ?? "", out qLen);
+        const int Capacity = 64; // queue (<=20) + NUL + UI op + NUL
+        IntPtr pOut = Marshal.AllocHGlobal(Capacity * 2);
+        try
+        {
+            int handled = rs_process_key(vk, shift ? 1 : 0, ctrl ? 1 : 0, alt ? 1 : 0,
+                blob ?? "", pq, qLen, selectedIndex, pOut, Capacity);
+            if (handled < 0)
+            {
+                newQueue = queue;
+                uiOps = "";
+                return false;
+            }
+            newQueue = ReadTerminatedUtf16(pOut, Capacity);
+            int offset = newQueue.Length + 1;
+            uiOps = offset < Capacity ? ReadTerminatedUtf16(IntPtr.Add(pOut, offset * 2), Capacity - offset) : "";
+            return handled != 0;
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(pq);
+            Marshal.FreeHGlobal(pOut);
         }
     }
 
