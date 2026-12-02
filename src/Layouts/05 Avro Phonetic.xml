@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Layout>
-  <Name>Phonetic</Name>
+  <Name>Avro Phonetic</Name>
   <IconName>Unicode</IconName>
   <Shortcut>
     <Alt>True</Alt>
@@ -14,4 +14,7 @@
       <Shift>আ</Shift>
     </Key>
   </Keys>
+  <Juks>
+    <Juk Key="a">আ</Juk>
+  </Juks>
 </Layout>

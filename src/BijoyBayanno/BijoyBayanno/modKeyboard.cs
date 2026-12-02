@@ -153,7 +153,7 @@ internal sealed class modKeyboard
 	private static string ConversionBlob(clsLayouts cur)
 	{
 		StringBuilder sb = new StringBuilder();
-		if (string.Equals(cur.Name, "Phonetic", StringComparison.OrdinalIgnoreCase)) sb.Append("P\t1\n");
+		if ((cur.Name != null && cur.Name.EndsWith("Phonetic", StringComparison.OrdinalIgnoreCase))) sb.Append("P\t1\n");
 		sb.Append(ShortcutBlob ?? "");
 		if (cur.Key != null)
 		{

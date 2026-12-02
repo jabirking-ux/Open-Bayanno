@@ -32,6 +32,15 @@ jobs:
           $exe = (Get-ChildItem upx -Recurse -Filter upx.exe | Select-Object -First 1).FullName
           Copy-Item $exe "$env:WINDIR\System32\upx.exe"
           upx --version
+      - name: Stamp app version
+        shell: pwsh
+        run: |
+          $v = "1.0.${{ github.run_number }}.0"
+          $p = "src/BijoyBayanno/Properties/AssemblyInfo.cs"
+          $c = Get-Content -Raw $p
+          $c = $c -replace 'AssemblyVersion\("[^"]*"\)', "AssemblyVersion(`"$v`")"
+          $c = $c -replace 'AssemblyFileVersion\("[^"]*"\)', "AssemblyFileVersion(`"$v`")"
+          Set-Content -NoNewline $p $c
       - name: Build x86 + x64 packages and installer
         shell: pwsh
         run: ./_tools/build-installer.ps1

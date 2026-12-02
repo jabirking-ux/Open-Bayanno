@@ -124,7 +124,7 @@ public class clsLayouts
 		if (string.IsNullOrWhiteSpace(name)) { error = "missing <Name>"; return false; }
 		if (string.IsNullOrWhiteSpace(icon)) { error = "missing <IconName>"; return false; }
 		if (key == null || key.Count == 0) { error = "no <Key> entries"; return false; }
-		if (juk == null || juk.Count == 0) { error = "no <Juk> entries"; return false; }
+		if ((juk == null || juk.Count == 0) && (name == null || !name.EndsWith("Phonetic", StringComparison.OrdinalIgnoreCase))) { error = "no <Juk> entries"; return false; }
 		if (keyCode <= 0) { error = "missing or invalid <Shortcut><KeyCode>"; return false; }
 		error = "";
 		return true;
