@@ -261,5 +261,18 @@ mod tests {
         assert_eq!(transliterate("tumi"), "তুমি");
         assert_eq!(transliterate("kotha"), "কথা");
         assert_eq!(transliterate("shOnar"), "শোনার");
+        assert_eq!(transliterate("bhalObasa"), "ভালোবাসা");
+        assert_eq!(transliterate("valObasa"), "ভালোবাসা");
+        assert_eq!(transliterate("Dhaka"), "ঢাকা");
+        assert_eq!(transliterate("chhobi"), "ছবি");
+        assert_eq!(transliterate("shokti"), "শক্তি");
+        assert_eq!(transliterate("anondo"), "আনন্দ");
+        assert_eq!(transliterate("prothom"), "প্রথম");
+        assert_eq!(transliterate("kshoma"), "ক্ষমা");
+        assert_eq!(transliterate("kkhota"), "ক্ষতা");
+        assert_eq!(transliterate("boishakh"), "বৈশাখ");
+        assert_eq!(transliterate("nouka"), "নৌকা");
+        assert_eq!(transliterate("kriShi"), "কৃষি");
+        assert_eq!(transliterate("1952."), "১৯৫২।");
     }
 }
