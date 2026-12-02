@@ -21,6 +21,8 @@ struct PROCESS_INFORMATION {
 #[link(name = "kernel32")]
 extern "system" {
     fn GetNativeSystemInfo(info: *mut SYSTEM_INFO);
+    fn GetEnvironmentVariableW(name: *const u16, buf: *mut u16, size: u32) -> u32;
+    fn SetEnvironmentVariableW(name: *const u16, value: *const u16) -> i32;
     fn CreateProcessW(app: *const u16, cmd: *mut u16, proc_attr: *const c_void,
         thread_attr: *const c_void, inherit: i32, flags: u32, env: *const c_void,
         cwd: *const u16, si: *const STARTUPINFOW, pi: *mut PROCESS_INFORMATION) -> i32;
@@ -47,10 +49,17 @@ fn launch(exe: &PathBuf) -> bool {
     si.cb = std::mem::size_of::<STARTUPINFOW>() as u32;
     let mut pi: PROCESS_INFORMATION = unsafe { std::mem::zeroed() };
     let cwd = wide(&exe.parent().unwrap_or(exe).to_string_lossy());
+    let arch_name = wide(if is_x64() { "AMD64" } else { "x86" });
+    let arch_var = wide("PROCESSOR_ARCHITECTURE");
+    let mut old_arch = [0u16; 64];
+    let old_len = unsafe { GetEnvironmentVariableW(arch_var.as_ptr(), old_arch.as_mut_ptr(), 64) };
+    unsafe { SetEnvironmentVariableW(arch_var.as_ptr(), arch_name.as_ptr()); }
     let ok = unsafe {
-        CreateProcessW(wide(&exe.to_string_lossy()).as_ptr(), cmd.as_mut_ptr(), ptr::null(), ptr::null(), 0, 0,
+        CreateProcessW(ptr::null(), cmd.as_mut_ptr(), ptr::null(), ptr::null(), 0, 0,
             ptr::null(), cwd.as_ptr(), &si, &mut pi)
     };
+    if old_len > 0 { unsafe { SetEnvironmentVariableW(arch_var.as_ptr(), old_arch.as_ptr()); } }
+    else { unsafe { SetEnvironmentVariableW(arch_var.as_ptr(), ptr::null()); } }
     if ok != 0 {
         unsafe { kernel32_close(pi.thread); kernel32_close(pi.process); }
         true

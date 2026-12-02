@@ -43,7 +43,8 @@ function Walk([byte[]]$b,[int]$base,[int]$dirOffset,[int]$depth){
 Walk $c $crs.rawPtr 0 0
 
 # Resource data directory points to the clone's section with the original's virtual size
-S32 $c ($crs.opt+96+16) ([uint32]$crs.rva)
-S32 $c ($crs.opt+96+20) ([uint32]$ors.vsize)
+$dd = if ((U16 $c $crs.opt) -eq 0x20b) { $crs.opt + 112 } else { $crs.opt + 96 }
+S32 $c ($dd+16) ([uint32]$crs.rva)
+S32 $c ($dd+20) ([uint32]$ors.vsize)
 [IO.File]::WriteAllBytes($clonePath,$c)
 Write-Output "RSRC_RELOCATED delta=$delta entries=$script:count"
