@@ -95,6 +95,8 @@ extern "system" {
     fn LoadImageW(inst: *mut c_void, name: *const u16, typ: u32, cx: i32, cy: i32, flags: u32) -> *mut c_void;
     fn SendMessageW(h: HWND, m: u32, w: WPARAM, l: LPARAM) -> LRESULT;
     fn SetWindowTextW(h: HWND, t: *const u16) -> i32;
+    fn CreateRoundRectRgn(x1: i32, y1: i32, x2: i32, y2: i32, w: i32, h: i32) -> *mut c_void;
+    fn SetWindowRgn(hwnd: HWND, rgn: *mut c_void, redraw: i32) -> i32;
     fn EnableWindow(h: HWND, e: i32) -> i32;
     fn MessageBoxW(h: HWND, t: *const u16, c: *const u16, typ: u32) -> i32;
     fn BeginPaint(h: HWND, ps: *mut PAINTSTRUCT) -> *mut c_void;
@@ -695,6 +697,8 @@ fn main() {
         let title = wide("Bijoy Bayanno Setup");
         let h = CreateWindowExW(0, cls.as_ptr(), title.as_ptr(), 0x00C0_0000,
             100, 60, 560, 440, ptr::null_mut(), ptr::null_mut(), inst, ptr::null_mut());
+        let rgn = CreateRoundRectRgn(0, 0, 560, 440, 24, 24);
+        if !rgn.is_null() { SetWindowRgn(h, rgn, 1); }
         ShowWindow(h, 5);
         UpdateWindow(h);
         let mut m: MSG = std::mem::zeroed();

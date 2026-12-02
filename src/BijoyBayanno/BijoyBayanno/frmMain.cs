@@ -832,8 +832,27 @@ public class frmMain : Form
 		}
 	}
 
+	private void CreateRoundedBar()
+	{
+		try
+		{
+			const int r = 8;
+			using (System.Drawing.Drawing2D.GraphicsPath path = new System.Drawing.Drawing2D.GraphicsPath())
+			{
+				path.AddArc(0, 0, r * 2, r * 2, 180, 90);
+				path.AddArc(Width - r * 2, 0, r * 2, r * 2, 270, 90);
+				path.AddArc(Width - r * 2, Height - r * 2, r * 2, r * 2, 0, 90);
+				path.AddArc(0, Height - r * 2, r * 2, r * 2, 90, 90);
+				path.CloseFigure();
+				Region = new System.Drawing.Region(path);
+			}
+		}
+		catch (Exception) { }
+	}
+
 	private void frmMain_Load(object sender, EventArgs e)
 	{
+		CreateRoundedBar();
 		Application.Idle += ForegroundIdle; // event-driven layout switching: consume foreground HWND without polling GetForegroundWindow
 		Theme.Apply(this);
 		ToolTip.SetToolTip(btnLEditor, "Keyboard Layout Editor...");
