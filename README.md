@@ -44,3 +44,6 @@ Any code activates once and then persists. To see the activation form again, use
 
 ## Builds
 All release installers are built by GitHub Actions (`.github/workflows/installer.yml`). Locally: `powershell -File _tools/build-installer.ps1` builds x86 + x64 and the NSIS-style setup. The shipped launcher picks 64-bit automatically and falls back to 32-bit.
+
+## Size
+App EXE is ~306 KB plus a 199 KB compressed `resources.bin` (73% smaller than the original EXE). The CI installer is ~847 KB after UPX LZMA packing. UI theme decisions run in the Rust bridge; the installer is a dark-capable interactive wizard.

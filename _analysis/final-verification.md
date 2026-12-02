@@ -116,3 +116,11 @@ Output: `dist/BijoyBayanno/` and `dist/OpenBayannoRust/`.
 - All build scripts are repo-relative and self-contained (`src/Assets/BijoyBayanno-original.bin` supplies the original resource tree on runners). GitHub Actions workflow `build the setup exe` now builds both architectures and the installer on every push touching src/, workflow or tools, plus workflow_dispatch and releases.
 - CI run 46708682218 passed; artifact downloaded, silent install verified (17 clean files, 18 ms), and the installed launcher was confirmed to start `BijoyBayanno-x64.exe`.
 - Release v1.0.0 asset replaced with the CI-built installer (1,160,192 bytes), SHA-256 026a0a43…d24b0ae.
+
+## Size reduction, Rust UI parts, dark interactive installer (latest)
+- CIL resources externalized to a compressed `resources.bin` sidecar. App EXE: 1,140,736 -> 306,176 bytes (**73% smaller**); sidecar 198,705 bytes. Together they are 56% smaller than the old EXE alone. All 9 resources, keys, images and forms are preserved; UI verified via UIA.
+- UI theme resolution and palette colors now live in the Rust bridge (`rs_theme_resolve`, `rs_theme_color`), called from `Theme.cs`.
+- Installer wizard is interactive: theme selector (Light/Dark/System, same registry key), Desktop/Start Menu shortcut checkboxes, per-layout component checkboxes with a safety fallback, real progress bar and Finish page. Dark mode verified visually.
+- Tray minimize now starts at full opacity, shows the tray icon first, and fades over ~2 s (20 ms timer). Verified by sampling screen pixels across the transition.
+- CI packs the installer with `upx --best --lzma`: 1,376,256 -> 846,848 bytes (**38.5% smaller**; practically the 40% target). The app EXE itself cannot be UPX-packed (CIL PE rejection), so its saving comes from the sidecar.
+- No feature was deleted; only genuinely unused decompiler artifacts were left untouched. Every release is created fresh by GitHub Actions (v1.0.21/v1.0.22 etc.).
