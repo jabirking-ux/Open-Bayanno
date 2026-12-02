@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Net;
 using System.Net.Http;
 using System.Text;
 using System.Threading;
@@ -88,7 +89,7 @@ internal static class Updater
 		{
 			// Task.Run keeps any UI SynchronizationContext out of the HTTP continuation.
 			Task<string> request = Task.Run(() => GetJsonAsync());
-			if (!request.Wait(TimeSpan.FromMilliseconds(3200)))
+			if (!request.Wait(TimeSpan.FromMilliseconds(8500)))
 			{
 				return null;
 			}
@@ -198,9 +199,10 @@ internal static class Updater
 
 	private static async Task<string> GetJsonAsync()
 	{
+		ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
 		using (HttpClient client = new HttpClient())
 		{
-			client.Timeout = TimeSpan.FromSeconds(3);
+			client.Timeout = TimeSpan.FromSeconds(8);
 			client.DefaultRequestHeaders.Add("User-Agent", "BijoyBayanno-UpdateChecker/1.0");
 			client.DefaultRequestHeaders.Add("Accept", "application/vnd.github+json");
 			return await client.GetStringAsync(ApiUrl).ConfigureAwait(false);
