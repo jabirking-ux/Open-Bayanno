@@ -39,7 +39,7 @@ internal sealed class UpdateDialog : Form, IThemeAwareForm
         SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint, true);
         Text = "What's new in Bijoy Bayanno";
         FormBorderStyle = FormBorderStyle.None;
-        StartPosition = FormStartPosition.CenterParent;
+        StartPosition = FormStartPosition.CenterScreen;
         ShowInTaskbar = false;
         ClientSize = new Size(560, 430);
         KeyPreview = true;
