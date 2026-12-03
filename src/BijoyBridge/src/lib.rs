@@ -416,7 +416,10 @@ fn convert_key(
     if ctrl == 0 && alt == 0 && !keys.is_empty() {
         if vk == 8 { reque(&mut st.que, &[QUE_SEED]); }
         if vk == 13 { reque(&mut st.que, &['\r' as u16, '\n' as u16]); }
-        if !keys.iter().any(|k| k.vk == 32) && vk == 32 { reque(&mut st.que, &[b' ' as u16]); }
+        if vk == 32 && shift == 0 && ctrl == 0 && alt == 0 {
+            reque(&mut st.que, &[b' ' as u16]);
+            return ops;
+        }
 
         if let Some(k) = keys.iter().find(|k| k.vk == vk) {
             flag = true;
