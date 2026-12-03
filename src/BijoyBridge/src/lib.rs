@@ -575,7 +575,7 @@ pub unsafe extern "C" fn rs_convert_call(
                     let new_bn: Vec<u16> = phonetic::transliterate(&pst.raw).encode_utf16().collect();
                     let common = pst.out.iter().zip(new_bn.iter()).take_while(|(a, b)| a == b).count();
                     let bs = pst.out.len() - common;
-                    if bs > 0 { ops.uni_bs(bs as i32); }
+                    for _ in 0..bs { ops.vk(8); }
                     if common < new_bn.len() { ops.text(&new_bn[common..]); }
                     pst.out = new_bn;
                     handled = true;
@@ -585,7 +585,7 @@ pub unsafe extern "C" fn rs_convert_call(
                 let new_bn: Vec<u16> = phonetic::transliterate(&pst.raw).encode_utf16().collect();
                 let common = pst.out.iter().zip(new_bn.iter()).take_while(|(a, b)| a == b).count();
                 let bs = pst.out.len() - common;
-                if bs > 0 { ops.uni_bs(bs as i32); }
+                for _ in 0..bs { ops.vk(8); }
                 if common < new_bn.len() { ops.text(&new_bn[common..]); }
                 pst.out = new_bn;
                 handled = true;
