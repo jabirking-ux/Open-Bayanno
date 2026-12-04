@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Net;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -151,8 +152,8 @@ internal static class Updater
 	}
 
 	/// <summary>
-	/// Downloads BijoyBayanno-Setup.exe to %TEMP% and launches it.
-	/// Reports progress 0..100 via <paramref name="onProgress"/>.
+	/// Downloads BijoyBayanno-Setup.exe using 16 parallel range requests (when supported)
+	/// to %TEMP% and launches it with --silent.
 	/// </summary>
 	internal static async Task<bool> DownloadAndInstallAsync(ReleaseInfo info, Action<int> onProgress, CancellationToken ct)
 	{
@@ -160,33 +161,111 @@ internal static class Updater
 		{
 			return false;
 		}
+		ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+		ServicePointManager.DefaultConnectionLimit = 32;
 		string dest = Path.Combine(Path.GetTempPath(), AssetName);
+
 		using (HttpClient client = new HttpClient())
 		{
 			client.Timeout = TimeSpan.FromMinutes(5);
 			client.DefaultRequestHeaders.Add("User-Agent", "BijoyBayanno-UpdateChecker/1.0");
-			using (HttpResponseMessage resp = await client.GetAsync(info.DownloadUrl, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false))
+
+			long total = -1L;
+			bool supportsRanges = false;
+			using (HttpRequestMessage headReq = new HttpRequestMessage(HttpMethod.Head, info.DownloadUrl))
+			using (HttpResponseMessage headResp = await client.SendAsync(headReq, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false))
 			{
-				resp.EnsureSuccessStatusCode();
-				long total = resp.Content.Headers.ContentLength ?? -1L;
-				using (Stream src = await resp.Content.ReadAsStreamAsync().ConfigureAwait(false))
-				using (FileStream dst = new FileStream(dest, FileMode.Create, FileAccess.Write, FileShare.None, 81920, true))
+				if (headResp.IsSuccessStatusCode)
 				{
-					byte[] buf = new byte[81920];
-					long readTotal = 0;
-					int lastPct = -1;
-					int n;
-					while ((n = await src.ReadAsync(buf, 0, buf.Length, ct).ConfigureAwait(false)) > 0)
+					total = headResp.Content.Headers.ContentLength ?? -1L;
+					supportsRanges = headResp.Headers.AcceptRanges.Contains("bytes");
+				}
+			}
+
+			const int Splits = 16;
+			if (supportsRanges && total > Splits * 1024)
+			{
+				byte[][] chunks = new byte[Splits][];
+				long chunkSize = total / Splits;
+				long downloaded = 0;
+				int lastPct = -1;
+				Task[] tasks = new Task[Splits];
+
+				for (int i = 0; i < Splits; i++)
+				{
+					int idx = i;
+					long start = idx * chunkSize;
+					long end = (idx == Splits - 1) ? (total - 1) : ((idx + 1) * chunkSize - 1);
+					tasks[idx] = Task.Run(async () =>
 					{
-						await dst.WriteAsync(buf, 0, n, ct).ConfigureAwait(false);
-						readTotal += n;
-						if (total > 0 && onProgress != null)
+						using (HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Get, info.DownloadUrl))
 						{
-							int pct = (int)Math.Min(100, (readTotal * 100L) / total);
-							if (pct != lastPct)
+							req.Headers.Range = new RangeHeaderValue(start, end);
+							using (HttpResponseMessage resp = await client.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false))
 							{
-								lastPct = pct;
-								onProgress(pct);
+								resp.EnsureSuccessStatusCode();
+								int len = (int)(end - start + 1);
+								byte[] data = new byte[len];
+								int offset = 0;
+								using (Stream s = await resp.Content.ReadAsStreamAsync().ConfigureAwait(false))
+								{
+									while (offset < len)
+									{
+										int n = await s.ReadAsync(data, offset, len - offset, ct).ConfigureAwait(false);
+										if (n <= 0) break;
+										offset += n;
+										long cur = Interlocked.Add(ref downloaded, n);
+										if (onProgress != null)
+										{
+											int pct = (int)Math.Min(100, (cur * 100L) / total);
+											int prev = Volatile.Read(ref lastPct);
+											if (pct != prev && Interlocked.CompareExchange(ref lastPct, pct, prev) == prev)
+											{
+												onProgress(pct);
+											}
+										}
+									}
+								}
+								chunks[idx] = data;
+							}
+						}
+					}, ct);
+				}
+
+				await Task.WhenAll(tasks).ConfigureAwait(false);
+				using (FileStream dst = new FileStream(dest, FileMode.Create, FileAccess.Write, FileShare.None, 81920, false))
+				{
+					for (int i = 0; i < Splits; i++)
+					{
+						dst.Write(chunks[i], 0, chunks[i].Length);
+					}
+				}
+			}
+			else
+			{
+				using (HttpResponseMessage resp = await client.GetAsync(info.DownloadUrl, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false))
+				{
+					resp.EnsureSuccessStatusCode();
+					long len = resp.Content.Headers.ContentLength ?? -1L;
+					using (Stream src = await resp.Content.ReadAsStreamAsync().ConfigureAwait(false))
+					using (FileStream dst = new FileStream(dest, FileMode.Create, FileAccess.Write, FileShare.None, 81920, true))
+					{
+						byte[] buf = new byte[81920];
+						long readTotal = 0;
+						int lastPct = -1;
+						int n;
+						while ((n = await src.ReadAsync(buf, 0, buf.Length, ct).ConfigureAwait(false)) > 0)
+						{
+							await dst.WriteAsync(buf, 0, n, ct).ConfigureAwait(false);
+							readTotal += n;
+							if (len > 0 && onProgress != null)
+							{
+								int pct = (int)Math.Min(100, (readTotal * 100L) / len);
+								if (pct != lastPct)
+								{
+									lastPct = pct;
+									onProgress(pct);
+								}
 							}
 						}
 					}

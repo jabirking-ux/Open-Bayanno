@@ -37,7 +37,7 @@ internal sealed class UpdateDialog : Form, IThemeAwareForm
     {
         _useCacheOnFailure = useCacheOnFailure;
         SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint, true);
-        Text = "What's new in Bijoy Bayanno";
+        Text = "Open Bayanno Update";
         FormBorderStyle = FormBorderStyle.None;
         StartPosition = FormStartPosition.CenterScreen;
         ShowInTaskbar = false;
@@ -82,8 +82,8 @@ internal sealed class UpdateDialog : Form, IThemeAwareForm
     {
         _header = new Panel { Location = new Point(0, 0), Size = new Size(560, 62) };
         UiTheme.EnableDrag(_header, this);
-        _title = NewLabel("What's new in Bijoy Bayanno", 26, 12, 500, 26, UiTheme.TitleFont, false);
-        _subtitle = NewLabel("Release notes from GitHub", 27, 39, 500, 18, UiTheme.BodyFont, true);
+        _title = NewLabel("Open Bayanno Update", 26, 12, 500, 26, UiTheme.TitleFont, false);
+        _subtitle = NewLabel("Release notes", 27, 39, 500, 18, UiTheme.BodyFont, true);
         _header.Controls.Add(_title);
         _header.Controls.Add(_subtitle);
         UiTheme.EnableDrag(_title, this);
@@ -166,26 +166,26 @@ internal sealed class UpdateDialog : Form, IThemeAwareForm
             _latest.Text = found == null ? "unknown" : found.Tag;
             _published.Text = found == null || string.IsNullOrEmpty(found.Published) ? "unknown" : found.Published;
             bool newer = found != null && !cached && Updater.IsNewer(found);
-            _download.Text = newer ? "Download update" : "View release page";
+            _download.Text = newer ? "Update now" : "Open on GitHub";
             _download.Enabled = found != null;
 
             _statusIsWarning = found == null || cached;
             if (found == null)
             {
-                _status.Text = "Couldn't reach GitHub. Check your connection and try again.";
-                _notes.Text = "Release notes are unavailable while offline. Use Refresh once you are back online.";
+                _status.Text = "Can't reach GitHub right now.";
+                _notes.Text = "Offline — hit Refresh to try again.";
             }
             else
             {
                 _notes.Text = string.IsNullOrWhiteSpace(found.Notes)
-                    ? "No release notes were provided for this version."
+                    ? "No release notes."
                     : found.Notes;
                 if (cached)
-                    _status.Text = "Couldn't reach GitHub - showing cached details from your last check.";
+                    _status.Text = "Offline — showing cached release info.";
                 else
                     _status.Text = Updater.IsNewer(found)
-                        ? "A newer version is available."
-                        : "You are up to date with the latest release.";
+                        ? "Update ready to download."
+                        : "Up to date.";
             }
             ApplyVisualTheme();
         }
