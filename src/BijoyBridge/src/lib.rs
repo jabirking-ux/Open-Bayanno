@@ -423,10 +423,18 @@ fn convert_key(
 
         if let Some(k) = keys.iter().find(|k| k.vk == vk) {
             flag = true;
-            let (token, out_slot): (&Vec<u16>, &Vec<u16>) = if shift != 0 {
+            let (token, raw_out): (&Vec<u16>, &Vec<u16>) = if shift != 0 {
                 (&k.slots[3], &k.slots[1])  // Shift_Option token, Shift output
             } else {
                 (&k.slots[2], &k.slots[0])  // Normal_Option token, Normal output
+            };
+            let dag_override = vec![0x2020u16];
+            let at_word_start = st.que.is_empty()
+                || matches!(st.que.last().copied(), Some(0x0020) | Some(0x000A) | Some(0x000D) | Some(QUE_SEED));
+            let out_slot: &Vec<u16> = if raw_out.as_slice() == [0x2021] && at_word_start {
+                &dag_override
+            } else {
+                raw_out
             };
             let token_s = units_to_string(token);
             let is_deinc = token_s.starts_with("DeInc");
