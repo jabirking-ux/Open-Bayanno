@@ -654,7 +654,11 @@ fn silent(dir: Option<PathBuf>, c: Choices) -> i32 {
         c.classic = true; c.unicode_layout = true; c.probhat = true;
     }
     match install_to(&target, c, ptr::null_mut(), ptr::null_mut()) {
-        Ok(n) => { println!("Installed {} files to {} in {} ms", n, target.display(), start.elapsed().as_millis()); 0 }
+        Ok(n) => {
+            println!("Installed {} files to {} in {} ms", n, target.display(), start.elapsed().as_millis());
+            let _ = std::process::Command::new(target.join("BijoyBayanno.exe")).spawn();
+            0
+        }
         Err(e) => { eprintln!("installation failed: {}", e); 2 }
     }
 }
