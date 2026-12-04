@@ -135,6 +135,12 @@ internal static class AppSettings
 		set { Set("LastReleaseTag", value ?? "", RegistryValueKind.String); }
 	}
 
+	public static string InstalledReleaseTag
+	{
+		get { return Get("InstalledReleaseTag")?.ToString() ?? ""; }
+		set { Set("InstalledReleaseTag", value ?? "", RegistryValueKind.String); }
+	}
+
 	public static string LastReleasePublished
 	{
 		get { return Get("LastReleasePublished")?.ToString() ?? ""; }

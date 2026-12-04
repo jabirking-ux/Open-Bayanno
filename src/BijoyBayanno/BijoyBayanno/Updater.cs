@@ -125,10 +125,14 @@ internal static class Updater
 		};
 	}
 
-	/// <summary>True only when the tag parses and is newer than this assembly.</summary>
+	/// <summary>True only when the tag parses and is newer than this assembly (and not already installed).</summary>
 	internal static bool IsNewer(ReleaseInfo info)
 	{
 		if (info == null || info.Version == null)
+		{
+			return false;
+		}
+		if (!string.IsNullOrEmpty(info.Tag) && string.Equals(info.Tag, AppSettings.InstalledReleaseTag, StringComparison.OrdinalIgnoreCase))
 		{
 			return false;
 		}
@@ -272,6 +276,7 @@ internal static class Updater
 				}
 			}
 		}
+		AppSettings.InstalledReleaseTag = info.Tag ?? "";
 		Process.Start(new ProcessStartInfo(dest, "--silent") { UseShellExecute = true, Verb = "runas" });
 		return true;
 	}
