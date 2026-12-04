@@ -653,6 +653,9 @@ fn silent(dir: Option<PathBuf>, c: Choices) -> i32 {
         eprintln!("warning: no layouts selected; installing all three");
         c.classic = true; c.unicode_layout = true; c.probhat = true;
     }
+    let _ = std::process::Command::new("taskkill")
+        .args(["/F", "/IM", "BijoyBayanno.exe", "/IM", "BijoyBayanno-x64.exe", "/IM", "BijoyBayanno-x86.exe", "/T"])
+        .output();
     match install_to(&target, c, ptr::null_mut(), ptr::null_mut()) {
         Ok(n) => {
             println!("Installed {} files to {} in {} ms", n, target.display(), start.elapsed().as_millis());

@@ -272,7 +272,7 @@ internal static class Updater
 				}
 			}
 		}
-		Process.Start(new ProcessStartInfo(dest, "--silent") { UseShellExecute = true });
+		Process.Start(new ProcessStartInfo(dest, "--silent") { UseShellExecute = true, Verb = "runas" });
 		return true;
 	}
 
