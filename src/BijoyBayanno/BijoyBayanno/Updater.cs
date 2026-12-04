@@ -277,6 +277,7 @@ internal static class Updater
 			}
 		}
 		AppSettings.InstalledReleaseTag = info.Tag ?? "";
+		AppSettings.PendingWhatsNewTag = info.Tag ?? "";
 		Process.Start(new ProcessStartInfo(dest, "--silent") { UseShellExecute = true, Verb = "runas" });
 		return true;
 	}

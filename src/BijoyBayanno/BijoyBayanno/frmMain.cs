@@ -1273,6 +1273,11 @@ public class frmMain : Form
 
 	private void StartUpdateChecks()
 	{
+		if (!string.IsNullOrEmpty(AppSettings.PendingWhatsNewTag))
+		{
+			AppSettings.PendingWhatsNewTag = "";
+			UpdateDialog.Show(this, true);
+		}
 		CheckForUpdatesAsync();
 		_updateTimer = new System.Windows.Forms.Timer { Interval = 5 * 60 * 1000 };
 		_updateTimer.Tick += (s, e) => CheckForUpdatesAsync();
