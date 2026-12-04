@@ -189,6 +189,12 @@ internal sealed class Welcome : Form, IThemeAwareForm
 	private int _page;
 	private ThemeMode _themeMode = ThemeMode.Light;
 	private bool _completing;
+	private Timer _fadeTimer;
+	private Timer _slideTimer;
+	private int _slideDir;
+	private int _slideX;
+	private int _hoverCard = -1;
+	private int _hoverRow = -1;
 
 	private Panel _header;
 	private Panel _accent;
@@ -221,6 +227,7 @@ internal sealed class Welcome : Form, IThemeAwareForm
 		StartPosition = FormStartPosition.CenterScreen;
 		ShowInTaskbar = false;
 		ClientSize = new Size(640, 440);
+		Opacity = 0;
 		KeyPreview = true;
 		Load += Welcome_Load;
 		FormClosing += Welcome_FormClosing;
@@ -235,6 +242,22 @@ internal sealed class Welcome : Form, IThemeAwareForm
 		Paint += UiTheme.DrawFormBorder;
 		Theme.Apply(this);
 		ApplyVisualTheme();
+		_fadeTimer = new Timer { Interval = 15 };
+		_fadeTimer.Tick += (s, args) =>
+		{
+			if (IsDisposed) { _fadeTimer.Stop(); return; }
+			if (Opacity >= 0.98)
+			{
+				Opacity = 1;
+				_fadeTimer.Stop();
+				_fadeTimer.Dispose();
+			}
+			else
+			{
+				Opacity += 0.14;
+			}
+		};
+		_fadeTimer.Start();
 	}
 
 	private Label NewLabel(string text, int x, int y, int width, int height, Font font, bool muted)
@@ -360,6 +383,7 @@ internal sealed class Welcome : Form, IThemeAwareForm
 			card.Controls.Add(name);
 			card.Controls.Add(description);
 			UiTheme.WireClick(card, (s, e) => SelectTheme((ThemeMode)index));
+			WireHover(card, () => { _hoverCard = index; card.BackColor = UiTheme.SurfaceAlt; }, () => { if (_hoverCard == index) _hoverCard = -1; card.BackColor = UiTheme.Surface; });
 			_cards[i] = card;
 			_cardBars[i] = bar;
 			_cardNames[i] = name;
@@ -388,6 +412,7 @@ internal sealed class Welcome : Form, IThemeAwareForm
 			row.Controls.Add(name);
 			row.Controls.Add(description);
 			UiTheme.WireClick(row, (s, e) => { if (!ReferenceEquals(s, check)) check.Checked = !check.Checked; });
+			WireHover(row, () => { _hoverRow = index; row.BackColor = UiTheme.SurfaceAlt; }, () => { if (_hoverRow == index) _hoverRow = -1; row.BackColor = UiTheme.Surface; });
 			_layoutRows[i] = row;
 			_layoutChecks[i] = check;
 			page.Controls.Add(row);
@@ -557,15 +582,66 @@ internal sealed class Welcome : Form, IThemeAwareForm
 		}
 	}
 
+	private static void WireHover(Control root, Action enter, Action leave)
+	{
+		root.MouseEnter += (s, e) => enter();
+		root.MouseLeave += (s, e) =>
+		{
+			if (!root.ClientRectangle.Contains(root.PointToClient(Cursor.Position))) leave();
+		};
+		foreach (Control child in root.Controls)
+		{
+			WireHover(child, enter, leave);
+		}
+	}
+
 	private void ShowPage(int page)
 	{
-		_page = Math.Max(0, Math.Min(2, page));
+		int next = Math.Max(0, Math.Min(2, page));
+		if (next != _page && IsHandleCreated)
+		{
+			_slideDir = next > _page ? 1 : -1;
+			_slideX = _slideDir * 48;
+			if (_slideTimer == null)
+			{
+				_slideTimer = new Timer { Interval = 15 };
+				_slideTimer.Tick += (s, e) =>
+				{
+					if (IsDisposed) { _slideTimer.Stop(); return; }
+					_slideX = (int)(_slideX * 0.55);
+					if (Math.Abs(_slideX) <= 1)
+					{
+						_slideX = 0;
+						_pagePanels[_page].Location = new Point(0, 0);
+						_slideTimer.Stop();
+					}
+					else
+					{
+						_pagePanels[_page].Location = new Point(_slideX, 0);
+					}
+				};
+			}
+			_pagePanels[next].Dock = DockStyle.None;
+			_pagePanels[next].Size = _pages.Size;
+			_pagePanels[next].Location = new Point(_slideX, 0);
+			_slideTimer.Start();
+		}
+		_page = next;
 		for (int i = 0; i < _pagePanels.Length; i++) _pagePanels[i].Visible = i == _page;
 		_back.Enabled = _page > 0;
 		_next.Visible = _page < 2;
 		_finish.Visible = _page == 2;
 		_step.Text = "Step " + (_page + 1) + " of 3";
-		for (int i = 0; i < _dots.Length; i++) _dots[i].BackColor = i == _page ? UiTheme.Accent : UiTheme.Border;
+		int dotX = 32;
+		for (int i = 0; i < _dots.Length; i++)
+		{
+			bool active = i == _page;
+			_dots[i].Location = new Point(dotX, 43);
+			_dots[i].Size = new Size(active ? 22 : 10, 10);
+			UiTheme.Round(_dots[i], 4);
+			_dots[i].BackColor = active ? UiTheme.Accent : UiTheme.Border;
+			dotX += _dots[i].Width + 8;
+		}
 	}
 
 	private static void DeleteShortcut(string name)
