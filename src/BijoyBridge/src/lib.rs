@@ -19,12 +19,22 @@ fn unhex(h: &str) -> String {
     }
     out
 }
+fn unescape_xml(s: &str) -> String {
+    if !s.contains('&') {
+        return s.to_string();
+    }
+    s.replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", "\"")
+        .replace("&apos;", "'")
+        .replace("&amp;", "&")
+}
 fn tag(text: &str, name: &str) -> Option<String> {
     let open = format!("<{}>", name);
     let close = format!("</{}>", name);
     let a = text.find(&open)? + open.len();
     let b = text[a..].find(&close)? + a;
-    Some(text[a..b].trim().to_string())
+    Some(unescape_xml(text[a..b].trim()))
 }
 fn attr(block: &str, name: &str) -> Option<String> {
     let needle = format!("{}=\"", name);
