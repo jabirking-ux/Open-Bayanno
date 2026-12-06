@@ -164,10 +164,10 @@ unsafe fn send_vk(vk: i16, keyup: bool) {
 }
 
 unsafe fn send_unicode_backspaces(n: usize) {
-    // Exactly the old DoKeyBoardA(KEYEVENTF.UNICODE, 8) + KEYUP pair.
+    // Use standard VK_BACK so Chrome, Edge, Electron, and modern apps process erasures reliably.
     for _ in 0..n {
-        send_input_raw(8, 0, 0x0004);
-        send_input_raw(8, 0, 0x0002);
+        send_vk(8, false);
+        send_vk(8, true);
     }
 }
 
